@@ -3,6 +3,7 @@ __pycache__/
 data/
 reports/*
 !reports/candidates.md
+!reports/final_alphas.md
 inbox/processed/
 inbox/rejected/
 *.db

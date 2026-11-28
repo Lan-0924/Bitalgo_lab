@@ -86,6 +86,9 @@ class BitMetaClient:
     def create_meta_from_template(self, name: str, template_id: str, version: str):
         return self._req("POST", "/api/ideas", {"name": name, "copyFrom": template_id, "version": version, "also": []})
 
+    def add_template(self, meta: str, template_id: str, version: str):
+        return self._req("POST", f"{self._idea(meta)}/templates", {"id": template_id, "version": version})
+
     # ---------- ideas (selects) ----------
     def selects(self, meta: str) -> list[dict]:
         r = self._req("GET", f"{self._idea(meta)}/selects")

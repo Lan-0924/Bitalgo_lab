@@ -9,6 +9,7 @@
   alphaflow import <meta> <ideaN|selectN>                  pull an idea made on the web into the local store (read-only)
   alphaflow campaign start|step|status|stop [--no-bitalgo] search until the target or a budget is reached
   alphaflow notify-test                                    send a Telegram test message
+  alphaflow final                                          write reports/final_alphas.md (all finished alphas)
   alphaflow approve <set_id>                               the ONLY submit path; asks for confirmation
 """
 from __future__ import annotations
@@ -40,6 +41,7 @@ def main(argv=None) -> int:
     cp = sub.add_parser("campaign"); cp.add_argument("action", choices=["start", "step", "status", "stop"])
     cp.add_argument("--no-bitalgo", action="store_true")
     sub.add_parser("notify-test")
+    sub.add_parser("final")
     args = ap.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -93,6 +95,11 @@ def main(argv=None) -> int:
         fn = {"start": lambda: campaign.start(w), "step": lambda: campaign.step(w, bitalgo=not args.no_bitalgo),
               "status": lambda: campaign.status(w), "stop": lambda: campaign.stop(w)}[args.action]
         print(json.dumps(fn(), indent=1, ensure_ascii=False, default=str))
+        return 0
+
+    if args.cmd == "final":
+        from . import final
+        print(final.build(w))
         return 0
 
     if args.cmd == "notify-test":

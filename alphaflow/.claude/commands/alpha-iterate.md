@@ -19,7 +19,7 @@ Round:
    - checks the stop conditions and sends Telegram.
 
    Read its JSON.
-3. If `"stop": true`: run `report`, give a short summary (stop reason, distinct candidates with set_id, jobs, hours), and **end the loop** (ScheduleWakeup with stop). Stop here.
+3. If `"stop": true`: the step has already written `reports/final_alphas.md` (all finished alphas, plus a dated copy). Run `report`, give a short summary (stop reason, distinct candidates with set_id, jobs, hours, path of the final file), and **end the loop** (ScheduleWakeup with stop). Stop here.
 4. Otherwise write 1–3 NEW structural ideas to `inbox/` when either:
    - `needs_claude` is non-empty (pool corr too high, or sign/IS problems that a window change cannot fix), or
    - fewer than 2 ideas are in flight.

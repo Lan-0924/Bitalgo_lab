@@ -102,48 +102,96 @@ class Worker:
                 bad = sorted(set(re.findall(r'universeId="([^"]*)"', d["xml"])) - set(allowed))
                 if bad:
                     raise ValueError(f"universe(s) {bad} not allowed; use {allowed}")
-            tpl = d.get("template") or ""
-            for pre in self.cfg["bitmeta"].get("excluded_template_prefixes") or []:
-                if tpl.startswith(pre):
-                    raise ValueError(f"template {tpl} is excluded by config")
+            for tpl in [x.strip() for x in (d.get("template") or "").split(",") if x.strip()]:
+                for pre in self.cfg["bitmeta"].get("excluded_template_prefixes") or []:
+                    if tpl.startswith(pre):
+                        raise ValueError(f"template {tpl} is excluded by config")
 
     # ---------- campaign helpers ----------
     def _campaign_id(self) -> int | None:
         c = self.store.active_campaign()
         return c["id"] if c else None
 
+    def _daily_pnl(self, meta: str, select_id: str, set_key: str) -> dict[int, float]:
+        key = (meta, select_id, str(set_key))
+        cache = self.__dict__.setdefault("_pnl_cache", {})
+        if key not in cache:
+            curve = self.bm.portfolio(meta, select_id, int(set_key)).get("curve") or []
+            by_day: dict[int, float] = {}
+            for ts, v in curve:
+                by_day[int(ts // 86_400_000)] = v
+            days = sorted(by_day)
+            cache[key] = {b: by_day[b] - by_day[a] for a, b in zip(days, days[1:])}
+        return cache[key]
+
+    def pnl_corr(self, a: tuple, b: tuple, since_day: int = 20089) -> float | None:
+        """Correlation of daily pnl (from 2025-01-01, as BitMeta does) between two (meta, select, set) books."""
+        x, y = self._daily_pnl(*a), self._daily_pnl(*b)
+        ks = [k for k in sorted(set(x) & set(y)) if k >= since_day]
+        if len(ks) < 60:
+            return None
+        xs, ys = [x[k] for k in ks], [y[k] for k in ks]
+        mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+        vx = sum((v - mx) ** 2 for v in xs)
+        vy = sum((v - my) ** 2 for v in ys)
+        if vx <= 0 or vy <= 0:
+            return None
+        return sum((i - mx) * (j - my) for i, j in zip(xs, ys)) / (vx * vy) ** 0.5
+
     def _distinct(self, mine: list[dict], idea_id: int | None = None, set_key: str | None = None) -> int:
-        """1 unless this set duplicates an earlier distinct candidate: a sibling set of the same idea (one
-        parameter apart, BitMeta's corr list never compares them), or one of the user's own books it is highly
-        correlated with (BitMeta's corr 'mine' list names meta/select/set)."""
-        if idea_id is not None and self.store.db.execute(
+        """1 unless this set duplicates an earlier distinct candidate: a sibling set of the same idea, or any
+        distinct BitMeta candidate whose daily pnl correlates >= distinct_corr_max with this one (measured
+        from the portfolio curves; BitMeta's own 'mine' list only covers the latest few ideas)."""
+        if idea_id is None:
+            return 1
+        if self.store.db.execute(
                 "SELECT 1 FROM sets WHERE idea_id=? AND set_key<>? AND candidate=1 AND distinct_ok=1",
                 [idea_id, str(set_key)]).fetchone():
             return 0
         lim = (self.cfg.get("campaign") or {}).get("distinct_corr_max", 0.7)
-        for m in mine or []:
-            if (m.get("corr") or 0) < lim:
-                continue
-            row = self.store.db.execute(
-                "SELECT s.id FROM sets s JOIN ideas i ON i.id=s.idea_id WHERE i.meta=? AND i.remote_id=? "
-                "AND s.set_key=? AND s.candidate=1 AND s.distinct_ok=1", [m.get("meta"), m.get("select"), str(m.get("set"))]
-            ).fetchone()
-            if row:
+        me = self.store.idea(idea_id)
+        if me is None or me["platform"] != "bitmeta":
+            return 1
+        mine_book = (me["meta"], me["remote_id"], str(set_key))
+        for r in self.store.db.execute(
+                "SELECT s.set_key, i.meta, i.remote_id FROM sets s JOIN ideas i ON i.id=s.idea_id "
+                "WHERE s.candidate=1 AND s.distinct_ok=1 AND i.platform='bitmeta' AND s.idea_id<>?", [idea_id]):
+            try:
+                c = self.pnl_corr(mine_book, (r["meta"], r["remote_id"], r["set_key"]))
+            except Exception as e:
+                log.warning("pnl corr failed: %s", e)
+                c = None
+            if c is not None and c >= lim:
                 return 0
         return 1
 
     # ---------- BitMeta ----------
     def _ensure_meta(self, meta: str, template: str | None) -> None:
+        """Create the meta from its first template if missing, then add any further templates
+        (template: "id1,id2" makes a multi-template meta; every template must share one combiner)."""
+        wanted = [t.strip() for t in (template or "").split(",") if t.strip()]
         names = {m.get("name") for m in self.bm.metas()}
-        if meta in names:
-            return
-        if not template:
-            raise ValueError(f"meta {meta} does not exist and no template given")
-        tpl = next((t for t in self.bm.templates() if t["id"] == template or t["name"] == template), None)
-        if not tpl:
-            raise ValueError(f"template {template} not found")
-        log.info("creating meta %s from %s v%s", meta, tpl["id"], tpl["version"])
-        self.bm.create_meta_from_template(meta, tpl["id"], tpl["version"])
+        tpls = self.bm.templates()
+
+        def find(tid):
+            t = next((x for x in tpls if x["id"] == tid or x["name"] == tid), None)
+            if not t:
+                raise ValueError(f"template {tid} not found")
+            return t
+
+        if meta not in names:
+            if not wanted:
+                raise ValueError(f"meta {meta} does not exist and no template given")
+            t0 = find(wanted[0])
+            log.info("creating meta %s from %s v%s", meta, t0["id"], t0["version"])
+            self.bm.create_meta_from_template(meta, t0["id"], t0["version"])
+        if len(wanted) > 1:
+            have = {t["id"] for t in (self.bm.meta(meta).get("templates") or [])}
+            for tid in wanted[1:]:
+                t = find(tid)
+                if t["id"] not in have:
+                    log.info("adding template %s v%s to %s", t["id"], t["version"], meta)
+                    self.bm.add_template(meta, t["id"], t["version"])
 
     def launch_bitmeta(self) -> None:
         c = self.cfg["bitmeta"]

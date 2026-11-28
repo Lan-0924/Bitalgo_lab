@@ -20,7 +20,7 @@ Run everything from this folder with the venv interpreter (Python 3.12):
 .venv\Scripts\python -m alphaflow.cli status [--json] | report | templates | sync-docs | requeue <idea_id>
 ```
 `/alpha-iterate` (in `.claude/commands/`) is one campaign round, meant to run under `/loop /alpha-iterate`.
-Campaign CLI: `campaign start | step [--no-bitalgo] | status | stop`, `notify-test`, `import <meta> <ideaN>`.
+Campaign CLI: `campaign start | step [--no-bitalgo] | status | stop`, `final`, `notify-test`, `import <meta> <ideaN>`.
 
 ## Hard rules
 - **Never submit.** `alphaflow approve <set_id>` (`cli.approve`) is the only code path that calls a submit endpoint. It is for the human. Do not run it, and do not add any other path to `BitMetaClient.submit` or `BitAlgoClient.submit_idea`.
@@ -57,6 +57,7 @@ Campaign CLI: `campaign start | step [--no-bitalgo] | status | stop`, `notify-te
   4. A parent in a non-`af-` meta gets its child in `af-<meta>`.
 - **Robustness** (`criteria.neighbors` / `robustness_reasons`): every set one numeric step away in one parameter must reach `neighbor_ir_frac` × the IR threshold. With no numeric neighbour the set is "not tested" and gets a probe.
 - **Distinct alphas** (`Worker._distinct`): a candidate counts toward the target only if BitMeta's corr "mine" list shows no earlier distinct candidate at ≥ `distinct_corr_max`.
+- **Finished-alphas file** (`final.py`): when a campaign stops (and on `campaign stop` / `alphaflow final`) it writes `reports/final_alphas.md` + a dated copy `final_alphas_c<id>_<time>.md`: every candidate with `distinct_ok=1`, overview table, pairwise pnl corr, per-alpha metrics and the XML materialised to the passing set.
 - `notify.py` sends Telegram using `secrets/telegram` (`bot_token`, `chat_id`). Without it, messages are skipped.
 
 ## Platform facts that matter when writing idea XML
