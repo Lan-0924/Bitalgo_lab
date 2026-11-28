@@ -1,0 +1,152 @@
+{
+ "id": "ethereum-defi-0022",
+ "name": "ethereum-defi",
+ "version": "1.0.0",
+ "author": "huynguyen",
+ "public": true,
+ "versions": [
+  "1.0.0"
+ ],
+ "changelog": "## 1.0.0 · huynguyen · 2026-11-11\n\nDeFi v2 contracts, sparse features, dot names\n\n## 1.0.0 · huynguyen · 2026-11-11\n\nDeFi v2 contracts, sparse features, dot names\n\n## 1.0.0 · huynguyen · 2026-11-11\n\nDeFi v2 contracts, sparse features, dot names\n\n## 1.0.0 · huynguyen · 2026-11-11\n\nDeFi v2 contracts, sparse features, dot names\n",
+ "commission": 10.0,
+ "title": "DeFi · ethereum",
+ "description": "Coins held in, moved through and used by 7,100+ ethereum lending, staking, restaking, stablecoin, yield and bridge contracts, per coin and hour.",
+ "about": "# DeFi flows · ethereum\n\n1.0.0 · huynguyen\n\nWhat goes into and out of the lending, staking, restaking, stablecoin, yield and bridge contracts of ethereum, per coin\nand hour.\n\n## The data idea\n\nCoins put into DeFi leave the market for a while: lent, staked, pledged or locked for another chain. Coins taken out come\nback to it. The change of what these contracts hold, per coin and kind of DeFi, says where a coin is being put to work\nor pulled out right now.\n\nThe contracts: Aave, Spark, Compound, Morpho, Euler, Fluid, Maple and other lending markets; Lido, Rocket Pool, ether.fi,\nStakeWise, the beacon deposit contract and the staking contracts of protocol tokens; EigenLayer, Symbiotic, Kelp, Renzo and\nother restaking; Sky, Liquity, Frax and crvUSD collateral; Yearn, Pendle, Convex and 4,000+ ERC-4626 savings and yield\nvaults; the bridges to other chains. 7,100+ contracts, each holding or moving a coin of the list since 2021, the protocols\nthat closed or were hacked since then included. A contract holding the coins of many markets (Morpho Blue, a vault) counts\nas one. DEX pools are in the DEX template.\n\n## Features\n\n- `eth.defi.flow`: the change over the hour. `side=\"net\"` is the whole change, `gross` every contract's change counted\n  positive, `in` the contracts that gained, `out` those that lost, as a positive number.\n\nLimits of the data:\n- A lending market holds what is not lent out: its level is the liquidity left to borrow, not the deposits.\n- ETH sent by a contract is not seen, so the ETH a staking contract passes on to the beacon chain is missing: the level\n  of ETH is not reliable, its flow in is.\n- Liquid staking tokens (stETH, wstETH, rETH…) are not in the coin list, so restaking and the staking tokens lent out\n  read little.\n- A vault passing deposits on to a lending market holds little itself; a deposit through it moves coins twice, in and out\n  of the vault, then once into the market: `all` counts each of those moves.\n\n## How an idea reads it\n\n`<Node type=\"load_template_data\" name=\"eth.defi.flow\" side=\"in\" unit=\"dollar\" category=\"lending\" out=\"L\"/>`: one number\nper coin and hour; every node after it is yours. What the contracts hold is `eth.defi.tvl`.\n\n- `category`: `all`, `lending`, `staking`, `restaking`, `cdp` (stablecoin collateral), `yield` or `bridge`; each contract\n  is in one of them.\n- `unit`: `shares` (the coin's own unit) or `dollar` (at `close_5m`).\n\n## Ideas\n\n- Coins lending markets took in on balance over a day, over all that moved, decayed (idea1).\n- Coins moving from DEX liquidity into lending: `eth.defi.flow` of `lending` against `eth.dex.flow` of the DEX template.\n\n## Not offered\n\nNodes that reach the wallets (`get`, `select`, `collapse`, `level`, `weight`) or write data out (`save_data`, `debug_print`, `print_shape`): Save refuses them, and says why.\n\n\n# DeFi TVL · ethereum\n\n1.0.0 · huynguyen\n\nWhat the lending, staking, restaking, stablecoin, yield and bridge contracts of ethereum hold of each coin every hour.\n\n## The data idea\n\nThe coins DeFi holds, per coin and kind of DeFi, say where a coin is put to work on chain and whether that is growing or\ndraining; as a part of the coin's market cap, how much of it is locked away from the market.\n\nThe contracts: Aave, Spark, Compound, Morpho, Euler, Fluid, Maple and other lending markets; Lido, Rocket Pool, ether.fi,\nStakeWise, the beacon deposit contract and the staking contracts of protocol tokens; EigenLayer, Symbiotic, Kelp, Renzo and\nother restaking; Sky, Liquity, Frax and crvUSD collateral; Yearn, Pendle, Convex and 4,000+ ERC-4626 savings and yield\nvaults; the bridges to other chains. 7,100+ contracts, each holding or moving a coin of the list since 2021, the protocols\nthat closed or were hacked since then included. A contract holding the coins of many markets (Morpho Blue, a vault) counts\nas one. DEX pools are in the DEX template.\n\n## Features\n\n- `eth.defi.tvl`: the coins the contracts of the kind chosen hold.\n- `eth.defi.locked`: what they hold, in dollars, as a fraction of the coin's market cap (CoinMarketCap, daily, carried\n  over).\n\nLimits of the data:\n- A level is the coins a contract took in minus those it sent out since the run's first day: over the meta's window, from\n  2021-01-01, that is the contract's real holding; an idea started later counts from its own first day.\n- A lending market holds what is not lent out: its level is the liquidity left to borrow, not the deposits.\n- ETH sent by a contract is not seen, so the ETH a staking contract passes on to the beacon chain is missing: the level\n  of ETH is not reliable, its flow in is.\n- Liquid staking tokens (stETH, wstETH, rETH…) are not in the coin list, so restaking and the staking tokens lent out\n  read little.\n- A vault passing deposits on to a lending market holds little itself; a deposit through it moves coins twice, in and out\n  of the vault, then once into the market: `all` counts each of those moves.\n\n## How an idea reads it\n\n`<Node type=\"load_template_data\" name=\"eth.defi.locked\" category=\"staking\" out=\"L\"/>`: one number per coin and hour;\nevery node after it is yours. The hourly change is `eth.defi.flow`.\n\n- `category`: `all`, `lending`, `staking`, `restaking`, `cdp` (stablecoin collateral), `yield` or `bridge`; each contract\n  is in one of them.\n- `unit`: `shares` (the coin's own unit) or `dollar` (at `close_5m`).\n\n## Ideas\n\n- More of the coin's market cap locked in DeFi than a day before, decayed (idea1).\n- Coins moving from lending to restaking: the change of `eth.defi.tvl` of `restaking` against that of `lending`.\n\n## Not offered\n\nNodes that reach the wallets (`get`, `select`, `collapse`, `level`, `weight`) or write data out (`save_data`, `debug_print`, `print_shape`): Save refuses them, and says why.\n\n\n# DeFi volume · ethereum\n\n1.0.0 · huynguyen\n\nThe coins moved into and out of the lending, staking, restaking, stablecoin, yield and bridge contracts of ethereum,\nper coin and hour.\n\n## The data idea\n\nVolume through DeFi is how much a coin is used there, deposits and withdrawals alike: a coin used more than usual is a\ncoin people are acting on.\n\nThe contracts: Aave, Spark, Compound, Morpho, Euler, Fluid, Maple and other lending markets; Lido, Rocket Pool, ether.fi,\nStakeWise, the beacon deposit contract and the staking contracts of protocol tokens; EigenLayer, Symbiotic, Kelp, Renzo and\nother restaking; Sky, Liquity, Frax and crvUSD collateral; Yearn, Pendle, Convex and 4,000+ ERC-4626 savings and yield\nvaults; the bridges to other chains. 7,100+ contracts, each holding or moving a coin of the list since 2021, the protocols\nthat closed or were hacked since then included. A contract holding the coins of many markets (Morpho Blue, a vault) counts\nas one. DEX pools are in the DEX template.\n\n## Features\n\n- `eth.defi.volume`: the coins moved into and out of the contracts of the kind chosen this hour, both ways counted.\n\nLimits of the data:\n- No revenue: lending interest, staking rewards and stablecoin fees move no coins, so they are not seen.\n- A lending market holds what is not lent out: its level is the liquidity left to borrow, not the deposits.\n- ETH sent by a contract is not seen, so the ETH a staking contract passes on to the beacon chain is missing: the level\n  of ETH is not reliable, its flow in is.\n- Liquid staking tokens (stETH, wstETH, rETH…) are not in the coin list, so restaking and the staking tokens lent out\n  read little.\n- A vault passing deposits on to a lending market holds little itself; a deposit through it moves coins twice, in and out\n  of the vault, then once into the market: `all` counts each of those moves.\n\n## How an idea reads it\n\n`<Node type=\"load_template_data\" name=\"eth.defi.volume\" unit=\"dollar\" category=\"bridge\" out=\"V\"/>`: one number per coin\nand hour; every node after it is yours.\n\n- `category`: `all`, `lending`, `staking`, `restaking`, `cdp` (stablecoin collateral), `yield` or `bridge`; each contract\n  is in one of them.\n- `unit`: `shares` (the coin's own unit) or `dollar` (at `close_5m`).\n\n## Ideas\n\n- A coin used in DeFi more than usual: volume over 6 hours against 2 days (idea1).\n- Bridging out: `eth.defi.volume` of `bridge` against the coin's DEX volume.\n\n## Not offered\n\nNodes that reach the wallets (`get`, `select`, `collapse`, `level`, `weight`) or write data out (`save_data`, `debug_print`, `print_shape`): Save refuses them, and says why.\n\n\n# DeFi activity · ethereum\n\n1.0.0 · huynguyen\n\nHow many transfers of each coin go into or out of the lending, staking, restaking, stablecoin, yield and bridge contracts\nof ethereum every hour, and how many contracts they reach.\n\n## The data idea\n\nCounting transfers and contracts, not coins, shows how broad a coin's use in DeFi is: many deposits across many markets,\nnot one whale.\n\nThe contracts: Aave, Spark, Compound, Morpho, Euler, Fluid, Maple and other lending markets; Lido, Rocket Pool, ether.fi,\nStakeWise, the beacon deposit contract and the staking contracts of protocol tokens; EigenLayer, Symbiotic, Kelp, Renzo and\nother restaking; Sky, Liquity, Frax and crvUSD collateral; Yearn, Pendle, Convex and 4,000+ ERC-4626 savings and yield\nvaults; the bridges to other chains. 7,100+ contracts, each holding or moving a coin of the list since 2021, the protocols\nthat closed or were hacked since then included. A contract holding the coins of many markets (Morpho Blue, a vault) counts\nas one. DEX pools are in the DEX template.\n\n## Features\n\n- `eth.defi.transfers`: how many times the coin was sent into or out of the contracts this hour; a deposit or a\n  withdrawal is usually one.\n- `eth.defi.active`: how many of those contracts moved the coin this hour.\n\nLimits of the data:\n- These count transfers, not people: how many different users came is not in the data.\n- A lending market holds what is not lent out: its level is the liquidity left to borrow, not the deposits.\n- ETH sent by a contract is not seen, so the ETH a staking contract passes on to the beacon chain is missing: the level\n  of ETH is not reliable, its flow in is.\n- Liquid staking tokens (stETH, wstETH, rETH…) are not in the coin list, so restaking and the staking tokens lent out\n  read little.\n- A vault passing deposits on to a lending market holds little itself; a deposit through it moves coins twice, in and out\n  of the vault, then once into the market: `all` counts each of those moves.\n\n## How an idea reads it\n\n`<Node type=\"load_template_data\" name=\"eth.defi.active\" category=\"lending\" out=\"A\"/>`: one number per coin and hour;\nevery node after it is yours.\n\n- `category`: as above.\n\n## Ideas\n\n- A coin used by more DeFi contracts than usual: active contracts over 6 hours against 2 days (idea1).\n- Small deposits growing: `eth.defi.transfers` over `eth.defi.volume` of the volume template.\n\n## Not offered\n\nNodes that reach the wallets (`get`, `select`, `collapse`, `level`, `weight`) or write data out (`save_data`, `debug_print`, `print_shape`): Save refuses them, and says why.\n",
+ "chain": "ethereum",
+ "combiner": "mnpStar",
+ "idea": "<Combo>\n  <Mnp moduleId=\"mnpStar\" booksize=\"20e6\">\n    <Nodes>\n      <!-- Coins the lending markets took in on balance over a day, as a part of all that moved: long them -->\n      <Node type=\"load_template_data\" name=\"eth.defi.flow\" side=\"net\" unit=\"shares\" category=\"lending\" out=\"N\"/>\n      <Node type=\"load_template_data\" name=\"eth.defi.flow\" side=\"gross\" unit=\"shares\" category=\"lending\" out=\"G\"/>\n      <Node type=\"rolling_sum\" in=\"N\" window=\"24\" out=\"rn\"/>\n      <Node type=\"rolling_sum\" in=\"G\" window=\"24\" out=\"rg\"/>\n      <Node type=\"div\" in=\"rn,rg\" out=\"r\"/>\n      <Node type=\"rolling_decay\" in=\"r\" window=\"48\" out=\"S\"/>\n      <Node type=\"universe\" in=\"S\" universeId=\"MinCap20MVol2M_NF10\" out=\"Su\"/>\n      <Node type=\"csznormalize\" in=\"Su\" out=\"alpha\"/>\n    </Nodes>\n  </Mnp>\n</Combo>",
+ "features": [
+  {
+   "name": "eth.defi.flow",
+   "about": "The change of the coins the DeFi contracts chosen hold over the hour, per coin: net, or the contracts that gained and those that lost apart.",
+   "outputUnit": "shares, or dollars with unit=dollar, this hour; net in (−∞, ∞), gross, in and out in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "side",
+     "values": "net,gross,in,out",
+     "default": "net",
+     "about": "net: in − out; gross: in + out; in: the contracts that gained, out: those that lost, positive"
+    },
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares",
+     "about": "shares: the coin's own unit; dollar: at close_5m"
+    },
+    {
+     "name": "category",
+     "values": "all,lending,staking,restaking,cdp,yield,bridge",
+     "default": "all",
+     "about": "all: every contract; lending: lending markets; staking: ETH staked for a liquid staking token and protocols' own tokens staked; restaking: restaking vaults and strategies; cdp: the collateral of stablecoin issuers; yield: savings and yield vaults; bridge: coins locked for another chain",
+     "exchanges": [
+      "staking",
+      "bridge"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "eth.defi.tvl",
+   "about": "The coins the DeFi contracts chosen hold, per coin.",
+   "outputUnit": "shares, or dollars with unit=dollar, in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares",
+     "about": "shares: the coin's own unit; dollar: at close_5m"
+    },
+    {
+     "name": "category",
+     "values": "all,lending,staking,restaking,cdp,yield,bridge",
+     "default": "all",
+     "about": "all: every contract; lending: lending markets; staking: ETH staked for a liquid staking token and protocols' own tokens staked; restaking: restaking vaults and strategies; cdp: the collateral of stablecoin issuers; yield: savings and yield vaults; bridge: coins locked for another chain",
+     "exchanges": [
+      "staking",
+      "bridge"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "eth.defi.locked",
+   "about": "The fraction of the coin's market cap the DeFi contracts chosen hold.",
+   "outputUnit": "a fraction in [0, 1]",
+   "formula": "",
+   "params": [
+    {
+     "name": "category",
+     "values": "all,lending,staking,restaking,cdp,yield,bridge",
+     "default": "all",
+     "about": "all: every contract; lending: lending markets; staking: ETH staked for a liquid staking token and protocols' own tokens staked; restaking: restaking vaults and strategies; cdp: the collateral of stablecoin issuers; yield: savings and yield vaults; bridge: coins locked for another chain",
+     "exchanges": [
+      "staking",
+      "bridge"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "eth.defi.volume",
+   "about": "The coins moved into and out of the DeFi contracts chosen this hour, per coin.",
+   "outputUnit": "shares, or dollars with unit=dollar, this hour, in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares",
+     "about": "shares: the coin's own unit; dollar: at close_5m"
+    },
+    {
+     "name": "category",
+     "values": "all,lending,staking,restaking,cdp,yield,bridge",
+     "default": "all",
+     "about": "all: every contract; lending: lending markets; staking: ETH staked for a liquid staking token and protocols' own tokens staked; restaking: restaking vaults and strategies; cdp: the collateral of stablecoin issuers; yield: savings and yield vaults; bridge: coins locked for another chain",
+     "exchanges": [
+      "staking",
+      "bridge"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "eth.defi.transfers",
+   "about": "How many times the coin was sent into or out of the DeFi contracts chosen this hour.",
+   "outputUnit": "a count of transfers, an integer in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "category",
+     "values": "all,lending,staking,restaking,cdp,yield,bridge",
+     "default": "all",
+     "about": "all: every contract; lending: lending markets; staking: ETH staked for a liquid staking token and protocols' own tokens staked; restaking: restaking vaults and strategies; cdp: the collateral of stablecoin issuers; yield: savings and yield vaults; bridge: coins locked for another chain",
+     "exchanges": [
+      "staking",
+      "bridge"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "eth.defi.active",
+   "about": "How many DeFi contracts of those chosen moved the coin this hour.",
+   "outputUnit": "a count of contracts, an integer in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "category",
+     "values": "all,lending,staking,restaking,cdp,yield,bridge",
+     "default": "all",
+     "about": "all: every contract; lending: lending markets; staking: ETH staked for a liquid staking token and protocols' own tokens staked; restaking: restaking vaults and strategies; cdp: the collateral of stablecoin issuers; yield: savings and yield vaults; bridge: coins locked for another chain",
+     "exchanges": [
+      "staking",
+      "bridge"
+     ]
+    }
+   ]
+  }
+ ]
+}

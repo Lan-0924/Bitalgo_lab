@@ -1,0 +1,48 @@
+{
+ "id": "ethereum-dex-protocol-0038",
+ "name": "ethereum-dex-protocol",
+ "version": "1.0.0",
+ "author": "huynguyen",
+ "public": true,
+ "versions": [
+  "1.0.0"
+ ],
+ "changelog": "## 1.0.0 · huynguyen · 2026-11-10\n\nThe first version.\n\n## 1.0.0 · huynguyen · 2026-11-10\n\nThe first version.\n\n## 1.0.0 · huynguyen · 2026-11-10\n\nThe first version.\n",
+ "commission": 10.0,
+ "title": "DEX protocols · ethereum",
+ "description": "Each DEX's own numbers over every coin, on its token: the liquidity, volume, fees and transfers of Uniswap, Sushiswap, PancakeSwap, Curve, Bancor, KyberSwap and Fraxswap, every hour.",
+ "about": "# DEX protocols: liquidity · ethereum\n\n1.0.0 · huynguyen\n\nEach DEX's liquidity over every coin, in dollars, every hour, put on its own token: Uniswap on UNI, Curve on CRV…\n\n## The data idea\n\nA DEX's liquidity is the use behind its token: more dollars parked in its pools is more business for the protocol, and\nless is users leaving it for another DEX.\n\nThe pools of the DEXes with a token of the coin list: Uniswap v1 to v4 on UNI, Sushiswap on SUSHI, PancakeSwap on CAKE,\nCurve on CRV, Bancor on BNT, KyberSwap on KNC, Fraxswap on FRAX. Every other coin has no number. The same pools, coin by\ncoin, are in the DEX template.\n\n## Features\n\n- `eth.dex.protocol.tvl`: the dollars all of the DEX's pools hold, over every coin, at `close_5m`, on its token.\n\nLimits of the data: a level counts from the run's first day (the meta's window starts 2021-01-01, the pools' real\nholdings); ETH sent by a contract is not seen, so pools of native ETH (Uniswap v4) read low.\n\n## How an idea reads it\n\n`<Node type=\"load_template_data\" name=\"eth.dex.protocol.tvl\" out=\"L\"/>`: one number per DEX token and hour, no number\non any other coin; every node after it is yours.\n\n## Ideas\n\n- A DEX gaining liquidity: its liquidity over 6 hours against 2 days (idea1).\n- Liquidity per dollar of the token: `eth.dex.protocol.tvl` over the token's market cap.\n\n## Not offered\n\nNodes that reach the wallets (`get`, `select`, `collapse`, `level`, `weight`) or write data out (`save_data`, `debug_print`, `print_shape`): Save refuses them, and says why.\n\n\n# DEX protocols: volume and fees · ethereum\n\n1.0.0 · huynguyen\n\nEach DEX's volume and trading fees over every coin, in dollars, every hour, put on its own token.\n\n## The data idea\n\nVolume and fees are the business of a DEX: what its token is a claim on, or a vote over. A DEX taking more fees than\nusual, or more than its token's price says, is a DEX doing better than its token shows.\n\nThe pools of the DEXes with a token of the coin list: Uniswap v1 to v4 on UNI, Sushiswap on SUSHI, PancakeSwap on CAKE,\nCurve on CRV, Bancor on BNT, KyberSwap on KNC, Fraxswap on FRAX. Every other coin has no number. The same pools, coin by\ncoin, are in the DEX template.\n\n## Features\n\n- `eth.dex.protocol.volume`: the dollars moved into and out of the DEX's pools this hour, over every coin.\n- `eth.dex.protocol.revenue`: the fees its pools took this hour, each pool at its own fee, Uniswap v4 at the fee rate\n  Uniswap v3 pools took on the same coin over the last day. Curve and Bancor have no one fee a pool: no number.\n\nLimits of the data: liquidity added or taken out counts as volume; Uniswap v4 moves only the difference of a\ntransaction's legs, so its volume reads low.\n\n## How an idea reads it\n\n`<Node type=\"load_template_data\" name=\"eth.dex.protocol.revenue\" out=\"F\"/>`: one number per DEX token and hour, no\nnumber on any other coin; every node after it is yours.\n\n## Ideas\n\n- A DEX taking more fees than usual: fees over 6 hours against 2 days (idea1).\n- Fees per dollar of the token: a week of `eth.dex.protocol.revenue` over its market cap.\n\n## Not offered\n\nNodes that reach the wallets (`get`, `select`, `collapse`, `level`, `weight`) or write data out (`save_data`, `debug_print`, `print_shape`): Save refuses them, and says why.\n\n\n# DEX protocols: activity · ethereum\n\n1.0.0 · huynguyen\n\nHow many transfers of any coin go into or out of each DEX's pools every hour, put on its own token.\n\n## The data idea\n\nCounting transfers, not dollars, shows a DEX's crowd: many small trades, not a few whales.\n\nThe pools of the DEXes with a token of the coin list: Uniswap v1 to v4 on UNI, Sushiswap on SUSHI, PancakeSwap on CAKE,\nCurve on CRV, Bancor on BNT, KyberSwap on KNC, Fraxswap on FRAX. Every other coin has no number. The same pools, coin by\ncoin, are in the DEX template.\n\n## Features\n\n- `eth.dex.protocol.transfers`: how many times any coin was sent into or out of the DEX's pools this hour.\n\nLimits of the data: these count transfers, not people; Uniswap v4 is one contract and moves only the difference of a\ntransaction's legs.\n\n## How an idea reads it\n\n`<Node type=\"load_template_data\" name=\"eth.dex.protocol.transfers\" out=\"T\"/>`: one number per DEX token and hour, no\nnumber on any other coin; every node after it is yours.\n\n## Ideas\n\n- A DEX used more than usual: transfers over 6 hours against 2 days (idea1).\n- A crowd of small trades: `eth.dex.protocol.transfers` over `eth.dex.protocol.volume` of the volume template.\n\n## Not offered\n\nNodes that reach the wallets (`get`, `select`, `collapse`, `level`, `weight`) or write data out (`save_data`, `debug_print`, `print_shape`): Save refuses them, and says why.\n",
+ "chain": "ethereum",
+ "combiner": "mnpStar",
+ "idea": "<Combo>\n  <Mnp moduleId=\"mnpStar\" booksize=\"20e6\">\n    <Nodes>\n      <!-- A DEX's liquidity over 6 hours against 2 days, on its token: a DEX gaining liquidity, long it -->\n      <Node type=\"load_template_data\" name=\"eth.dex.protocol.tvl\" out=\"A\"/>\n      <Node type=\"rolling_mean\" in=\"A\" window=\"6\" out=\"a_short\"/>\n      <Node type=\"rolling_mean\" in=\"A\" window=\"48\" out=\"a_long\"/>\n      <Node type=\"div\" in=\"a_short,a_long\" out=\"r\"/>\n      <Node type=\"clip\" in=\"r\" lo=\"0\" hi=\"5\" out=\"rc\"/>\n      <Node type=\"rolling_decay\" in=\"rc\" window=\"12\" out=\"S\"/>\n      <Node type=\"universe\" in=\"S\" universeId=\"MinCap20MVol2M_NF10\" out=\"Su\"/>\n      <Node type=\"csznormalize\" in=\"Su\" out=\"alpha\"/>\n    </Nodes>\n  </Mnp>\n</Combo>",
+ "features": [
+  {
+   "name": "eth.dex.protocol.tvl",
+   "about": "A DEX's liquidity over every coin, in dollars, put on its own token's coin.",
+   "outputUnit": "dollars, in [0, ∞); no number on a coin that is no DEX's token",
+   "formula": "",
+   "params": []
+  },
+  {
+   "name": "eth.dex.protocol.volume",
+   "about": "A DEX's volume over every coin this hour, in dollars, put on its own token's coin.",
+   "outputUnit": "dollars this hour, in [0, ∞); no number on a coin that is no DEX's token",
+   "formula": "",
+   "params": []
+  },
+  {
+   "name": "eth.dex.protocol.revenue",
+   "about": "A DEX's trading fees over every coin this hour, in dollars, put on its own token's coin.",
+   "outputUnit": "dollars this hour, in [0, ∞); no number on a coin that is no fee-taking DEX's token",
+   "formula": "",
+   "params": []
+  },
+  {
+   "name": "eth.dex.protocol.transfers",
+   "about": "How many transfers of any coin went into or out of a DEX's pools this hour, put on its own token's coin.",
+   "outputUnit": "a count of transfers, an integer in [0, ∞); no number on a coin that is no DEX's token",
+   "formula": "",
+   "params": []
+  }
+ ]
+}

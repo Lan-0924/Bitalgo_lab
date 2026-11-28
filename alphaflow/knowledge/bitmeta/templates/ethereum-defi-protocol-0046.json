@@ -1,0 +1,41 @@
+{
+ "id": "ethereum-defi-protocol-0046",
+ "name": "ethereum-defi-protocol",
+ "version": "1.0.0",
+ "author": "huynguyen",
+ "public": true,
+ "versions": [
+  "1.0.0"
+ ],
+ "changelog": "## 1.0.0 · huynguyen · 2026-11-11\n\nDeFi v2 contracts, sparse features, dot names\n\n## 1.0.0 · huynguyen · 2026-11-11\n\nDeFi v2 contracts, sparse features, dot names\n\n## 1.0.0 · huynguyen · 2026-11-11\n\nDeFi v2 contracts, sparse features, dot names\n",
+ "commission": 10.0,
+ "title": "DeFi protocols · ethereum",
+ "description": "Each DeFi protocol's own numbers over every coin, on its token: the TVL, volume and transfers of Aave, Lido, Sky, EigenLayer, Pendle and 90+ more, every hour.",
+ "about": "# DeFi protocols: TVL · ethereum\n\n1.0.0 · huynguyen\n\nEach DeFi protocol's TVL over every coin, in dollars, every hour, put on its own token: Aave on AAVE, Lido on LDO…\n\n## The data idea\n\nA protocol's TVL is the use behind its token: more dollars put into it is more business, and less is users leaving.\n\nThe contracts of the protocols with a token of the coin list, 98 of them: Aave on AAVE, Lido on LDO, Sky on SKY,\nEigenLayer on EIGEN, Pendle on PENDLE, Morpho on MORPHO…, and the bridges to a chain on its token (Arbitrum on ARB, Polygon\non POL, Optimism on OP…). Every other coin has no number. The same contracts, coin by coin, are in the DeFi template.\n\n## Features\n\n- `eth.defi.protocol.tvl`: the dollars all of the protocol's contracts hold, over every coin, at `close_5m`, on its token.\n\nLimits of the data:\n- A level is the coins a contract took in minus those it sent out since the run's first day: over the meta's window, from\n  2021-01-01, that is the contract's real holding; an idea started later counts from its own first day.\n- Lending markets hold what is not lent out, liquid staking tokens are not in the coin list and ETH sent by a contract\n  is not seen: this is the protocol's TVL in the listed coins, well under what dashboards show; read its changes.\n\n## How an idea reads it\n\n`<Node type=\"load_template_data\" name=\"eth.defi.protocol.tvl\" out=\"L\"/>`: one number per protocol token and hour, no\nnumber on any other coin; every node after it is yours.\n\n## Ideas\n\n- A protocol gaining TVL: its TVL over 6 hours against 2 days (idea1).\n- TVL per dollar of the token: `eth.defi.protocol.tvl` over the token's market cap.\n\n## Not offered\n\nNodes that reach the wallets (`get`, `select`, `collapse`, `level`, `weight`) or write data out (`save_data`, `debug_print`, `print_shape`): Save refuses them, and says why.\n\n\n# DeFi protocols: volume · ethereum\n\n1.0.0 · huynguyen\n\nEach DeFi protocol's volume over every coin, in dollars, every hour, put on its own token.\n\n## The data idea\n\nDeposits and withdrawals are a protocol's business moving: a protocol used more than usual is news its token may not\nshow yet.\n\nThe contracts of the protocols with a token of the coin list, 98 of them: Aave on AAVE, Lido on LDO, Sky on SKY,\nEigenLayer on EIGEN, Pendle on PENDLE, Morpho on MORPHO…, and the bridges to a chain on its token (Arbitrum on ARB, Polygon\non POL, Optimism on OP…). Every other coin has no number. The same contracts, coin by coin, are in the DeFi template.\n\n## Features\n\n- `eth.defi.protocol.volume`: the dollars moved into and out of the protocol's contracts this hour, over every coin.\n\nLimits of the data: no revenue (interest and rewards move no coins); a vault passing deposits on counts each move.\n\n## How an idea reads it\n\n`<Node type=\"load_template_data\" name=\"eth.defi.protocol.volume\" out=\"V\"/>`: one number per protocol token and hour, no\nnumber on any other coin; every node after it is yours.\n\n## Ideas\n\n- A protocol used more than usual: volume over 6 hours against 2 days (idea1).\n- Volume per dollar of the token: a week of `eth.defi.protocol.volume` over its market cap.\n\n## Not offered\n\nNodes that reach the wallets (`get`, `select`, `collapse`, `level`, `weight`) or write data out (`save_data`, `debug_print`, `print_shape`): Save refuses them, and says why.\n\n\n# DeFi protocols: activity · ethereum\n\n1.0.0 · huynguyen\n\nHow many transfers of any coin go into or out of each DeFi protocol's contracts every hour, put on its own token.\n\n## The data idea\n\nCounting transfers, not dollars, shows a protocol's crowd: many small deposits, not a few whales.\n\nThe contracts of the protocols with a token of the coin list, 98 of them: Aave on AAVE, Lido on LDO, Sky on SKY,\nEigenLayer on EIGEN, Pendle on PENDLE, Morpho on MORPHO…, and the bridges to a chain on its token (Arbitrum on ARB, Polygon\non POL, Optimism on OP…). Every other coin has no number. The same contracts, coin by coin, are in the DeFi template.\n\n## Features\n\n- `eth.defi.protocol.transfers`: how many times any coin was sent into or out of the protocol's contracts this hour.\n\nLimits of the data: these count transfers, not people.\n\n## How an idea reads it\n\n`<Node type=\"load_template_data\" name=\"eth.defi.protocol.transfers\" out=\"T\"/>`: one number per protocol token and hour,\nno number on any other coin; every node after it is yours.\n\n## Ideas\n\n- A protocol used more than usual: transfers over 6 hours against 2 days (idea1).\n- A crowd of small deposits: `eth.defi.protocol.transfers` over `eth.defi.protocol.volume` of the volume template.\n\n## Not offered\n\nNodes that reach the wallets (`get`, `select`, `collapse`, `level`, `weight`) or write data out (`save_data`, `debug_print`, `print_shape`): Save refuses them, and says why.\n",
+ "chain": "ethereum",
+ "combiner": "mnpStar",
+ "idea": "<Combo>\n  <Mnp moduleId=\"mnpStar\" booksize=\"20e6\">\n    <Nodes>\n      <!-- A protocol's TVL over 6 hours against 2 days, on its token: a protocol gaining TVL, long it -->\n      <Node type=\"load_template_data\" name=\"eth.defi.protocol.tvl\" out=\"A\"/>\n      <Node type=\"rolling_mean\" in=\"A\" window=\"6\" out=\"a_short\"/>\n      <Node type=\"rolling_mean\" in=\"A\" window=\"48\" out=\"a_long\"/>\n      <Node type=\"div\" in=\"a_short,a_long\" out=\"r\"/>\n      <Node type=\"clip\" in=\"r\" lo=\"0\" hi=\"5\" out=\"rc\"/>\n      <Node type=\"rolling_decay\" in=\"rc\" window=\"12\" out=\"S\"/>\n      <Node type=\"universe\" in=\"S\" universeId=\"MinCap20MVol2M_NF10\" out=\"Su\"/>\n      <Node type=\"csznormalize\" in=\"Su\" out=\"alpha\"/>\n    </Nodes>\n  </Mnp>\n</Combo>",
+ "features": [
+  {
+   "name": "eth.defi.protocol.tvl",
+   "about": "A protocol's TVL over every coin, in dollars, put on its own token's coin.",
+   "outputUnit": "dollars, in [0, ∞); no number on a coin that is no protocol's token",
+   "formula": "",
+   "params": []
+  },
+  {
+   "name": "eth.defi.protocol.volume",
+   "about": "A protocol's volume over every coin this hour, in dollars, put on its own token's coin.",
+   "outputUnit": "dollars this hour, in [0, ∞); no number on a coin that is no protocol's token",
+   "formula": "",
+   "params": []
+  },
+  {
+   "name": "eth.defi.protocol.transfers",
+   "about": "How many transfers of any coin went into or out of a protocol's contracts this hour, put on its own token's coin.",
+   "outputUnit": "a count of transfers, an integer in [0, ∞); no number on a coin that is no protocol's token",
+   "formula": "",
+   "params": []
+  }
+ ]
+}

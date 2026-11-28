@@ -1,0 +1,305 @@
+{
+ "id": "solana-cex-flow-0016",
+ "name": "solana-cex-flow",
+ "version": "1.0.5",
+ "author": "huynguyen",
+ "public": true,
+ "versions": [
+  "1.0.0",
+  "1.0.1",
+  "1.0.2",
+  "1.0.3",
+  "1.0.4",
+  "1.0.5"
+ ],
+ "changelog": "## 1.0.5 · huynguyen · 2026-11-11\n\nBinance moved to new wallets after the 29-30 October 2026 hack: 12 wallets from its proof-of-reserves list added (1 hot, 1 cold, 4 Ceffu custody, 6 other). Also 1 Gate.US wallet the list lacked, found in proof-of-reserves lists, DefiLlama and deposit sweeps. Every earlier wallet kept, so history is unchanged. Formulas unchanged.\n\n- wallets 810 -> 823\n\n## 1.0.4 · huynguyen · 2026-10-29\n\n810 exchange wallets (was 522): 288 more, each checked on chain. Upbit joins with 100 wallets (new exchange values korea and upbit); Coinbase gains 124 cold wallets and stake accounts, Bybit 22, Kraken 8, Binance 6, OKX 6 and 14 other exchanges a few each.\n\n- feature solana.cex.flow changed\n- feature solana.cex.wallets changed\n- feature solana.cex.largest changed\n- feature solana.cex.internal changed\n- feature solana.cex.crossvenue changed\n- feature solana.cex.exchanges changed\n- feature solana.cex.size changed\n- wallets 522 -> 810\n\n## 1.0.3 · huynguyen · 2026-10-28\n\n29 more exchange wallets (withdrawal and gas wallets the exchanges refill, a Binance sweeper, an OKX wallet in its proof of reserves): 522 in all.\n\n- feature solana.cex.flow changed\n- feature solana.cex.wallets changed\n- feature solana.cex.largest changed\n- feature solana.cex.internal changed\n- feature solana.cex.crossvenue changed\n- feature solana.cex.exchanges changed\n- feature solana.cex.size changed\n- wallets 493 -> 522\n\n## 1.0.2 · huynguyen · 2026-10-28\n\n10 more exchange wallets (9 Coinbase hot wallets, 1 OKX wallet from its proof of reserves): 493 in all.\n\n- wallets 483 -> 493\n\n## 1.0.1 · huynguyen · 2026-10-28\n\n59 more exchange wallets from public sources (OKX proof of reserves 50, Bitfinex 5, HTX 1, Crypto.com 1, Robinhood 1, Gemini 1): 483 in all.\n\n- feature solana.cex.flow changed\n- feature solana.cex.wallets changed\n- feature solana.cex.largest changed\n- feature solana.cex.internal changed\n- feature solana.cex.crossvenue changed\n- feature solana.cex.exchanges changed\n- feature solana.cex.size changed\n- wallets 424 -> 483\n\n## 1.0.0 · huynguyen · 2026-10-28\n\nFirst version: the exchange wallets of Solana the chain store knows (424), grouped by the 19/10 rule.\n",
+ "commission": 20.0,
+ "title": "CEX flows · solana",
+ "description": "810 exchange addresses on solana, combined from Coinbase, Upbit, OKX, Bybit, OSL Exchange, Binance, Bitkub, SwissBorg and other exchanges: the coins they take in and send out, every hour. The chain's data, and every run of it, starts 2022-04-01.",
+ "about": "# CEX flows · solana\n\n1.0.5 · huynguyen\n\n810 exchange addresses on solana, combined from Coinbase, Upbit, OKX, Bybit, OSL Exchange, Binance, Bitkub, SwissBorg and other exchanges: the coins they take in and send out, every hour. The chain's data, and every run of it, starts 2022-04-01.\n\n## The data idea\n\nCoins sent to an exchange are about to be sold; coins taken off it are being kept. These features measure both, per coin and hour, and tell apart moves inside one exchange from moves between exchanges.\n\n## Features\n\nEvery datafield is one number per coin and hour: what the wallets of the exchange chosen took in or sent out that hour.\n\n## How an idea reads it\n\n`<Node type=\"load_template_data\" name=\"solana.cex.flow\" side=\"net\" unit=\"shares\" out=\"N\"/>`: one number per coin and hour; every node after it is yours.\n\n- `side`: `net` = in − out; `gross` = in + out, wallet by wallet; `in` = deposits; `out` = withdrawals, as a positive number.\n- `scope=\"exchange\"`: each exchange's wallets are summed first, so a cold wallet refilling a hot one cancels out.\n- `unit`: the values listed under each datafield above.\n- `exchange`: `all` wallets; or one of 6 groups that split every exchange between them, so they add up to `all`: `us`, `eu` (with the UK and Switzerland), `korea`, `offshore`, `custody`, `other` (every exchange in none of the others); or one of the largest exchanges alone: `binance`, `coinbase`, `okx`, `bybit`, `upbit`, `kraken`, `htx`, `kucoin`, `crypto-com`. Each value's exchanges show under it on the Features tab.\n- `class`: all wallets, or only the `hot`, `cold`, `custody` or `other` ones, the kind each wallet is labelled; `exchange` then picks among them (`exchange=\"custody\"` is the custodians, `class=\"custody\"` any exchange's custody wallets).\n\n## Ideas\n\n- Deposits outweighing withdrawals: `rolling_sum` of `solana.cex.flow` net over that of gross, decayed, flipped (idea1).\n- Exchanges refilling hot wallets: `solana.cex.internal` over `solana.cex.flow` gross, averaged over a day.\n\n## Not offered\n\nNodes that reach the wallets (`get`, `select`, `collapse`, `level`, `weight`) or write data out (`save_data`, `debug_print`, `print_shape`): Save refuses them, and says why.\n",
+ "chain": "solana",
+ "combiner": "mnpStar",
+ "idea": "<Combo>\n  <Mnp moduleId=\"mnpStar\" booksize=\"20e6\">\n    <Nodes>\n      <!-- N: net coins moved into the exchanges per coin and hour; G: the same moves counted both ways -->\n      <Node type=\"load_template_data\" name=\"solana.cex.flow\" side=\"net\" unit=\"shares\" out=\"N\"/>\n      <Node type=\"load_template_data\" name=\"solana.cex.flow\" side=\"gross\" unit=\"shares\" out=\"G\"/>\n      <!-- Deposits outweighing withdrawals over 4 hours is coin about to be sold: short it -->\n      <Node type=\"rolling_sum\" in=\"N\" window=\"4\" out=\"rn\"/>\n      <Node type=\"rolling_sum\" in=\"G\" window=\"4\" out=\"rg\"/>\n      <Node type=\"div\" in=\"rn,rg\" out=\"r\"/>\n      <Node type=\"rolling_decay\" in=\"r\" window=\"72\" out=\"d\"/>\n      <Node type=\"flip\" in=\"d\" out=\"S\"/>\n      <Node type=\"universe\" in=\"S\" universeId=\"MinCap20MVol2M_NF10\" out=\"Su\"/>\n      <Node type=\"csznormalize\" in=\"Su\" out=\"alpha\"/>\n    </Nodes>\n  </Mnp>\n</Combo>",
+ "features": [
+  {
+   "name": "solana.cex.flow",
+   "about": "Coins moved into or out of the exchange wallets this hour, per coin.",
+   "outputUnit": "shares, or dollars with unit=dollar, this hour; net in (−∞, ∞), gross, in and out in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "side",
+     "values": "net,gross,in,out",
+     "default": "net",
+     "about": "net: in − out; gross: in + out; in: deposits; out: withdrawals, positive"
+    },
+    {
+     "name": "scope",
+     "values": "wallet,exchange",
+     "default": "wallet",
+     "about": "exchange: each exchange's wallets summed first, so moves inside one exchange cancel"
+    },
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares"
+    },
+    {
+     "name": "exchange",
+     "values": "all,us,eu,korea,offshore,custody,other,binance,coinbase,okx,bybit,upbit,kraken,htx,kucoin,crypto-com",
+     "default": "all",
+     "about": "all: every wallet; us: coinbase, kraken, robinhood, coinlist, ftx-us, gate-us, gemini (US); eu: swissborg, bitstamp, cex-io, bitvavo (Europe with the UK and Switzerland); korea: upbit (Korea); offshore: okx, bybit, binance, backpack-exchange, kucoin, bitget, gate-io, deribit and 31 more (offshore, global); custody: ceffu (custodians, prime brokers, OTC desks); other: osl-exchange, bitkub, coindcx, indodax, valr, hashkey-exchange, bitlo, arkham and 2 more (every exchange in none of the five above: Japan, India, Turkey, Iran, Australia, Latin America...); binance, coinbase, okx, bybit, upbit, kraken, htx, kucoin, crypto-com: that exchange alone",
+     "exchanges": [
+      "binance",
+      "coinbase",
+      "okx",
+      "bybit",
+      "upbit",
+      "kraken",
+      "htx",
+      "kucoin",
+      "crypto-com"
+     ]
+    },
+    {
+     "name": "class",
+     "values": "all,hot,cold,custody,other",
+     "default": "all",
+     "about": "the wallets of one kind: hot, cold, custody or other; all is every wallet"
+    }
+   ]
+  },
+  {
+   "name": "solana.cex.wallets",
+   "about": "How many exchange wallets received (in) or sent (out) the coin this hour.",
+   "outputUnit": "a count of wallets, an integer in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "side",
+     "values": "in,out",
+     "default": "in"
+    },
+    {
+     "name": "exchange",
+     "values": "all,us,eu,korea,offshore,custody,other,binance,coinbase,okx,bybit,upbit,kraken,htx,kucoin,crypto-com",
+     "default": "all",
+     "about": "all: every wallet; us: coinbase, kraken, robinhood, coinlist, ftx-us, gate-us, gemini (US); eu: swissborg, bitstamp, cex-io, bitvavo (Europe with the UK and Switzerland); korea: upbit (Korea); offshore: okx, bybit, binance, backpack-exchange, kucoin, bitget, gate-io, deribit and 31 more (offshore, global); custody: ceffu (custodians, prime brokers, OTC desks); other: osl-exchange, bitkub, coindcx, indodax, valr, hashkey-exchange, bitlo, arkham and 2 more (every exchange in none of the five above: Japan, India, Turkey, Iran, Australia, Latin America...); binance, coinbase, okx, bybit, upbit, kraken, htx, kucoin, crypto-com: that exchange alone",
+     "exchanges": [
+      "binance",
+      "coinbase",
+      "okx",
+      "bybit",
+      "upbit",
+      "kraken",
+      "htx",
+      "kucoin",
+      "crypto-com"
+     ]
+    },
+    {
+     "name": "class",
+     "values": "all,hot,cold,custody,other",
+     "default": "all",
+     "about": "the wallets of one kind: hot, cold, custody or other; all is every wallet"
+    }
+   ]
+  },
+  {
+   "name": "solana.cex.largest",
+   "about": "The biggest single wallet move of the coin this hour: deposit (in) or withdrawal (out).",
+   "outputUnit": "shares, or dollars with unit=dollar, in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "side",
+     "values": "in,out",
+     "default": "in"
+    },
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares"
+    },
+    {
+     "name": "exchange",
+     "values": "all,us,eu,korea,offshore,custody,other,binance,coinbase,okx,bybit,upbit,kraken,htx,kucoin,crypto-com",
+     "default": "all",
+     "about": "all: every wallet; us: coinbase, kraken, robinhood, coinlist, ftx-us, gate-us, gemini (US); eu: swissborg, bitstamp, cex-io, bitvavo (Europe with the UK and Switzerland); korea: upbit (Korea); offshore: okx, bybit, binance, backpack-exchange, kucoin, bitget, gate-io, deribit and 31 more (offshore, global); custody: ceffu (custodians, prime brokers, OTC desks); other: osl-exchange, bitkub, coindcx, indodax, valr, hashkey-exchange, bitlo, arkham and 2 more (every exchange in none of the five above: Japan, India, Turkey, Iran, Australia, Latin America...); binance, coinbase, okx, bybit, upbit, kraken, htx, kucoin, crypto-com: that exchange alone",
+     "exchanges": [
+      "binance",
+      "coinbase",
+      "okx",
+      "bybit",
+      "upbit",
+      "kraken",
+      "htx",
+      "kucoin",
+      "crypto-com"
+     ]
+    },
+    {
+     "name": "class",
+     "values": "all,hot,cold,custody,other",
+     "default": "all",
+     "about": "the wallets of one kind: hot, cold, custody or other; all is every wallet"
+    }
+   ]
+  },
+  {
+   "name": "solana.cex.internal",
+   "about": "Coins moved between wallets of one exchange, such as cold wallets refilling hot ones.",
+   "outputUnit": "shares, or dollars with unit=dollar, this hour, in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares"
+    },
+    {
+     "name": "exchange",
+     "values": "all,us,eu,korea,offshore,custody,other,binance,coinbase,okx,bybit,upbit,kraken,htx,kucoin,crypto-com",
+     "default": "all",
+     "about": "all: every wallet; us: coinbase, kraken, robinhood, coinlist, ftx-us, gate-us, gemini (US); eu: swissborg, bitstamp, cex-io, bitvavo (Europe with the UK and Switzerland); korea: upbit (Korea); offshore: okx, bybit, binance, backpack-exchange, kucoin, bitget, gate-io, deribit and 31 more (offshore, global); custody: ceffu (custodians, prime brokers, OTC desks); other: osl-exchange, bitkub, coindcx, indodax, valr, hashkey-exchange, bitlo, arkham and 2 more (every exchange in none of the five above: Japan, India, Turkey, Iran, Australia, Latin America...); binance, coinbase, okx, bybit, upbit, kraken, htx, kucoin, crypto-com: that exchange alone",
+     "exchanges": [
+      "binance",
+      "coinbase",
+      "okx",
+      "bybit",
+      "upbit",
+      "kraken",
+      "htx",
+      "kucoin",
+      "crypto-com"
+     ]
+    },
+    {
+     "name": "class",
+     "values": "all,hot,cold,custody,other",
+     "default": "all",
+     "about": "the wallets of one kind: hot, cold, custody or other; all is every wallet"
+    }
+   ]
+  },
+  {
+   "name": "solana.cex.crossvenue",
+   "about": "Coins moved from one exchange to another this hour.",
+   "outputUnit": "shares, or dollars with unit=dollar, this hour, in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares"
+    },
+    {
+     "name": "exchange",
+     "values": "all,us,eu,korea,offshore,custody,other,binance,coinbase,okx,bybit,upbit,kraken,htx,kucoin,crypto-com",
+     "default": "all",
+     "about": "all: every wallet; us: coinbase, kraken, robinhood, coinlist, ftx-us, gate-us, gemini (US); eu: swissborg, bitstamp, cex-io, bitvavo (Europe with the UK and Switzerland); korea: upbit (Korea); offshore: okx, bybit, binance, backpack-exchange, kucoin, bitget, gate-io, deribit and 31 more (offshore, global); custody: ceffu (custodians, prime brokers, OTC desks); other: osl-exchange, bitkub, coindcx, indodax, valr, hashkey-exchange, bitlo, arkham and 2 more (every exchange in none of the five above: Japan, India, Turkey, Iran, Australia, Latin America...); binance, coinbase, okx, bybit, upbit, kraken, htx, kucoin, crypto-com: that exchange alone",
+     "exchanges": [
+      "binance",
+      "coinbase",
+      "okx",
+      "bybit",
+      "upbit",
+      "kraken",
+      "htx",
+      "kucoin",
+      "crypto-com"
+     ]
+    },
+    {
+     "name": "class",
+     "values": "all,hot,cold,custody,other",
+     "default": "all",
+     "about": "the wallets of one kind: hot, cold, custody or other; all is every wallet"
+    }
+   ]
+  },
+  {
+   "name": "solana.cex.exchanges",
+   "about": "How many exchanges took in (in) or let out (out) the coin this hour, on balance.",
+   "outputUnit": "a count of exchanges, an integer in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "side",
+     "values": "in,out",
+     "default": "in"
+    },
+    {
+     "name": "exchange",
+     "values": "all,us,eu,korea,offshore,custody,other,binance,coinbase,okx,bybit,upbit,kraken,htx,kucoin,crypto-com",
+     "default": "all",
+     "about": "all: every wallet; us: coinbase, kraken, robinhood, coinlist, ftx-us, gate-us, gemini (US); eu: swissborg, bitstamp, cex-io, bitvavo (Europe with the UK and Switzerland); korea: upbit (Korea); offshore: okx, bybit, binance, backpack-exchange, kucoin, bitget, gate-io, deribit and 31 more (offshore, global); custody: ceffu (custodians, prime brokers, OTC desks); other: osl-exchange, bitkub, coindcx, indodax, valr, hashkey-exchange, bitlo, arkham and 2 more (every exchange in none of the five above: Japan, India, Turkey, Iran, Australia, Latin America...); binance, coinbase, okx, bybit, upbit, kraken, htx, kucoin, crypto-com: that exchange alone",
+     "exchanges": [
+      "binance",
+      "coinbase",
+      "okx",
+      "bybit",
+      "upbit",
+      "kraken",
+      "htx",
+      "kucoin",
+      "crypto-com"
+     ]
+    },
+    {
+     "name": "class",
+     "values": "all,hot,cold,custody,other",
+     "default": "all",
+     "about": "the wallets of one kind: hot, cold, custody or other; all is every wallet"
+    }
+   ]
+  },
+  {
+   "name": "solana.cex.size",
+   "about": "How big the moves are among the wallets receiving (in) or sending (out) the coin this hour.",
+   "outputUnit": "shares, or dollars with unit=dollar, in [0, ∞); stat=hhi: an index in [0, 1]",
+   "formula": "",
+   "params": [
+    {
+     "name": "side",
+     "values": "in,out",
+     "default": "in"
+    },
+    {
+     "name": "stat",
+     "values": "median,mean,hhi",
+     "default": "median",
+     "about": "hhi: how much of it one wallet holds, 1 when a single wallet moves it all"
+    },
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares"
+    },
+    {
+     "name": "exchange",
+     "values": "all,us,eu,korea,offshore,custody,other,binance,coinbase,okx,bybit,upbit,kraken,htx,kucoin,crypto-com",
+     "default": "all",
+     "about": "all: every wallet; us: coinbase, kraken, robinhood, coinlist, ftx-us, gate-us, gemini (US); eu: swissborg, bitstamp, cex-io, bitvavo (Europe with the UK and Switzerland); korea: upbit (Korea); offshore: okx, bybit, binance, backpack-exchange, kucoin, bitget, gate-io, deribit and 31 more (offshore, global); custody: ceffu (custodians, prime brokers, OTC desks); other: osl-exchange, bitkub, coindcx, indodax, valr, hashkey-exchange, bitlo, arkham and 2 more (every exchange in none of the five above: Japan, India, Turkey, Iran, Australia, Latin America...); binance, coinbase, okx, bybit, upbit, kraken, htx, kucoin, crypto-com: that exchange alone",
+     "exchanges": [
+      "binance",
+      "coinbase",
+      "okx",
+      "bybit",
+      "upbit",
+      "kraken",
+      "htx",
+      "kucoin",
+      "crypto-com"
+     ]
+    },
+    {
+     "name": "class",
+     "values": "all,hot,cold,custody,other",
+     "default": "all",
+     "about": "the wallets of one kind: hot, cold, custody or other; all is every wallet"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,244 @@
+{
+ "id": "ethereum-funds-0017",
+ "name": "ethereum-funds",
+ "version": "1.0.0",
+ "author": "huynguyen",
+ "public": true,
+ "versions": [
+  "1.0.0"
+ ],
+ "changelog": "## 1.0.0 · huynguyen · 2026-10-28\n\nFirst version: 265 addresses of 21 crypto funds on ethereum_full, market makers apart from VCs.\n",
+ "commission": 10.0,
+ "title": "Funds · ethereum",
+ "description": "20+ crypto funds on ethereum, the market makers apart from the venture funds and the others: what they hold of each coin and what they move, every hour. Every address read on the full ethereum cache, from 2021-01-01.",
+ "about": "# Funds · ethereum\n\n1.0.0 · huynguyen\n\n20+ crypto funds on ethereum, the market makers apart from the venture funds and the others: what they hold of each coin and what they move, every hour. Every address read on the full ethereum cache, from 2021-01-01.\n\n## The data idea\n\nFunds trade on information and size: a VC sending tokens to a market maker or to an exchange is getting ready to sell, market makers building inventory ahead of a listing or a campaign, several funds entering the same coin at once is a shared view. These features measure what the funds hold, what they move, who moves together, and between whom.\n\n## Features\n\nEvery datafield is one number per coin and hour, from the addresses of the funds and role chosen; the ratios stay between 0 and 1.\n\n## How an idea reads it\n\n`<Node type=\"load_template_data\" name=\"eth.funds.flow\" side=\"net\" scope=\"fund\" unit=\"shares\" out=\"N\"/>`: one number per coin and hour; every node after it is yours (rolling, z-score, against price, across coins).\n\n- `fund`: `all` funds, `marketmaker` (the market makers), `vc` (the venture funds) or `other` (trading and lending desks, asset managers and others); the three add up to `all`.\n- `role`: `own` = the funds' own wallets (default); `exchange` = their deposit addresses at exchanges, so coins `in` there were sent to an exchange; `client` = the addresses their clients pay into; `all` = every address.\n- `side`: `net` = in − out; `gross` = in + out; `in` = coins received; `out` = coins sent, as a positive number.\n- `scope=\"fund\"`: each fund's wallets are summed first, so a fund moving coins between its own wallets cancels out.\n- `unit`: `shares` = coins; `dollar` = coins times the price (Binance's 5-minute close `close_5m` at the hour). A fraction, a count or a ratio takes no `unit`.\n- A move is a position against the previous hour's; positions add up from 2021-01-01, the data's first day.\n\n## Ideas\n\n- Funds taking a coin in on balance: `rolling_sum` of `eth.funds.flow` net over that of gross, scope fund, decayed (idea1).\n- Funds sending coins to exchanges: `eth.funds.flow role=\"exchange\" side=\"in\"` over a day, flipped.\n- VCs handing tokens over: `eth.funds.crossfund fund=\"vc\"` against its own month, flipped.\n- A shared view: `rolling_delta` of `eth.funds.funds` or the day's `eth.funds.movers side=\"in\"`.\n- Distribution: `eth.funds.turnover fund=\"vc\"` rising above its own month.\n\n## Not offered\n\nNodes that reach the wallets (`get`, `select`, `collapse`, `level`, `weight`) or write data out (`save_data`, `debug_print`, `print_shape`): Save refuses them, and says why.\n",
+ "chain": "ethereum",
+ "combiner": "mnpStar",
+ "idea": "<Combo>\n  <Mnp moduleId=\"mnpStar\" booksize=\"20e6\">\n    <Nodes>\n      <!-- N: coins the funds took in on balance, fund by fund summed, per coin and hour; G: the same moves counted both ways -->\n      <Node type=\"load_template_data\" name=\"eth.funds.flow\" side=\"net\" scope=\"fund\" unit=\"shares\" out=\"N\"/>\n      <Node type=\"load_template_data\" name=\"eth.funds.flow\" side=\"gross\" scope=\"fund\" unit=\"shares\" out=\"G\"/>\n      <!-- Funds taking a coin in over a day is money that believes in it: long it -->\n      <Node type=\"rolling_sum\" in=\"N\" window=\"24\" out=\"rn\"/>\n      <Node type=\"rolling_sum\" in=\"G\" window=\"24\" out=\"rg\"/>\n      <Node type=\"div\" in=\"rn,rg\" out=\"r\"/>\n      <Node type=\"rolling_decay\" in=\"r\" window=\"72\" out=\"d\"/>\n      <Node type=\"universe\" in=\"d\" universeId=\"MinCap20MVol2M_NF10\" out=\"Su\"/>\n      <Node type=\"csznormalize\" in=\"Su\" out=\"alpha\"/>\n    </Nodes>\n  </Mnp>\n</Combo>",
+ "features": [
+  {
+   "name": "eth.funds.holding",
+   "about": "Coins the funds hold, summed per coin: their inventory, every move since 2021-01-01 netted.",
+   "outputUnit": "shares, or dollars with unit=dollar, in (−∞, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares"
+    },
+    {
+     "name": "fund",
+     "values": "all,marketmaker,vc,other",
+     "default": "all",
+     "about": "all: every fund; marketmaker: the market makers; vc: the venture funds; other: trading and lending desks, asset managers and others"
+    },
+    {
+     "name": "role",
+     "values": "all,own,exchange,client",
+     "default": "own",
+     "about": "own: the funds' own wallets; exchange: their deposit addresses at exchanges, coins in were sent to that exchange; client: where their clients pay in; all: every address"
+    }
+   ]
+  },
+  {
+   "name": "eth.funds.share",
+   "about": "The part of what all the funds hold of the coin that the market makers, the VCs or the other funds hold, 0 to 1.",
+   "outputUnit": "a fraction in [0, 1]",
+   "formula": "",
+   "params": [
+    {
+     "name": "fund",
+     "values": "marketmaker,vc,other",
+     "default": "vc",
+     "about": "marketmaker: the market makers' part; vc: the VCs'; other: the other funds'"
+    },
+    {
+     "name": "role",
+     "values": "all,own,exchange,client",
+     "default": "own",
+     "about": "own: the funds' own wallets; exchange: their deposit addresses at exchanges, coins in were sent to that exchange; client: where their clients pay in; all: every address"
+    }
+   ]
+  },
+  {
+   "name": "eth.funds.funds",
+   "about": "How many funds hold the coin: one more is a fund entering it, one fewer a fund leaving.",
+   "outputUnit": "a count of funds, an integer in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "fund",
+     "values": "all,marketmaker,vc,other",
+     "default": "all",
+     "about": "all: every fund; marketmaker: the market makers; vc: the venture funds; other: trading and lending desks, asset managers and others"
+    },
+    {
+     "name": "role",
+     "values": "all,own,exchange,client",
+     "default": "own",
+     "about": "own: the funds' own wallets; exchange: their deposit addresses at exchanges, coins in were sent to that exchange; client: where their clients pay in; all: every address"
+    }
+   ]
+  },
+  {
+   "name": "eth.funds.concentration",
+   "about": "How much of the funds' holding of the coin sits with a single fund: 1 when one fund holds it all.",
+   "outputUnit": "an index in [0, 1]",
+   "formula": "",
+   "params": [
+    {
+     "name": "fund",
+     "values": "all,marketmaker,vc,other",
+     "default": "all",
+     "about": "all: every fund; marketmaker: the market makers; vc: the venture funds; other: trading and lending desks, asset managers and others"
+    },
+    {
+     "name": "role",
+     "values": "all,own,exchange,client",
+     "default": "own",
+     "about": "own: the funds' own wallets; exchange: their deposit addresses at exchanges, coins in were sent to that exchange; client: where their clients pay in; all: every address"
+    }
+   ]
+  },
+  {
+   "name": "eth.funds.flow",
+   "about": "Coins the funds took in or sent out this hour, per coin.",
+   "outputUnit": "shares, or dollars with unit=dollar, this hour; net in (−∞, ∞), gross, in and out in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "side",
+     "values": "net,gross,in,out",
+     "default": "net",
+     "about": "net: in − out; gross: in + out; in: coins received; out: coins sent, positive"
+    },
+    {
+     "name": "scope",
+     "values": "wallet,fund",
+     "default": "wallet",
+     "about": "fund: each fund's wallets summed first, so moves inside one fund cancel"
+    },
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares"
+    },
+    {
+     "name": "fund",
+     "values": "all,marketmaker,vc,other",
+     "default": "all",
+     "about": "all: every fund; marketmaker: the market makers; vc: the venture funds; other: trading and lending desks, asset managers and others"
+    },
+    {
+     "name": "role",
+     "values": "all,own,exchange,client",
+     "default": "own",
+     "about": "own: the funds' own wallets; exchange: their deposit addresses at exchanges, coins in were sent to that exchange; client: where their clients pay in; all: every address"
+    }
+   ]
+  },
+  {
+   "name": "eth.funds.movers",
+   "about": "How many funds took in (in) or sent out (out) the coin this hour, on balance: how broad the buying or selling is.",
+   "outputUnit": "a count of funds, an integer in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "side",
+     "values": "in,out",
+     "default": "in"
+    },
+    {
+     "name": "fund",
+     "values": "all,marketmaker,vc,other",
+     "default": "all",
+     "about": "all: every fund; marketmaker: the market makers; vc: the venture funds; other: trading and lending desks, asset managers and others"
+    },
+    {
+     "name": "role",
+     "values": "all,own,exchange,client",
+     "default": "own",
+     "about": "own: the funds' own wallets; exchange: their deposit addresses at exchanges, coins in were sent to that exchange; client: where their clients pay in; all: every address"
+    }
+   ]
+  },
+  {
+   "name": "eth.funds.internal",
+   "about": "Coins moved between wallets of one fund this hour, such as a cold wallet refilling a trading one.",
+   "outputUnit": "shares, or dollars with unit=dollar, this hour, in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares"
+    },
+    {
+     "name": "fund",
+     "values": "all,marketmaker,vc,other",
+     "default": "all",
+     "about": "all: every fund; marketmaker: the market makers; vc: the venture funds; other: trading and lending desks, asset managers and others"
+    },
+    {
+     "name": "role",
+     "values": "all,own,exchange,client",
+     "default": "own",
+     "about": "own: the funds' own wallets; exchange: their deposit addresses at exchanges, coins in were sent to that exchange; client: where their clients pay in; all: every address"
+    }
+   ]
+  },
+  {
+   "name": "eth.funds.crossfund",
+   "about": "Coins moved from one fund to another this hour, such as a VC handing tokens to a market maker.",
+   "outputUnit": "shares, or dollars with unit=dollar, this hour, in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares"
+    },
+    {
+     "name": "fund",
+     "values": "all,marketmaker,vc,other",
+     "default": "all",
+     "about": "all: every fund; marketmaker: the market makers; vc: the venture funds; other: trading and lending desks, asset managers and others"
+    },
+    {
+     "name": "role",
+     "values": "all,own,exchange,client",
+     "default": "own",
+     "about": "own: the funds' own wallets; exchange: their deposit addresses at exchanges, coins in were sent to that exchange; client: where their clients pay in; all: every address"
+    }
+   ]
+  },
+  {
+   "name": "eth.funds.turnover",
+   "about": "Coins the funds moved this hour against what they hold: a market maker's churn, or a holder starting to distribute.",
+   "outputUnit": "a ratio in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "floor",
+     "values": "1000,10000,100000",
+     "default": "10000",
+     "about": "dollars: a holding under it gives no number, a ratio over dust is noise",
+     "anyNumber": true
+    },
+    {
+     "name": "fund",
+     "values": "all,marketmaker,vc,other",
+     "default": "all",
+     "about": "all: every fund; marketmaker: the market makers; vc: the venture funds; other: trading and lending desks, asset managers and others"
+    },
+    {
+     "name": "role",
+     "values": "all,own,exchange,client",
+     "default": "own",
+     "about": "own: the funds' own wallets; exchange: their deposit addresses at exchanges, coins in were sent to that exchange; client: where their clients pay in; all: every address"
+    }
+   ]
+  }
+ ]
+}

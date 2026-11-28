@@ -1,0 +1,309 @@
+{
+ "id": "bsc-cex-flow-0008",
+ "name": "bsc-cex-flow",
+ "version": "1.0.2",
+ "author": "huynguyen",
+ "public": true,
+ "versions": [
+  "1.0.0",
+  "1.0.1",
+  "1.0.2"
+ ],
+ "changelog": "## 1.0.2 · huynguyen · 2026-11-11\n\nBinance moved to new wallets after the 29-30 October 2026 hack: 13 wallets from its proof-of-reserves list added (13 other). Also MEXC's hot wallet the list lacked, found in proof-of-reserves lists, DefiLlama and deposit sweeps. Every earlier wallet kept, so history is unchanged. Formulas unchanged. Binance's new hot wallets on this chain are not in the chain's address data yet, so they are not in the template.\n\n- wallets 1017 -> 1031\n\n## 1.0.1 · huynguyen · 2026-10-19\n\nThe exchange parameter, regrouped: the ten largest exchanges by name (binance, coinbase, okx, bybit, upbit, kraken, bithumb, htx, kucoin, crypto-com) and six groups that split every exchange between them, so the six add up to all: us, eu (with the UK and Switzerland), korea, offshore, custody, other. us_eu is now us and eu; every wallet is reachable through a group, not only through all. Wallets and formulas unchanged.\n\n- feature bsc.cex.flow changed\n- feature bsc.cex.wallets changed\n- feature bsc.cex.largest changed\n- feature bsc.cex.internal changed\n- feature bsc.cex.crossvenue changed\n- feature bsc.cex.exchanges changed\n- feature bsc.cex.size changed\n\n## 1.0.0 · huynguyen · 2026-10-18\n\nThe first version.\n",
+ "commission": 20.0,
+ "title": "CEX flows · bsc",
+ "description": "1000+ exchange addresses on bsc (BNB Chain), combined from Binance, Coinbase, OKX, BingX, Bitfinex, KuCoin, Bybit, Crypto.com and other exchanges: the coins they take in and send out, every hour.",
+ "about": "# CEX flows · bsc\n\n1.0.2 · huynguyen\n\n1000+ exchange addresses on bsc (BNB Chain), combined from Binance, Coinbase, OKX, BingX, Bitfinex, KuCoin, Bybit, Crypto.com and other exchanges: the coins they take in and send out, every hour.\n\n## The data idea\n\nCoins sent to an exchange are about to be sold; coins taken off it are being kept. These features measure both, per coin and hour, and tell apart moves inside one exchange from moves between exchanges.\n\n## Features\n\nEvery datafield is one number per coin and hour: what the wallets of the exchange chosen took in or sent out that hour.\n\n## How an idea reads it\n\n`<Node type=\"load_template_data\" name=\"bsc.cex.flow\" side=\"net\" unit=\"shares\" out=\"N\"/>`: one number per coin and hour; every node after it is yours.\n\n- `side`: `net` = in − out; `gross` = in + out, wallet by wallet; `in` = deposits; `out` = withdrawals, as a positive number.\n- `scope=\"exchange\"`: each exchange's wallets are summed first, so a cold wallet refilling a hot one cancels out.\n- `unit`: the values listed under each datafield above.\n- `exchange`: `all` wallets; or one of six groups that split every exchange between them, so the six add up to `all`: `us`, `eu` (with the UK and Switzerland), `korea`, `offshore`, `custody`, `other` (every exchange in none of the five); or one of the ten largest exchanges alone: `binance`, `coinbase`, `okx`, `bybit`, `upbit`, `kraken`, `bithumb`, `htx`, `kucoin`, `crypto-com` (coinbase with coinbase-prime). Each value's exchanges show under it on the Features tab.\n- `class`: all wallets, or only the `hot`, `cold`, `custody` or `other` ones, the kind each wallet is labelled; `exchange` then picks among them (`exchange=\"custody\"` is the custodians, `class=\"custody\"` any exchange's custody wallets).\n\n## Ideas\n\n- Deposits outweighing withdrawals: `rolling_sum` of `bsc.cex.flow` net over that of gross, decayed, flipped (idea1).\n- Exchanges refilling hot wallets: `bsc.cex.internal` over `bsc.cex.flow` gross, averaged over a day.\n\n## Not offered\n\nNodes that reach the wallets (`get`, `select`, `collapse`, `level`, `weight`) or write data out (`save_data`, `debug_print`, `print_shape`): Save refuses them, and says why.\n",
+ "chain": "bsc",
+ "combiner": "mnpStar",
+ "idea": "<Combo>\n  <Mnp moduleId=\"mnpStar\" booksize=\"20e6\">\n    <Nodes>\n      <!-- N: net coins moved into the exchanges per coin and hour; G: the same moves counted both ways -->\n      <Node type=\"load_template_data\" name=\"bsc.cex.flow\" side=\"net\" unit=\"shares\" out=\"N\"/>\n      <Node type=\"load_template_data\" name=\"bsc.cex.flow\" side=\"gross\" unit=\"shares\" out=\"G\"/>\n      <!-- Deposits outweighing withdrawals over 4 hours is coin about to be sold: short it -->\n      <Node type=\"rolling_sum\" in=\"N\" window=\"4\" out=\"rn\"/>\n      <Node type=\"rolling_sum\" in=\"G\" window=\"4\" out=\"rg\"/>\n      <Node type=\"div\" in=\"rn,rg\" out=\"r\"/>\n      <Node type=\"rolling_decay\" in=\"r\" window=\"72\" out=\"d\"/>\n      <Node type=\"flip\" in=\"d\" out=\"S\"/>\n      <Node type=\"universe\" in=\"S\" universeId=\"MinCap20MVol2M_NF10\" out=\"Su\"/>\n      <Node type=\"csznormalize\" in=\"Su\" out=\"alpha\"/>\n    </Nodes>\n  </Mnp>\n</Combo>",
+ "features": [
+  {
+   "name": "bsc.cex.flow",
+   "about": "Coins moved into or out of the exchange wallets this hour, per coin.",
+   "outputUnit": "shares, or dollars with unit=dollar, this hour; net in (−∞, ∞), gross, in and out in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "side",
+     "values": "net,gross,in,out",
+     "default": "net",
+     "about": "net: in − out; gross: in + out; in: deposits; out: withdrawals, positive"
+    },
+    {
+     "name": "scope",
+     "values": "wallet,exchange",
+     "default": "wallet",
+     "about": "exchange: each exchange's wallets summed first, so moves inside one exchange cancel"
+    },
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares"
+    },
+    {
+     "name": "exchange",
+     "values": "all,us,eu,korea,offshore,custody,other,binance,coinbase,okx,bybit,upbit,kraken,bithumb,htx,kucoin,crypto-com",
+     "default": "all",
+     "about": "all: every wallet; us: coinbase, kraken, binance-us, robinhood, ftx-us, uphold, bittrex, coinbase-prime and 4 more (US); eu: swissborg, bitpanda, bitvavo, whitebit, bitstamp, exmo, etoro, revolut and 8 more (Europe with the UK and Switzerland); korea: bithumb, korbit, upbit, coinone (Korea); offshore: binance, okx, bingx, bitfinex, lbank, bybit, maskex, kucoin and 74 more (offshore, global); custody: cobo-com, ceffu, matrixport, bitgo, copper, bitcoin-suisse, falconx (custodians, prime brokers, OTC desks); other: nobitex, bitkub, coindcx, indodax, chainup, lemon-cash, osl-exchange, wazirx and 47 more (every exchange in none of the five above: Japan, India, Turkey, Iran, Australia, Latin America...); binance, coinbase, okx, bybit, upbit, kraken, bithumb, htx, kucoin, crypto-com: that exchange alone (coinbase with coinbase-prime)",
+     "exchanges": [
+      "binance",
+      "coinbase",
+      "okx",
+      "bybit",
+      "upbit",
+      "kraken",
+      "bithumb",
+      "htx",
+      "kucoin",
+      "crypto-com"
+     ]
+    },
+    {
+     "name": "class",
+     "values": "all,hot,cold,custody,other",
+     "default": "all",
+     "about": "the wallets of one kind: hot, cold, custody or other; all is every wallet"
+    }
+   ]
+  },
+  {
+   "name": "bsc.cex.wallets",
+   "about": "How many exchange wallets received (in) or sent (out) the coin this hour.",
+   "outputUnit": "a count of wallets, an integer in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "side",
+     "values": "in,out",
+     "default": "in"
+    },
+    {
+     "name": "exchange",
+     "values": "all,us,eu,korea,offshore,custody,other,binance,coinbase,okx,bybit,upbit,kraken,bithumb,htx,kucoin,crypto-com",
+     "default": "all",
+     "about": "all: every wallet; us: coinbase, kraken, binance-us, robinhood, ftx-us, uphold, bittrex, coinbase-prime and 4 more (US); eu: swissborg, bitpanda, bitvavo, whitebit, bitstamp, exmo, etoro, revolut and 8 more (Europe with the UK and Switzerland); korea: bithumb, korbit, upbit, coinone (Korea); offshore: binance, okx, bingx, bitfinex, lbank, bybit, maskex, kucoin and 74 more (offshore, global); custody: cobo-com, ceffu, matrixport, bitgo, copper, bitcoin-suisse, falconx (custodians, prime brokers, OTC desks); other: nobitex, bitkub, coindcx, indodax, chainup, lemon-cash, osl-exchange, wazirx and 47 more (every exchange in none of the five above: Japan, India, Turkey, Iran, Australia, Latin America...); binance, coinbase, okx, bybit, upbit, kraken, bithumb, htx, kucoin, crypto-com: that exchange alone (coinbase with coinbase-prime)",
+     "exchanges": [
+      "binance",
+      "coinbase",
+      "okx",
+      "bybit",
+      "upbit",
+      "kraken",
+      "bithumb",
+      "htx",
+      "kucoin",
+      "crypto-com"
+     ]
+    },
+    {
+     "name": "class",
+     "values": "all,hot,cold,custody,other",
+     "default": "all",
+     "about": "the wallets of one kind: hot, cold, custody or other; all is every wallet"
+    }
+   ]
+  },
+  {
+   "name": "bsc.cex.largest",
+   "about": "The biggest single wallet move of the coin this hour: deposit (in) or withdrawal (out).",
+   "outputUnit": "shares, or dollars with unit=dollar, in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "side",
+     "values": "in,out",
+     "default": "in"
+    },
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares"
+    },
+    {
+     "name": "exchange",
+     "values": "all,us,eu,korea,offshore,custody,other,binance,coinbase,okx,bybit,upbit,kraken,bithumb,htx,kucoin,crypto-com",
+     "default": "all",
+     "about": "all: every wallet; us: coinbase, kraken, binance-us, robinhood, ftx-us, uphold, bittrex, coinbase-prime and 4 more (US); eu: swissborg, bitpanda, bitvavo, whitebit, bitstamp, exmo, etoro, revolut and 8 more (Europe with the UK and Switzerland); korea: bithumb, korbit, upbit, coinone (Korea); offshore: binance, okx, bingx, bitfinex, lbank, bybit, maskex, kucoin and 74 more (offshore, global); custody: cobo-com, ceffu, matrixport, bitgo, copper, bitcoin-suisse, falconx (custodians, prime brokers, OTC desks); other: nobitex, bitkub, coindcx, indodax, chainup, lemon-cash, osl-exchange, wazirx and 47 more (every exchange in none of the five above: Japan, India, Turkey, Iran, Australia, Latin America...); binance, coinbase, okx, bybit, upbit, kraken, bithumb, htx, kucoin, crypto-com: that exchange alone (coinbase with coinbase-prime)",
+     "exchanges": [
+      "binance",
+      "coinbase",
+      "okx",
+      "bybit",
+      "upbit",
+      "kraken",
+      "bithumb",
+      "htx",
+      "kucoin",
+      "crypto-com"
+     ]
+    },
+    {
+     "name": "class",
+     "values": "all,hot,cold,custody,other",
+     "default": "all",
+     "about": "the wallets of one kind: hot, cold, custody or other; all is every wallet"
+    }
+   ]
+  },
+  {
+   "name": "bsc.cex.internal",
+   "about": "Coins moved between wallets of one exchange, such as cold wallets refilling hot ones.",
+   "outputUnit": "shares, or dollars with unit=dollar, this hour, in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares"
+    },
+    {
+     "name": "exchange",
+     "values": "all,us,eu,korea,offshore,custody,other,binance,coinbase,okx,bybit,upbit,kraken,bithumb,htx,kucoin,crypto-com",
+     "default": "all",
+     "about": "all: every wallet; us: coinbase, kraken, binance-us, robinhood, ftx-us, uphold, bittrex, coinbase-prime and 4 more (US); eu: swissborg, bitpanda, bitvavo, whitebit, bitstamp, exmo, etoro, revolut and 8 more (Europe with the UK and Switzerland); korea: bithumb, korbit, upbit, coinone (Korea); offshore: binance, okx, bingx, bitfinex, lbank, bybit, maskex, kucoin and 74 more (offshore, global); custody: cobo-com, ceffu, matrixport, bitgo, copper, bitcoin-suisse, falconx (custodians, prime brokers, OTC desks); other: nobitex, bitkub, coindcx, indodax, chainup, lemon-cash, osl-exchange, wazirx and 47 more (every exchange in none of the five above: Japan, India, Turkey, Iran, Australia, Latin America...); binance, coinbase, okx, bybit, upbit, kraken, bithumb, htx, kucoin, crypto-com: that exchange alone (coinbase with coinbase-prime)",
+     "exchanges": [
+      "binance",
+      "coinbase",
+      "okx",
+      "bybit",
+      "upbit",
+      "kraken",
+      "bithumb",
+      "htx",
+      "kucoin",
+      "crypto-com"
+     ]
+    },
+    {
+     "name": "class",
+     "values": "all,hot,cold,custody,other",
+     "default": "all",
+     "about": "the wallets of one kind: hot, cold, custody or other; all is every wallet"
+    }
+   ]
+  },
+  {
+   "name": "bsc.cex.crossvenue",
+   "about": "Coins moved from one exchange to another this hour.",
+   "outputUnit": "shares, or dollars with unit=dollar, this hour, in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares"
+    },
+    {
+     "name": "exchange",
+     "values": "all,us,eu,korea,offshore,custody,other,binance,coinbase,okx,bybit,upbit,kraken,bithumb,htx,kucoin,crypto-com",
+     "default": "all",
+     "about": "all: every wallet; us: coinbase, kraken, binance-us, robinhood, ftx-us, uphold, bittrex, coinbase-prime and 4 more (US); eu: swissborg, bitpanda, bitvavo, whitebit, bitstamp, exmo, etoro, revolut and 8 more (Europe with the UK and Switzerland); korea: bithumb, korbit, upbit, coinone (Korea); offshore: binance, okx, bingx, bitfinex, lbank, bybit, maskex, kucoin and 74 more (offshore, global); custody: cobo-com, ceffu, matrixport, bitgo, copper, bitcoin-suisse, falconx (custodians, prime brokers, OTC desks); other: nobitex, bitkub, coindcx, indodax, chainup, lemon-cash, osl-exchange, wazirx and 47 more (every exchange in none of the five above: Japan, India, Turkey, Iran, Australia, Latin America...); binance, coinbase, okx, bybit, upbit, kraken, bithumb, htx, kucoin, crypto-com: that exchange alone (coinbase with coinbase-prime)",
+     "exchanges": [
+      "binance",
+      "coinbase",
+      "okx",
+      "bybit",
+      "upbit",
+      "kraken",
+      "bithumb",
+      "htx",
+      "kucoin",
+      "crypto-com"
+     ]
+    },
+    {
+     "name": "class",
+     "values": "all,hot,cold,custody,other",
+     "default": "all",
+     "about": "the wallets of one kind: hot, cold, custody or other; all is every wallet"
+    }
+   ]
+  },
+  {
+   "name": "bsc.cex.exchanges",
+   "about": "How many exchanges took in (in) or let out (out) the coin this hour, on balance.",
+   "outputUnit": "a count of exchanges, an integer in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "side",
+     "values": "in,out",
+     "default": "in"
+    },
+    {
+     "name": "exchange",
+     "values": "all,us,eu,korea,offshore,custody,other,binance,coinbase,okx,bybit,upbit,kraken,bithumb,htx,kucoin,crypto-com",
+     "default": "all",
+     "about": "all: every wallet; us: coinbase, kraken, binance-us, robinhood, ftx-us, uphold, bittrex, coinbase-prime and 4 more (US); eu: swissborg, bitpanda, bitvavo, whitebit, bitstamp, exmo, etoro, revolut and 8 more (Europe with the UK and Switzerland); korea: bithumb, korbit, upbit, coinone (Korea); offshore: binance, okx, bingx, bitfinex, lbank, bybit, maskex, kucoin and 74 more (offshore, global); custody: cobo-com, ceffu, matrixport, bitgo, copper, bitcoin-suisse, falconx (custodians, prime brokers, OTC desks); other: nobitex, bitkub, coindcx, indodax, chainup, lemon-cash, osl-exchange, wazirx and 47 more (every exchange in none of the five above: Japan, India, Turkey, Iran, Australia, Latin America...); binance, coinbase, okx, bybit, upbit, kraken, bithumb, htx, kucoin, crypto-com: that exchange alone (coinbase with coinbase-prime)",
+     "exchanges": [
+      "binance",
+      "coinbase",
+      "okx",
+      "bybit",
+      "upbit",
+      "kraken",
+      "bithumb",
+      "htx",
+      "kucoin",
+      "crypto-com"
+     ]
+    },
+    {
+     "name": "class",
+     "values": "all,hot,cold,custody,other",
+     "default": "all",
+     "about": "the wallets of one kind: hot, cold, custody or other; all is every wallet"
+    }
+   ]
+  },
+  {
+   "name": "bsc.cex.size",
+   "about": "How big the moves are among the wallets receiving (in) or sending (out) the coin this hour.",
+   "outputUnit": "shares, or dollars with unit=dollar, in [0, ∞); stat=hhi: an index in [0, 1]",
+   "formula": "",
+   "params": [
+    {
+     "name": "side",
+     "values": "in,out",
+     "default": "in"
+    },
+    {
+     "name": "stat",
+     "values": "median,mean,hhi",
+     "default": "median",
+     "about": "hhi: how much of it one wallet holds, 1 when a single wallet moves it all"
+    },
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares"
+    },
+    {
+     "name": "exchange",
+     "values": "all,us,eu,korea,offshore,custody,other,binance,coinbase,okx,bybit,upbit,kraken,bithumb,htx,kucoin,crypto-com",
+     "default": "all",
+     "about": "all: every wallet; us: coinbase, kraken, binance-us, robinhood, ftx-us, uphold, bittrex, coinbase-prime and 4 more (US); eu: swissborg, bitpanda, bitvavo, whitebit, bitstamp, exmo, etoro, revolut and 8 more (Europe with the UK and Switzerland); korea: bithumb, korbit, upbit, coinone (Korea); offshore: binance, okx, bingx, bitfinex, lbank, bybit, maskex, kucoin and 74 more (offshore, global); custody: cobo-com, ceffu, matrixport, bitgo, copper, bitcoin-suisse, falconx (custodians, prime brokers, OTC desks); other: nobitex, bitkub, coindcx, indodax, chainup, lemon-cash, osl-exchange, wazirx and 47 more (every exchange in none of the five above: Japan, India, Turkey, Iran, Australia, Latin America...); binance, coinbase, okx, bybit, upbit, kraken, bithumb, htx, kucoin, crypto-com: that exchange alone (coinbase with coinbase-prime)",
+     "exchanges": [
+      "binance",
+      "coinbase",
+      "okx",
+      "bybit",
+      "upbit",
+      "kraken",
+      "bithumb",
+      "htx",
+      "kucoin",
+      "crypto-com"
+     ]
+    },
+    {
+     "name": "class",
+     "values": "all,hot,cold,custody,other",
+     "default": "all",
+     "about": "the wallets of one kind: hot, cold, custody or other; all is every wallet"
+    }
+   ]
+  }
+ ]
+}

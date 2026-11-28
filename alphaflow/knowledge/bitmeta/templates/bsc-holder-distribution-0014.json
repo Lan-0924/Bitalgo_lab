@@ -1,0 +1,207 @@
+{
+ "id": "bsc-holder-distribution-0014",
+ "name": "bsc-holder-distribution",
+ "version": "1.0.2",
+ "author": "huynguyen",
+ "public": true,
+ "versions": [
+  "1.0.2"
+ ],
+ "changelog": "## 1.0.2 · huynguyen · 2026-10-26\n\nThe first version on bsc, numbered as ethereum-holder-distribution 1.0.2, whose features it carries over: bsc.holder.wallets, bsc.holder.spread, bsc.holder.change and marketcap.supply, over every bsc wallet moving a traded coin, adding up from 2021-01-01.\n",
+ "commission": 10.0,
+ "title": "Holder distribution · bsc",
+ "description": "Who holds each coin on bsc (BNB Chain), every hour, in three features: the wallets you choose and what they hold, how the coin is spread over its holders, and who comes in and who goes.",
+ "about": "# Holder distribution · bsc\n\n1.0.2 · huynguyen\n\nWho holds each coin on bsc (BNB Chain), every hour, in three features: the wallets you choose and what they hold, how the coin is spread over its holders, and who comes in and who goes.\n\n## The data idea\n\nCoins gathering in fewer hands, in old or rich wallets, or spreading to many new holders, are being accumulated or distributed before the price says so. Every address that holds a coin on bsc counts: no list of addresses.\n\n## Features\n\nA wallet's holding is what it moved of the coin since 2021-01-01: what it held before that day is not seen, so a holding can be below 0 and a coin older than that shows less than its holders hold. A holder is a wallet holding above 0. These holdings below 0 are not real, and how much of a coin they are differs from coin to coin. `net` counts them with their sign; `held` leaves them out; `gross` counts them above 0. Pick `held` for what the holders hold, `net` for the flows the wallets made. Exchanges, pools and bridges hold like anyone else and are often the largest holders. The coins counted are the ones traded here, Binance perpetuals, as BEP-20 tokens on bsc (about 240 tracked); BNB moved as the chain's own coin, USDT and BUSD are not in the data.\n\n- `bsc.holder.wallets`: choose wallets, then measure them.\n  1. Choose: wallets at least `age` hours since their first move, holding at least `coins` coins at once, whose coins are worth at least `usd` dollars together at `close_5m`, and holding at least a `part` of the coin (0.001 is 0.1 %: the holding's size over the sizes of every wallet's holdings of the coin, below 0 counted by its size). Each is 0 by default: every wallet.\n  2. Bound them (`age_max`, `coins_max`, `usd_max`): the wallets below these, so a band is one feature: `age=\"8760\" age_max=\"17520\"` the wallets one to two years old, `coins=\"3\" coins_max=\"8\"` those holding 3 to 7 coins, `usd=\"30000\" usd_max=\"300000\"` those worth 30k to 300k dollars. Each is 0 by default: no bound.\n  3. Measure (`measure`, by default `net`): `net` what they hold summed with its sign, `held` what they hold above 0, `gross` every holding counted above 0; `share` held over what every wallet holds above 0 (a fraction in [0, 1]); `holders` how many hold above 0, `wallets` how many hold anything, below 0 too (counts).\n  4. Unit (`unit`, for net, held and gross): `shares` in coins, by default; `dollar` times the coin's `close_5m` at the hour.\n  5. Dust (`dust`, for holders and wallets): holdings worth less than `dust` dollars at `close_5m` are not counted (`dust=\"1\"`: more than moving a token on bsc costs); 0 by default, every holding. A count with dust moves with the price too: a coin falling by half drops the holdings that fall under it, no one selling. To count by size and not by price, use `part`. With `dust` above 0 a coin counts 0 until Binance gives it a `close_5m`, and so does `spread`'s `dust`.\n- `bsc.holder.spread`: how the coin is spread over its holders, as parts of what all holders hold.\n  1. Holders (`dust`): holdings worth less than `dust` dollars at `close_5m` are no holders, so dust left in a wallet does not count (`dust=\"1\"`: more than moving a token on bsc costs); 0 by default, every holding above 0.\n  2. Rank the holders (`by`, for top and toppct): `size` the largest holdings first; `belief` first the holders that put the largest part of their own book, in dollars, in this coin.\n  3. Measure (`measure`): `top` the part the first `k` holders hold; `toppct` the part the first `frac` of the holders hold (0.01: the first 1 %); `hhi` the Herfindahl index, 1 when one holder holds it all; `median` and `std` of a holder's part.\n- `bsc.holder.change`: who comes in and who goes over the last `within` hours.\n  1. Window: `within` hours, from 1.\n  2. Measure (`measure`): `entered` how many wallets started holding, `left` how many stopped (counts); `amount` what sits in holdings opened within the window (shares), `share` that over what every holder holds; `issued` and `retired` the coins coming into or leaving the holders, over what they held then.\n  3. Choose (for entered, amount and share): wallets at least `age` and below `age_max` hours since their first move (`age_max=\"720\"`: the wallets under a month old), whose coins are worth at least `usd` and below `usd_max` dollars together, as in `bsc.holder.wallets` (`usd=\"1000000\"`: whales coming in), in holdings worth at least `dust` dollars when they open (airdropped dust left out). Each is 0 by default: every wallet, no bound.\n- `marketcap.supply`: the coin's circulating supply (in raw coin), or its market cap with `unit=dollar`, from CoinMarketCap.\n\nNo wallet is a month old before February 2021, a year old before 2022, two years old before 2023 or 21900 hours (two and a half years) old before July 2023: an `age` filter reads 0 until then. A filter left at 0 is not run: `usd` and `usd_max` at 0 do not price the wallets at all.\n\n## How an idea reads it\n\n`<Node type=\"load_template_data\" name=\"bsc.holder.wallets\" age=\"8760\" age_max=\"17520\" measure=\"held\" out=\"old\"/>`: one number per coin and hour; every node after it is yours.\n\n- `age`, `age_max`, `coins`, `coins_max`, `usd`, `usd_max`, `part`, `dust`, `k`, `frac`, `within`: any number ≥ 0; the values listed are the ones to try first, and another one is built on its first Run, which then takes longer.\n- `measure`, `by`, `unit`: the values listed under each feature above.\n- List values with `|` to run one set each: `age=\"720|8760\" measure=\"held|share\"` gives four sets.\n- A band of age, coins or dollars is one feature with its `_max`. A band of `part` is two thresholds apart (holders of 0.01 % to 0.1 %: `part=0.0001` minus `part=0.001`), and so are holdings by their age: `share` within 720 hours minus within 168.\n- A coin nobody holds gives 0 for counts and fractions, NaN for median, std and the ratios of change.\n\n## Ideas\n\n- Holders growing faster than the other coins' over a day, smoothed over three days: long (idea1).\n- The part held by wallets two years old (`share` at `age=17520`) climbing over a week: holders of long standing adding to it.\n- The top 1 % of holders (`toppct`) holding more over a week while the price is flat: accumulation by a few.\n- The coin's believers (`top` with `by=belief`) adding while the largest holders reduce.\n- Many wallets entering against few leaving (`entered` over `left`, a day) in a coin whose price has not moved.\n- Coins coming into the holders over the week (`issued`): new supply to sell, short.\n\n## Not offered\n\nNodes that reach the wallets (`get`, `select`, `collapse`, `level`, `weight`) or write data out (`save_data`, `debug_print`, `print_shape`): Save refuses them, and says why.\n",
+ "chain": "bsc",
+ "combiner": "mnpUniverse",
+ "idea": "<Combo>\n  <Mnp moduleId=\"mnpUniverse\" booksize=\"20e6\">\n    <Nodes>\n      <!-- N: wallets holding the coin, every hour -->\n      <Node type=\"load_template_data\" name=\"bsc.holder.wallets\" measure=\"holders\" out=\"N\"/>\n      <!-- A coin gaining holders faster than the others over a day, smoothed over three days: long it -->\n      <Node type=\"pct_change\" in=\"N\" window=\"24\" out=\"g\"/>\n      <Node type=\"rolling_decay\" in=\"g\" window=\"72\" out=\"d\"/>\n      <Node type=\"csrank\" in=\"d\" out=\"r\"/>\n      <Node type=\"universe\" in=\"r\" universeId=\"MinCap20MVol2M_NF10\" out=\"u\"/>\n      <Node type=\"csznormalize\" in=\"u\" out=\"alpha\"/>\n    </Nodes>\n  </Mnp>\n</Combo>",
+ "features": [
+  {
+   "name": "bsc.holder.wallets",
+   "about": "The wallets chosen by age, coins held, dollar worth and part of the coin: what they hold of it, in coins or dollars, or how many they are.",
+   "outputUnit": "net: shares or dollars, in (−∞, ∞); gross, held: shares or dollars, in [0, ∞); wallets, holders: a count of wallets, an integer in [0, ∞); share: a fraction in [0, 1]",
+   "formula": "",
+   "params": [
+    {
+     "name": "age",
+     "values": "0,720,2160,8760,13140,17520,21900",
+     "default": "0",
+     "about": "the least hours since the wallet's first move: 720 a month, 8760 a year; 0 every wallet; any number",
+     "anyNumber": true
+    },
+    {
+     "name": "age_max",
+     "values": "0,720,2160,8760,13140,17520,21900",
+     "default": "0",
+     "about": "the hours since the wallet's first move it stays below: age=8760 age_max=17520, the wallets one to two years old; 0 no bound; any number",
+     "anyNumber": true
+    },
+    {
+     "name": "coins",
+     "values": "0,3,5,8,12,20,30",
+     "default": "0",
+     "about": "the least number of coins the wallet holds at once; 0 every wallet; any number",
+     "anyNumber": true
+    },
+    {
+     "name": "coins_max",
+     "values": "0,3,5,8,12,20,30",
+     "default": "0",
+     "about": "the number of coins held at once it stays below: coins=3 coins_max=8, the wallets holding 3 to 7; 0 no bound; any number",
+     "anyNumber": true
+    },
+    {
+     "name": "usd",
+     "values": "0,1000,10000,100000,1000000,10000000",
+     "default": "0",
+     "about": "the least the wallet's coins are worth together, in dollars at close_5m; 0 every wallet; any number",
+     "anyNumber": true
+    },
+    {
+     "name": "usd_max",
+     "values": "0,1000,10000,100000,1000000,10000000",
+     "default": "0",
+     "about": "the dollars its coins are worth together it stays below: usd=30000 usd_max=300000, the wallets worth 30k to 300k; 0 no bound; any number",
+     "anyNumber": true
+    },
+    {
+     "name": "part",
+     "values": "0,0.0001,0.001,0.01",
+     "default": "0",
+     "about": "the least part of the coin the wallet holds (0.01 is 1 %): the size of its holding over the sizes of every wallet's holdings; 0 every wallet; any number",
+     "anyNumber": true
+    },
+    {
+     "name": "measure",
+     "values": "net,held,gross,share,holders,wallets",
+     "default": "net",
+     "about": "net: what the chosen hold, summed with its sign, the holdings below 0 too; held: only what they hold above 0; gross: every holding counted above 0; share: held over what every wallet holds above 0; holders: how many hold above 0; wallets: how many hold anything, below 0 too"
+    },
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares",
+     "about": "for net, held and gross: shares, in coins; dollar, times the coin's Binance 5-minute close (close_5m) at the hour; share and the counts stay as they are"
+    },
+    {
+     "name": "dust",
+     "values": "0,1,5,10,100",
+     "default": "0",
+     "about": "for holders and wallets: holdings worth less than this many dollars at close_5m are not counted, so the count moves with the price too; 0 every holding; any number, below 1 read as 1",
+     "anyNumber": true
+    }
+   ]
+  },
+  {
+   "name": "bsc.holder.spread",
+   "about": "How the coin is spread over its holders: what part its largest holders, or its most devoted ones, hold, and how even the holdings are.",
+   "outputUnit": "top, toppct: a fraction in [0, 1]; hhi: an index in [0, 1]; median, std: a holder's part, in [0, 1]",
+   "formula": "",
+   "params": [
+    {
+     "name": "measure",
+     "values": "top,toppct,hhi,median,std",
+     "default": "top",
+     "about": "top: the part the k first holders hold; toppct: the part the first frac of the holders hold; hhi: the Herfindahl index, 1 when one holder holds it all; median, std: of a holder's part"
+    },
+    {
+     "name": "k",
+     "values": "1,10,100,1000",
+     "default": "10",
+     "about": "how many holders top counts; any number from 1",
+     "anyNumber": true
+    },
+    {
+     "name": "frac",
+     "values": "0.001,0.01,0.1",
+     "default": "0.01",
+     "about": "what part of the holders toppct counts (0.01 is the first 1 %), at least one; any number",
+     "anyNumber": true
+    },
+    {
+     "name": "by",
+     "values": "size,belief",
+     "default": "size",
+     "about": "which holders come first for top and toppct: size, the largest holdings; belief, the holders that put the largest part of their own book in dollars in this coin"
+    },
+    {
+     "name": "dust",
+     "values": "0,1,5,10,100",
+     "default": "0",
+     "about": "holdings worth less than this many dollars at close_5m are not counted as holders: 1 more than moving a token on bsc costs; 0 every holding above 0; any number, below 1 read as 1",
+     "anyNumber": true
+    }
+   ]
+  },
+  {
+   "name": "bsc.holder.change",
+   "about": "Who comes in and who goes: wallets starting or stopping to hold the coin, what sits in holdings opened lately, and coins coming in or going out.",
+   "outputUnit": "entered, left: a count of wallets, an integer in [0, ∞); amount: shares, in [0, ∞); share: a fraction in [0, 1]; issued, retired: a ratio to what the holders held then, in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "measure",
+     "values": "entered,left,amount,share,issued,retired",
+     "default": "entered",
+     "about": "entered, left: how many wallets started or stopped holding over the window; amount, share: what sits in holdings opened within the window, in shares or over what every holder holds; issued, retired: coins coming into or leaving the holders over the window, over what they held then"
+    },
+    {
+     "name": "within",
+     "values": "1,24,168,720,2160",
+     "default": "24",
+     "about": "the window in hours, from 1; any number",
+     "anyNumber": true
+    },
+    {
+     "name": "age",
+     "values": "0,720,2160,8760,13140,17520,21900",
+     "default": "0",
+     "about": "for entered, amount and share: only wallets at least this many hours since their first move; 0 every wallet; any number",
+     "anyNumber": true
+    },
+    {
+     "name": "age_max",
+     "values": "0,720,2160,8760,13140,17520,21900",
+     "default": "0",
+     "about": "for entered, amount and share: only wallets below this many hours since their first move, age_max=720 the wallets under a month old; 0 no bound; any number",
+     "anyNumber": true
+    },
+    {
+     "name": "usd",
+     "values": "0,1000,10000,100000,1000000,10000000",
+     "default": "0",
+     "about": "for entered, amount and share: only wallets whose coins are worth at least this together, in dollars at close_5m; 0 every wallet; any number",
+     "anyNumber": true
+    },
+    {
+     "name": "usd_max",
+     "values": "0,1000,10000,100000,1000000,10000000",
+     "default": "0",
+     "about": "for entered, amount and share: only wallets whose coins are worth below this together; 0 no bound; any number",
+     "anyNumber": true
+    },
+    {
+     "name": "dust",
+     "values": "0,1,5,10,100",
+     "default": "0",
+     "about": "for entered, amount and share: holdings of the coin worth less than this many dollars at close_5m are not counted, airdropped dust among them; 0 every holding; any number, below 1 read as 1",
+     "anyNumber": true
+    }
+   ]
+  },
+  {
+   "name": "marketcap.supply",
+   "about": "The coin's circulating supply, or its market cap in dollars, from CoinMarketCap.",
+   "outputUnit": "shares (raw coins), or dollars with unit=dollar, in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares",
+     "about": "shares: circulating supply, in raw coin; dollar: market cap"
+    }
+   ]
+  }
+ ]
+}

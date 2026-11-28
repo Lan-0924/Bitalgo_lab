@@ -1,0 +1,432 @@
+{
+ "id": "ethereum-dex-flow-0018",
+ "name": "ethereum-dex-flow",
+ "version": "1.0.1",
+ "author": "huynguyen",
+ "public": true,
+ "versions": [
+  "1.0.0",
+  "1.0.1"
+ ],
+ "changelog": "## 1.0.1 · huynguyen · 2026-11-10\n\n86,440 pools: every DEX pool of the new DEX list (85,405) plus every pool of 1.0.0. dex adds uniswap-v2 (with v1), uniswap-v3 and uniswap-v4 alone. The same features; DEX liquidity, volume and fees, and activity are in the DEX template alongside.\n\n- feature eth.dex.flow changed\n- feature eth.dex.pools changed\n- feature eth.dex.largest changed\n- feature eth.dex.internal changed\n- feature eth.dex.crossdex changed\n- feature eth.dex.size changed\n- wallets 4245 -> 86440\n\n## 1.0.0 · huynguyen · 2026-10-29\n\nFirst version: 4,245 DEX pool holders on ethereum_full, six flow features.\n\n## 1.0.1 · huynguyen · 2026-11-10\n\nThe per-protocol numbers (eth.dex.protocol.*) are no longer here; every other number is the same.\n\n- feature eth.dex.protocol.tvl gone\n\n## 1.0.0 · huynguyen · 2026-11-10\n\nThe first version: the liquidity, volume and activity of DEX v2, written the sparse way, with eth.dex.* names.\n\n## 1.0.1 · huynguyen · 2026-11-10\n\nThe per-protocol numbers (eth.dex.protocol.*) are no longer here; every other number is the same.\n\n- feature eth.dex.protocol.volume gone\n- feature eth.dex.protocol.revenue gone\n\n## 1.0.0 · huynguyen · 2026-11-10\n\nThe first version: the liquidity, volume and activity of DEX v2, written the sparse way, with eth.dex.* names.\n\n## 1.0.1 · huynguyen · 2026-11-10\n\nThe per-protocol numbers (eth.dex.protocol.*) are no longer here; every other number is the same.\n\n- feature eth.dex.protocol.transfers gone\n\n## 1.0.0 · huynguyen · 2026-11-10\n\nThe first version: the liquidity, volume and activity of DEX v2, written the sparse way, with eth.dex.* names.\n",
+ "commission": 10.0,
+ "title": "DEX · ethereum",
+ "description": "86,000+ DEX pools of ethereum, Uniswap v1 to v4 and every large DEX, coin by coin: the coins sold into and bought out of them, what they hold, the volume and fees of their trades and how often they move, every hour.",
+ "about": "# DEX flows · ethereum\n\n1.0.1 · huynguyen\n\n86,000+ DEX pools on ethereum, Uniswap v1 to v4 and every large DEX: the coins sold into them and bought out of them, every hour.\n\n## The data idea\n\nA coin swapped into a pool is a coin sold on chain; a coin taken out of it is a coin bought. Summed over the pools, per\ncoin and hour, this is the coin's DEX selling against its DEX buying, and its DEX volume. Liquidity added or taken out\nmoves the pools too and is counted the same way.\n\nThe pools: Uniswap v1, v2, v3 and v4, Sushiswap, PancakeSwap, Curve, Balancer, Bancor and many smaller DEXes, most of them\nforks of Uniswap, 86,000+ pools. Every pool holds or moved a coin of the list. Uniswap v4 and the Balancer vaults keep every\npool of theirs in one contract, which counts as one pool.\n\n## Features\n\nEvery datafield is one number per coin and hour: what the pools of the DEX chosen took in or let out that hour.\n\n- `eth.dex.flow`: `side=\"net\"` in − out, `gross` in + out pool by pool, `in` sold into the pools, `out` bought out of them\n  (positive). `scope=\"dex\"` sums each DEX's pools first, so a route through two pools of one DEX cancels out.\n- `eth.dex.pools`: how many pools took the coin in (`in`) or let it out (`out`).\n- `eth.dex.largest`: the biggest single pool move in or out.\n- `eth.dex.internal`: coins moved between pools of one DEX; `eth.dex.crossdex`: from one DEX to another.\n- `eth.dex.size`: the median, mean or concentration (`hhi`) of the moves in or out.\n\n## How an idea reads it\n\n`<Node type=\"load_template_data\" name=\"eth.dex.flow\" side=\"net\" unit=\"shares\" dex=\"uniswap-v3\" pair=\"stable\" out=\"N\"/>`:\none number per coin and hour; every node after it is yours.\n\n- `dex`: `all`, `uniswap` (every version), `uniswap-v2` (with v1), `uniswap-v3`, `uniswap-v4`, `sushiswap`,\n  `pancakeswap`, `curve`, `balancer`, `bancor` or `other` (every smaller DEX).\n- `pair`: all pools, or only those where the coin trades against `eth`, a dollar `stable`coin or an `other` coin; `mixed`\n  is the vaults.\n- `unit`: `shares` (the coin's own unit) or `dollar` (at `close_5m`).\n\n## Ideas\n\n- DEX selling outweighing DEX buying: `rolling_sum` of `eth.dex.flow` net over that of gross, decayed, flipped (idea1).\n- Arbitrage heating up: `eth.dex.crossdex` over `eth.dex.flow` gross, averaged over a day.\n- Liquidity moving from Uniswap v3 to v4: `eth.dex.flow` of `uniswap-v4` against that of `uniswap-v3`.\n\n## Not offered\n\nNodes that reach the wallets (`get`, `select`, `collapse`, `level`, `weight`) or write data out (`save_data`, `debug_print`, `print_shape`): Save refuses them, and says why.\n\n\n# DEX liquidity · ethereum\n\n1.0.1 · huynguyen\n\nWhat the DEX pools of ethereum hold of each coin every hour, Uniswap v1 to v4 and every large DEX.\n\n## The data idea\n\nCoins added as DEX liquidity are coins people stand ready to trade against; coins taken out are liquidity leaving. The coins\nthe pools hold, per coin and per DEX, say how deep the on-chain market of a coin is and whether it is growing or draining.\n\nThe pools: Uniswap v1, v2, v3 and v4, Sushiswap, PancakeSwap, Curve, Balancer, Bancor and many smaller DEXes, most of them\nforks of Uniswap, 86,000+ pools. Every pool holds or moved a coin of the list. Uniswap v4 and the Balancer vaults keep every\npool of theirs in one contract, which counts as one pool.\n\n## Features\n\nEvery datafield is one number per coin and hour.\n\n- `eth.dex.tvl`: the coins the pools of the DEX chosen hold.\n- `eth.dex.locked`: what they hold, in dollars, as a fraction of the coin's market cap (CoinMarketCap, daily, carried over).\n\nLimits of the data:\n- A level is the coins a pool took in minus those it let out since the run's first day: over the meta's window, from\n  2021-01-01, that is the pool's real holding; an idea started later counts from its own first day.\n- The coins are those of the chain's coin list; liquid staking tokens (stETH, wstETH, rETH…) are not in it.\n- ETH sent by a contract is not seen, and Uniswap v4 trades native ETH: the level of ETH is not reliable.\n\n## How an idea reads it\n\n`<Node type=\"load_template_data\" name=\"eth.dex.tvl\" unit=\"dollar\" dex=\"uniswap-v4\" out=\"L\"/>`: one number per coin and\nhour; every node after it is yours. The flows of the same pools are in `eth.dex.flow`.\n\n- `dex`: `all`, `uniswap` (every version), `uniswap-v2` (with v1), `uniswap-v3`, `uniswap-v4`, `sushiswap`,\n  `pancakeswap`, `curve`, `balancer`, `bancor` or `other` (every smaller DEX).\n- `pair`: all pools, or only those where the coin trades against `eth`, a dollar `stable`coin or an `other` coin; `mixed`\n  is the vaults.\n- `unit`: `shares` (the coin's own unit) or `dollar` (at `close_5m`).\n\n## Ideas\n\n- More of the coin's market cap parked in DEX pools over a day, decayed (idea1).\n- Liquidity moving from Uniswap v3 to v4: the change of `eth.dex.tvl` of `uniswap-v4` against that of `uniswap-v3`.\n\n## Not offered\n\nNodes that reach the wallets (`get`, `select`, `collapse`, `level`, `weight`) or write data out (`save_data`, `debug_print`, `print_shape`): Save refuses them, and says why.\n\n\n# DEX volume and fees · ethereum\n\n1.0.1 · huynguyen\n\nThe coins traded through the DEX pools of ethereum every hour and the fees their trades paid, Uniswap v1 to v4 and every large DEX.\n\n## The data idea\n\nDEX volume is on-chain trading: a coin swapped in and out of the pools, and liquidity added or taken out. The fees its\ntrades pay are what draws liquidity to it.\n\nThe pools: Uniswap v1, v2, v3 and v4, Sushiswap, PancakeSwap, Curve, Balancer, Bancor and many smaller DEXes, most of them\nforks of Uniswap, 86,000+ pools. Every pool holds or moved a coin of the list. Uniswap v4 and the Balancer vaults keep every\npool of theirs in one contract, which counts as one pool.\n\n## Features\n\nEvery datafield is one number per coin and hour.\n\n- `eth.dex.volume`: the coins moved into and out of the pools of the DEX chosen.\n- `eth.dex.revenue`: the trading fees paid in the coin, each pool at its own fee (0.0001% to 3%). Uniswap v4 has no one\n  fee: its moves are priced at the fee rate Uniswap v3 pools took on the same coin over the last day.\n\nLimits of the data:\n- Curve, Balancer and Bancor have no one fee a pool and are left out of revenue; `pair=\"mixed\"` (the vaults) has no\n  Uniswap v4 fee, read it with `pair=\"all\"`.\n- Liquidity added or taken out counts as if it were a trade, in volume and revenue.\n- Uniswap v4 settles the legs of a transaction against each other and moves only the difference, so its volume is below\n  its trading. ETH sent by a contract is not seen: ETH reads low.\n\n## How an idea reads it\n\n`<Node type=\"load_template_data\" name=\"eth.dex.volume\" unit=\"dollar\" dex=\"all\" out=\"V\"/>`: one number per coin and hour;\nevery node after it is yours.\n\n- `dex`: `all`, `uniswap` (every version), `uniswap-v2` (with v1), `uniswap-v3`, `uniswap-v4`, `sushiswap`,\n  `pancakeswap`, `curve`, `balancer`, `bancor` or `other` (every smaller DEX).\n- `pair`: all pools, or only those where the coin trades against `eth`, a dollar `stable`coin or an `other` coin; `mixed`\n  is the vaults.\n- `unit`: `shares` (the coin's own unit) or `dollar` (at `close_5m`).\n\n## Ideas\n\n- A coin traded on DEXes more than usual: volume over the last 6 hours against 2 days (idea1).\n- Fees per dollar of liquidity: `eth.dex.revenue` over `eth.dex.tvl` of the liquidity template, over a week.\n\n## Not offered\n\nNodes that reach the wallets (`get`, `select`, `collapse`, `level`, `weight`) or write data out (`save_data`, `debug_print`, `print_shape`): Save refuses them, and says why.\n\n\n# DEX activity · ethereum\n\n1.0.1 · huynguyen\n\nHow often each coin moves through the DEX pools of ethereum every hour, and through how many pools, Uniswap v1 to v4 and every large DEX.\n\n## The data idea\n\nA coin traded in many pools and often is a coin with a crowd on chain. Counting transfers and pools, not amounts, shows\nthat crowd without the few large trades that dominate volumes: traders arriving in a coin, or leaving it.\n\nThe pools: Uniswap v1, v2, v3 and v4, Sushiswap, PancakeSwap, Curve, Balancer, Bancor and many smaller DEXes, most of them\nforks of Uniswap, 86,000+ pools. Every pool holds or moved a coin of the list. Uniswap v4 and the Balancer vaults keep every\npool of theirs in one contract, which counts as one pool.\n\n## Features\n\nEvery datafield is one number per coin and hour.\n\n- `eth.dex.transfers`: how many times the coin was sent into or out of the pools of the DEX chosen.\n- `eth.dex.active`: how many of those pools moved the coin.\n\nLimits of the data:\n- These count transfers, not people: how many different traders came is not in the data.\n- Uniswap v4 is one contract, so it counts as one pool in `eth.dex.active`.\n\n## How an idea reads it\n\n`<Node type=\"load_template_data\" name=\"eth.dex.active\" dex=\"all\" out=\"A\"/>`: one number per coin and hour; every node\nafter it is yours.\n\n- `dex`: `all`, `uniswap` (every version), `uniswap-v2` (with v1), `uniswap-v3`, `uniswap-v4`, `sushiswap`,\n  `pancakeswap`, `curve`, `balancer`, `bancor` or `other` (every smaller DEX).\n- `pair`: all pools, or only those where the coin trades against `eth`, a dollar `stable`coin or an `other` coin; `mixed`\n  is the vaults.\n\n## Ideas\n\n- A coin traded in more pools than usual: active pools over the last 6 hours against 2 days (idea1).\n- Transfers growing faster than volume: `eth.dex.transfers` over `eth.dex.volume` of the volume template, a crowd of small trades.\n\n## Not offered\n\nNodes that reach the wallets (`get`, `select`, `collapse`, `level`, `weight`) or write data out (`save_data`, `debug_print`, `print_shape`): Save refuses them, and says why.\n",
+ "chain": "ethereum",
+ "combiner": "mnpStar",
+ "idea": "<Combo>\n  <Mnp moduleId=\"mnpStar\" booksize=\"20e6\">\n    <Nodes>\n      <!-- N: net coins sold into the DEX pools per coin and hour; G: the coin's DEX volume, both ways -->\n      <Node type=\"load_template_data\" name=\"eth.dex.flow\" side=\"net\" unit=\"shares\" out=\"N\"/>\n      <Node type=\"load_template_data\" name=\"eth.dex.flow\" side=\"gross\" unit=\"shares\" out=\"G\"/>\n      <!-- More of the coin sold into the pools than bought out over 4 hours is selling pressure: short it -->\n      <Node type=\"rolling_sum\" in=\"N\" window=\"4\" out=\"rn\"/>\n      <Node type=\"rolling_sum\" in=\"G\" window=\"4\" out=\"rg\"/>\n      <Node type=\"div\" in=\"rn,rg\" out=\"r\"/>\n      <Node type=\"rolling_decay\" in=\"r\" window=\"72\" out=\"d\"/>\n      <Node type=\"flip\" in=\"d\" out=\"S\"/>\n      <Node type=\"universe\" in=\"S\" universeId=\"MinCap20MVol2M_NF10\" out=\"Su\"/>\n      <Node type=\"csznormalize\" in=\"Su\" out=\"alpha\"/>\n    </Nodes>\n  </Mnp>\n</Combo>",
+ "features": [
+  {
+   "name": "eth.dex.flow",
+   "about": "Coins moved into or out of the DEX pools this hour, per coin: into a pool is the coin sold there (or liquidity added), out of it the coin bought (or liquidity taken out).",
+   "outputUnit": "shares, or dollars with unit=dollar, this hour; net in (−∞, ∞), gross, in and out in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "side",
+     "values": "net,gross,in,out",
+     "default": "net",
+     "about": "net: in − out; gross: in + out, the coin's DEX volume; in: into the pools, sold; out: out of the pools, bought, positive"
+    },
+    {
+     "name": "scope",
+     "values": "pool,dex",
+     "default": "pool",
+     "about": "dex: each DEX's pools summed first, so a route or an arbitrage between two pools of one DEX cancels"
+    },
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares"
+    },
+    {
+     "name": "dex",
+     "values": "all,uniswap,uniswap-v2,uniswap-v3,uniswap-v4,sushiswap,pancakeswap,curve,balancer,bancor,other",
+     "default": "all",
+     "about": "all: every pool; uniswap: every Uniswap version; uniswap-v2: Uniswap v1 and v2; uniswap-v3; uniswap-v4: the v4 pool manager, holding every v4 pool; sushiswap, pancakeswap: v2 and v3; curve; balancer: v1 pools and the v2, v3 vaults; bancor: v2 and v3; other: every smaller DEX",
+     "exchanges": [
+      "uniswap-v2",
+      "uniswap-v3",
+      "uniswap-v4",
+      "sushiswap",
+      "pancakeswap",
+      "curve",
+      "balancer"
+     ]
+    },
+    {
+     "name": "pair",
+     "values": "all,eth,stable,other,mixed",
+     "default": "all",
+     "about": "what the coin is paired with in the pool: eth (WETH or ETH), stable (a dollar stablecoin), other (another coin); mixed: a vault holding many pools; all: every pool"
+    }
+   ]
+  },
+  {
+   "name": "eth.dex.pools",
+   "about": "How many pools took the coin in (in, sold into) or let it out (out, bought out) this hour.",
+   "outputUnit": "a count of pools, an integer in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "side",
+     "values": "in,out",
+     "default": "in"
+    },
+    {
+     "name": "dex",
+     "values": "all,uniswap,uniswap-v2,uniswap-v3,uniswap-v4,sushiswap,pancakeswap,curve,balancer,bancor,other",
+     "default": "all",
+     "about": "all: every pool; uniswap: every Uniswap version; uniswap-v2: Uniswap v1 and v2; uniswap-v3; uniswap-v4: the v4 pool manager, holding every v4 pool; sushiswap, pancakeswap: v2 and v3; curve; balancer: v1 pools and the v2, v3 vaults; bancor: v2 and v3; other: every smaller DEX",
+     "exchanges": [
+      "uniswap-v2",
+      "uniswap-v3",
+      "uniswap-v4",
+      "sushiswap",
+      "pancakeswap",
+      "curve",
+      "balancer"
+     ]
+    },
+    {
+     "name": "pair",
+     "values": "all,eth,stable,other,mixed",
+     "default": "all",
+     "about": "what the coin is paired with in the pool: eth (WETH or ETH), stable (a dollar stablecoin), other (another coin); mixed: a vault holding many pools; all: every pool"
+    }
+   ]
+  },
+  {
+   "name": "eth.dex.largest",
+   "about": "The biggest single pool move of the coin this hour: into one pool (in) or out of it (out).",
+   "outputUnit": "shares, or dollars with unit=dollar, in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "side",
+     "values": "in,out",
+     "default": "in"
+    },
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares"
+    },
+    {
+     "name": "dex",
+     "values": "all,uniswap,uniswap-v2,uniswap-v3,uniswap-v4,sushiswap,pancakeswap,curve,balancer,bancor,other",
+     "default": "all",
+     "about": "all: every pool; uniswap: every Uniswap version; uniswap-v2: Uniswap v1 and v2; uniswap-v3; uniswap-v4: the v4 pool manager, holding every v4 pool; sushiswap, pancakeswap: v2 and v3; curve; balancer: v1 pools and the v2, v3 vaults; bancor: v2 and v3; other: every smaller DEX",
+     "exchanges": [
+      "uniswap-v2",
+      "uniswap-v3",
+      "uniswap-v4",
+      "sushiswap",
+      "pancakeswap",
+      "curve",
+      "balancer"
+     ]
+    },
+    {
+     "name": "pair",
+     "values": "all,eth,stable,other,mixed",
+     "default": "all",
+     "about": "what the coin is paired with in the pool: eth (WETH or ETH), stable (a dollar stablecoin), other (another coin); mixed: a vault holding many pools; all: every pool"
+    }
+   ]
+  },
+  {
+   "name": "eth.dex.internal",
+   "about": "Coins moved between pools of one DEX this hour: routes through two pools, arbitrage between fee tiers.",
+   "outputUnit": "shares, or dollars with unit=dollar, this hour, in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares"
+    },
+    {
+     "name": "dex",
+     "values": "all,uniswap,uniswap-v2,uniswap-v3,uniswap-v4,sushiswap,pancakeswap,curve,balancer,bancor,other",
+     "default": "all",
+     "about": "all: every pool; uniswap: every Uniswap version; uniswap-v2: Uniswap v1 and v2; uniswap-v3; uniswap-v4: the v4 pool manager, holding every v4 pool; sushiswap, pancakeswap: v2 and v3; curve; balancer: v1 pools and the v2, v3 vaults; bancor: v2 and v3; other: every smaller DEX",
+     "exchanges": [
+      "uniswap-v2",
+      "uniswap-v3",
+      "uniswap-v4",
+      "sushiswap",
+      "pancakeswap",
+      "curve",
+      "balancer"
+     ]
+    },
+    {
+     "name": "pair",
+     "values": "all,eth,stable,other,mixed",
+     "default": "all",
+     "about": "what the coin is paired with in the pool: eth (WETH or ETH), stable (a dollar stablecoin), other (another coin); mixed: a vault holding many pools; all: every pool"
+    }
+   ]
+  },
+  {
+   "name": "eth.dex.crossdex",
+   "about": "Coins moved from one DEX to another this hour: arbitrage and routes across DEXes.",
+   "outputUnit": "shares, or dollars with unit=dollar, this hour, in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares"
+    },
+    {
+     "name": "dex",
+     "values": "all,uniswap,uniswap-v2,uniswap-v3,uniswap-v4,sushiswap,pancakeswap,curve,balancer,bancor,other",
+     "default": "all",
+     "about": "all: every pool; uniswap: every Uniswap version; uniswap-v2: Uniswap v1 and v2; uniswap-v3; uniswap-v4: the v4 pool manager, holding every v4 pool; sushiswap, pancakeswap: v2 and v3; curve; balancer: v1 pools and the v2, v3 vaults; bancor: v2 and v3; other: every smaller DEX",
+     "exchanges": [
+      "uniswap-v2",
+      "uniswap-v3",
+      "uniswap-v4",
+      "sushiswap",
+      "pancakeswap",
+      "curve",
+      "balancer"
+     ]
+    },
+    {
+     "name": "pair",
+     "values": "all,eth,stable,other,mixed",
+     "default": "all",
+     "about": "what the coin is paired with in the pool: eth (WETH or ETH), stable (a dollar stablecoin), other (another coin); mixed: a vault holding many pools; all: every pool"
+    }
+   ]
+  },
+  {
+   "name": "eth.dex.size",
+   "about": "How big the moves are among the pools taking the coin in (in) or letting it out (out) this hour.",
+   "outputUnit": "shares, or dollars with unit=dollar, in [0, ∞); stat=hhi: an index in [0, 1]",
+   "formula": "",
+   "params": [
+    {
+     "name": "side",
+     "values": "in,out",
+     "default": "in"
+    },
+    {
+     "name": "stat",
+     "values": "median,mean,hhi",
+     "default": "median",
+     "about": "hhi: how much of it one pool takes, 1 when a single pool moves it all"
+    },
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares"
+    },
+    {
+     "name": "dex",
+     "values": "all,uniswap,uniswap-v2,uniswap-v3,uniswap-v4,sushiswap,pancakeswap,curve,balancer,bancor,other",
+     "default": "all",
+     "about": "all: every pool; uniswap: every Uniswap version; uniswap-v2: Uniswap v1 and v2; uniswap-v3; uniswap-v4: the v4 pool manager, holding every v4 pool; sushiswap, pancakeswap: v2 and v3; curve; balancer: v1 pools and the v2, v3 vaults; bancor: v2 and v3; other: every smaller DEX",
+     "exchanges": [
+      "uniswap-v2",
+      "uniswap-v3",
+      "uniswap-v4",
+      "sushiswap",
+      "pancakeswap",
+      "curve",
+      "balancer"
+     ]
+    },
+    {
+     "name": "pair",
+     "values": "all,eth,stable,other,mixed",
+     "default": "all",
+     "about": "what the coin is paired with in the pool: eth (WETH or ETH), stable (a dollar stablecoin), other (another coin); mixed: a vault holding many pools; all: every pool"
+    }
+   ]
+  },
+  {
+   "name": "eth.dex.tvl",
+   "about": "The coins the DEX pools chosen hold, per coin.",
+   "outputUnit": "shares, or dollars with unit=dollar, in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares",
+     "about": "shares: the coin's own unit; dollar: at close_5m"
+    },
+    {
+     "name": "dex",
+     "values": "all,uniswap,uniswap-v2,uniswap-v3,uniswap-v4,sushiswap,pancakeswap,curve,balancer,bancor,other",
+     "default": "all",
+     "about": "all: every pool; uniswap: every Uniswap version; uniswap-v2: Uniswap v1 and v2; uniswap-v3; uniswap-v4: the v4 pool manager, holding every v4 pool; sushiswap, pancakeswap: v2 and v3; curve; balancer: v1 pools and the v2, v3 vaults; bancor: v2 and v3; other: every smaller DEX",
+     "exchanges": [
+      "uniswap-v2",
+      "uniswap-v3",
+      "uniswap-v4",
+      "sushiswap",
+      "pancakeswap",
+      "curve",
+      "balancer"
+     ]
+    },
+    {
+     "name": "pair",
+     "values": "all,eth,stable,other,mixed",
+     "default": "all",
+     "about": "what the coin is paired with in the pool: eth (WETH or ETH), stable (a dollar stablecoin), other (another coin); mixed: a vault holding many pools; all: every pool"
+    }
+   ]
+  },
+  {
+   "name": "eth.dex.locked",
+   "about": "The fraction of the coin's market cap the DEX pools chosen hold.",
+   "outputUnit": "a fraction in [0, 1]",
+   "formula": "",
+   "params": [
+    {
+     "name": "dex",
+     "values": "all,uniswap,uniswap-v2,uniswap-v3,uniswap-v4,sushiswap,pancakeswap,curve,balancer,bancor,other",
+     "default": "all",
+     "about": "all: every pool; uniswap: every Uniswap version; uniswap-v2: Uniswap v1 and v2; uniswap-v3; uniswap-v4: the v4 pool manager, holding every v4 pool; sushiswap, pancakeswap: v2 and v3; curve; balancer: v1 pools and the v2, v3 vaults; bancor: v2 and v3; other: every smaller DEX",
+     "exchanges": [
+      "uniswap-v2",
+      "uniswap-v3",
+      "uniswap-v4",
+      "sushiswap",
+      "pancakeswap",
+      "curve",
+      "balancer"
+     ]
+    },
+    {
+     "name": "pair",
+     "values": "all,eth,stable,other,mixed",
+     "default": "all",
+     "about": "what the coin is paired with in the pool: eth (WETH or ETH), stable (a dollar stablecoin), other (another coin); mixed: a vault holding many pools; all: every pool"
+    }
+   ]
+  },
+  {
+   "name": "eth.dex.volume",
+   "about": "The coins moved into and out of the DEX pools chosen this hour, per coin.",
+   "outputUnit": "shares, or dollars with unit=dollar, this hour, in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares",
+     "about": "shares: the coin's own unit; dollar: at close_5m"
+    },
+    {
+     "name": "dex",
+     "values": "all,uniswap,uniswap-v2,uniswap-v3,uniswap-v4,sushiswap,pancakeswap,curve,balancer,bancor,other",
+     "default": "all",
+     "about": "all: every pool; uniswap: every Uniswap version; uniswap-v2: Uniswap v1 and v2; uniswap-v3; uniswap-v4: the v4 pool manager, holding every v4 pool; sushiswap, pancakeswap: v2 and v3; curve; balancer: v1 pools and the v2, v3 vaults; bancor: v2 and v3; other: every smaller DEX",
+     "exchanges": [
+      "uniswap-v4",
+      "curve",
+      "balancer"
+     ]
+    },
+    {
+     "name": "pair",
+     "values": "all,eth,stable,other,mixed",
+     "default": "all",
+     "about": "what the coin is paired with in the pool: eth (WETH or ETH), stable (a dollar stablecoin), other (another coin); mixed: a vault holding many pools; all: every pool"
+    }
+   ]
+  },
+  {
+   "name": "eth.dex.revenue",
+   "about": "The trading fees the coin paid this hour to the DEX pools chosen: each pool at its own fee, the Uniswap v4 pool manager at the fee rate Uniswap v3 pools took on the coin over the last day.",
+   "outputUnit": "shares, or dollars with unit=dollar, this hour, in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "unit",
+     "values": "shares,dollar",
+     "default": "shares",
+     "about": "shares: the coin's own unit; dollar: at close_5m"
+    },
+    {
+     "name": "dex",
+     "values": "all,uniswap,uniswap-v2,uniswap-v3,uniswap-v4,sushiswap,pancakeswap,other",
+     "default": "all",
+     "about": "all: every pool; uniswap: every Uniswap version; uniswap-v2: Uniswap v1 and v2; uniswap-v3; uniswap-v4: the v4 pool manager, holding every v4 pool; sushiswap, pancakeswap: v2 and v3; curve; balancer: v1 pools and the v2, v3 vaults; bancor: v2 and v3; other: every smaller DEX"
+    },
+    {
+     "name": "pair",
+     "values": "all,eth,stable,other,mixed",
+     "default": "all",
+     "about": "what the coin is paired with in the pool: eth (WETH or ETH), stable (a dollar stablecoin), other (another coin); mixed: a vault holding many pools; all: every pool"
+    }
+   ]
+  },
+  {
+   "name": "eth.dex.transfers",
+   "about": "How many times the coin was sent into or out of the DEX pools chosen this hour.",
+   "outputUnit": "a count of transfers, an integer in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "dex",
+     "values": "all,uniswap,uniswap-v2,uniswap-v3,uniswap-v4,sushiswap,pancakeswap,curve,balancer,bancor,other",
+     "default": "all",
+     "about": "all: every pool; uniswap: every Uniswap version; uniswap-v2: Uniswap v1 and v2; uniswap-v3; uniswap-v4: the v4 pool manager, holding every v4 pool; sushiswap, pancakeswap: v2 and v3; curve; balancer: v1 pools and the v2, v3 vaults; bancor: v2 and v3; other: every smaller DEX",
+     "exchanges": [
+      "uniswap-v2",
+      "uniswap-v3",
+      "uniswap-v4",
+      "sushiswap",
+      "pancakeswap",
+      "curve",
+      "balancer"
+     ]
+    },
+    {
+     "name": "pair",
+     "values": "all,eth,stable,other,mixed",
+     "default": "all",
+     "about": "what the coin is paired with in the pool: eth (WETH or ETH), stable (a dollar stablecoin), other (another coin); mixed: a vault holding many pools; all: every pool"
+    }
+   ]
+  },
+  {
+   "name": "eth.dex.active",
+   "about": "How many DEX pools of those chosen moved the coin this hour.",
+   "outputUnit": "a count of pools, an integer in [0, ∞)",
+   "formula": "",
+   "params": [
+    {
+     "name": "dex",
+     "values": "all,uniswap,uniswap-v2,uniswap-v3,uniswap-v4,sushiswap,pancakeswap,curve,balancer,bancor,other",
+     "default": "all",
+     "about": "all: every pool; uniswap: every Uniswap version; uniswap-v2: Uniswap v1 and v2; uniswap-v3; uniswap-v4: the v4 pool manager, holding every v4 pool; sushiswap, pancakeswap: v2 and v3; curve; balancer: v1 pools and the v2, v3 vaults; bancor: v2 and v3; other: every smaller DEX",
+     "exchanges": [
+      "uniswap-v2",
+      "uniswap-v3",
+      "uniswap-v4",
+      "sushiswap",
+      "pancakeswap",
+      "curve",
+      "balancer"
+     ]
+    },
+    {
+     "name": "pair",
+     "values": "all,eth,stable,other,mixed",
+     "default": "all",
+     "about": "what the coin is paired with in the pool: eth (WETH or ETH), stable (a dollar stablecoin), other (another coin); mixed: a vault holding many pools; all: every pool"
+    }
+   ]
+  }
+ ]
+}

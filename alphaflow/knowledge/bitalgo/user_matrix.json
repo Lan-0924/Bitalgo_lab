@@ -1,0 +1,3 @@
+{
+ "code": "import pandas as pd\nfrom alphaMatrix import *\n\nclass UserMatrix(AlphaMatrix):\n    def __init__(self, cfg, datahub):\n        super().__init__(cfg, datahub)\n\n    def custom_rolling_mean(self, **params) -> pd.DataFrame:\n        df_in = params.get(\"in\", pd.DataFrame())\n        window = int(params.get(\"window\", 24))\n        return df_in.rolling(window=window).mean()\n\ndef create(cfg, datahub):\n    return UserMatrix(cfg, datahub)\n"
+}
