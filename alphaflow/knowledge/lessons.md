@@ -12,6 +12,7 @@
 
 ## Submit checks (BitMeta) — see config.yaml for the active thresholds
 IS & semiOS sharpe ≥ 0; Total IR ≥ 0.10 (≥ 0.19 if reading ethereum); sign·|sharpe·mrgn| ≥ 8; pool corr < 0.5; sentence ≥ 20 chars; newest template version; ≥ 100 wallets.
+**User rule (2026-11-28): IR of year 2025 AND year 2026 must each be ≥ 0.06** (yearly rows from the portfolio endpoint). This is the binding constraint: alphas must be strong *recently*, not just in 2023–2024. Example: solana size+breadth (Total IR 0.11) fails with 2025 IR 0.04 and 2026 IR 0.02. Prefer signals whose semiOS sharpe is ≥ ~1.2.
 
 ## What worked (2026-11-27/28 manual rounds)
 - solana CEX flows: rank(net/gross flow share 24h, decay 168) + rank(wallet breadth (in−out)/(in+out) 24h, decay 72|168), flip, csznormalize → sharpe 2.10, IR 0.11, pool corr 0.47.

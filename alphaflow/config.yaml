@@ -23,6 +23,10 @@ bitmeta:
     min_nlong: 3            # extra: reject books that are too sparse (Total row)
     min_nshort: 3
     max_maxdd: null         # e.g. 40 to cap the drawdown, null = off
+    # per-year minimums on the portfolio's yearly rows (user rule 2026-11-28: IR of 2025 and 2026 >= 0.06)
+    yearly_min:
+      "2025": {ir: 0.06}
+      "2026": {ir: 0.06}
     sentence_min_chars: 20
     allow_custom_start_date: false   # extra: candidates must use the template's default start date
 

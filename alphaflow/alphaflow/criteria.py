@@ -41,9 +41,29 @@ def bitmeta_perf_reasons(set_json: dict, crit: dict, xml: str = "", ir_est: floa
     return r
 
 
+def yearly_reasons(yearly_rows: list[dict] | None, crit: dict) -> list[str]:
+    """Per-year minimums, e.g. {"2025": {"ir": 0.06}}; a missing year counts as a failure."""
+    rules = crit.get("yearly_min") or {}
+    if not rules:
+        return []
+    by_year = {str(r.get("year")): r for r in (yearly_rows or [])}
+    r: list[str] = []
+    for year, mins in rules.items():
+        row = by_year.get(str(year))
+        if row is None:
+            r.append(f"{year}: no yearly row")
+            continue
+        for metric, lo in mins.items():
+            v = row.get(metric)
+            if v is None or v < lo - 1e-9:
+                r.append(f"{year} {metric} {v} < {lo}")
+    return r
+
+
 def bitmeta_final_reasons(set_json: dict, crit: dict, *, xml: str, sentence: str, corr_pool: float | None,
-                          custom_start: bool, ir_est: float | None = None) -> list[str]:
-    r = bitmeta_perf_reasons(set_json, crit, xml, ir_est)
+                          custom_start: bool, ir_est: float | None = None,
+                          yearly_rows: list[dict] | None = None) -> list[str]:
+    r = bitmeta_perf_reasons(set_json, crit, xml, ir_est) + yearly_reasons(yearly_rows, crit)
     if corr_pool is None:
         r.append("pool corr not measured")
     elif corr_pool >= crit["pool_corr_max"]:

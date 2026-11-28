@@ -50,6 +50,7 @@ More detail is in `knowledge/lessons.md`. Append to it after research rounds.
 - End the graph with `universe` → `csznormalize` named `alpha`. Ending with `csrank` gives a long-only book.
 - Template metas refuse `get/select/collapse/level/weight/save_data` nodes.
 - BitMeta submit checks: IS and semiOS sharpe ≥ 0; Total IR ≥ 0.10 (0.19 when reading ethereum); sign·|sharpe·mrgn| ≥ 8; pool corr < 0.5; idea sentence ≥ 20 chars; newest template version.
+- The user adds a further rule for "submittable": **IR of year 2025 and of year 2026 must each be ≥ 0.06**. This is `criteria.yearly_min` in config.yaml and is checked by `criteria.yearly_reasons` on the yearly rows of `…/portfolio?set=N`. A missing year counts as a failure.
 - `knowledge/bitmeta/` (refreshed by `sync-docs`) holds the platform document, every template's features and params, and the datasets.
 
 ## Known state

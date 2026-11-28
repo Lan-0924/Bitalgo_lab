@@ -150,18 +150,26 @@ class Worker:
                 continue
             perf_pass = []
             for st in s.get("sets", []):
-                ir_est = None
+                ir_est, yearly = None, None
+                reasons = criteria.bitmeta_perf_reasons(st, crit, idea["xml"])
                 tot = (st.get("rows") or {}).get("Total") or {}
                 thr = crit["total_ir_min"]["ethereum" if criteria.reads_ethereum(idea["xml"]) else "default"]
-                if abs(tot.get("ir", -1) - thr) < 1e-9:
+                ir_at_line = abs(tot.get("ir", -1) - thr) < 1e-9
+                # yearly rows (and the pnl curve) come only from the portfolio endpoint: fetch them only for
+                # sets that pass everything else, or whose only failure could be the IR tie-break
+                if not reasons or ir_at_line:
                     try:
-                        ir_est = ir_from_curve(self.bm.portfolio(meta, sid, st["index"]).get("curve"))
-                    except Exception:
-                        pass
-                reasons = criteria.bitmeta_perf_reasons(st, crit, idea["xml"], ir_est)
+                        pf = self.bm.portfolio(meta, sid, st["index"])
+                        yearly = pf.get("rows")
+                        if ir_at_line:
+                            ir_est = ir_from_curve(pf.get("curve"))
+                    except Exception as e:
+                        log.warning("portfolio %s/%s set %s: %s", meta, sid, st["index"], e)
+                    reasons = (criteria.bitmeta_perf_reasons(st, crit, idea["xml"], ir_est)
+                               + criteria.yearly_reasons(yearly, crit))
                 self.store.upsert_set(idea["id"], str(st["index"]), params=st.get("values"), metrics=st.get("rows"),
-                                      extra={"ir_est": ir_est, "submitted": st.get("submitted")},
-                                      verdict="fail" if reasons else "pending", reasons=reasons)
+                                      extra={"ir_est": ir_est, "yearly": yearly, "submitted": st.get("submitted")},
+                                      verdict="fail" if reasons else "pending", reasons=reasons, candidate=0)
                 if not reasons:
                     perf_pass.append(st["index"])
             if not perf_pass:
@@ -185,10 +193,11 @@ class Worker:
                 st = next(x for x in s["sets"] if x["index"] == i)
                 row = self.store.db.execute("SELECT extra FROM sets WHERE idea_id=? AND set_key=?",
                                             [idea["id"], str(i)]).fetchone()
-                ir_est = json.loads(row["extra"] or "{}").get("ir_est") if row else None
+                extra = json.loads(row["extra"] or "{}") if row else {}
                 reasons = criteria.bitmeta_final_reasons(
                     st, crit, xml=idea["xml"], sentence=idea["sentence"], corr_pool=pool,
-                    custom_start=bool(idea["start_date"]), ir_est=ir_est)
+                    custom_start=bool(idea["start_date"]), ir_est=extra.get("ir_est"),
+                    yearly_rows=extra.get("yearly"))
                 self.store.upsert_set(idea["id"], str(i), corr_pool=pool, corr_mine=mine,
                                       verdict="fail" if reasons else "pass", reasons=reasons,
                                       candidate=0 if reasons else 1)

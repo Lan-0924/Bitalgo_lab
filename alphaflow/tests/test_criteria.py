@@ -55,6 +55,19 @@ def test_sharpe_x_mrgn_and_custom_start():
     assert any("start" in r for r in final(mkset(), custom_start=True))
 
 
+def test_yearly_ir_minimum():
+    crit = {**CRIT, "yearly_min": {"2025": {"ir": 0.06}, "2026": {"ir": 0.06}}}
+    good = [{"year": "2025", "ir": 0.06}, {"year": "2026", "ir": 0.08}]
+    assert criteria.yearly_reasons(good, crit) == []
+    weak_2025 = [{"year": "2025", "ir": 0.04}, {"year": "2026", "ir": 0.08}]
+    assert criteria.yearly_reasons(weak_2025, crit) == ["2025 ir 0.04 < 0.06"]
+    assert criteria.yearly_reasons([{"year": "2025", "ir": 0.1}], crit) == ["2026: no yearly row"]
+    assert criteria.yearly_reasons(None, crit)  # not fetched -> fail, never silently pass
+    a = dict(xml="", sentence="a sentence that is long enough", corr_pool=0.47, custom_start=False)
+    assert criteria.bitmeta_final_reasons(mkset(), crit, yearly_rows=weak_2025, **a)
+    assert criteria.bitmeta_final_reasons(mkset(), crit, yearly_rows=good, **a) == []
+
+
 def test_bitalgo_rules():
     c = {"sharpe_min": 1.9, "mrgn_min": 1.0, "sharpe_x_mrgn_min": 8.0, "require_server_top": True}
     good = {"sharpe": 2.2, "mrgn": 5.0}

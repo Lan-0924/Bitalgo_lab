@@ -62,6 +62,11 @@ def candidates_markdown(store: Store) -> str:
                 r = m.get(k) or {}
                 lines.append(f"| {k} | {r.get('sharpe')} | {r.get('ir')} | {r.get('ret')} | {r.get('tvr')} | "
                              f"{r.get('maxDD')} | {r.get('mrgn')} | {r.get('nlong')} | {r.get('nshort')} |")
+            if extra.get("yearly"):
+                lines += ["", "| year | sharpe | ir | ret | tvr | maxDD | mrgn |", "|---|---|---|---|---|---|---|"]
+                for r in extra["yearly"]:
+                    lines.append(f"| {r.get('year')} | {r.get('sharpe')} | {r.get('ir')} | {r.get('ret')} | "
+                                 f"{r.get('tvr')} | {r.get('maxDD')} | {r.get('mrgn')} |")
             warn = []
             tot = m.get("Total") or {}
             if (tot.get("nlong") or 0) < 5 or (tot.get("nshort") or 0) < 5:
