@@ -25,3 +25,9 @@ IS & semiOS sharpe ≥ 0; Total IR ≥ 0.10 (≥ 0.19 if reading ethereum); sign
 - A single feature usually has pool corr 0.55–0.68 (the pool already holds the obvious ones); combining 2–3 different features brought corr under 0.5.
 - Breadth alone: strong IS (2.3) but negative semiOS.
 - csrank beats csznormalize as the per-leg normaliser; 168h decay lowers turnover and raises mrgn.
+
+## Round 2026-11-28 14:08 (ideas 8–10: holding mix = flip z(holding) + z(concentration) + z(top_share))
+- coinbase holding mix with the DEFAULT start (2023-08-01): sharpe 1.91, IR 0.10 (curve est. 0.094 → fail), 2025/2026 IR 0.10/0.17 OK, but **mrgn −22** — the late-2023 stretch (1–2 coins a side) costs more than it earns. Needs something that stays flat while coverage is thin, not a later start date.
+- bsc holding mix: semiOS very strong (2.3–3.4) but IS ≈ 0 → Total IR 0.03–0.05. A recent-regime signal on bsc; worth combining with an IS-strong bsc leg (e.g. the bsc flow breadth+crossvenue alpha).
+- solana holding mix: steady but weak, sharpe 0.76–1.34 (IR 0.04–0.07) in IS and semiOS alike. Shorter decay (72) beat 168.
+- Criteria fix: sharpe×mrgn is now the signed product (negative mrgn fails).

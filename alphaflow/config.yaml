@@ -1,10 +1,22 @@
-# alphaflow configuration. Criteria are placeholders until the user specifies the final ones.
+# alphaflow configuration. Acceptance rules as decided by the user on 2026-11-28.
 secrets_dir: "E:/Lam_viec/secrets"      # read at runtime only; never copied
 db_path: "data/alphaflow.db"
 inbox_dir: "inbox"
 reports_dir: "reports"
 # Only metas whose name starts with this prefix may be created or written to by the workflow.
 meta_prefix: "af-"
+
+# One campaign = one /loop run of /alpha-iterate. It stops at the first limit reached.
+campaign:
+  target_candidates: 5          # distinct submittable alphas, both platforms together
+  max_hours: 6
+  max_jobs: 40                  # ideas launched (one job each)
+  max_rounds_without_progress: 5
+  distinct_corr_max: 0.7        # a candidate counts as new only if its corr with earlier candidates is below this
+  auto_mutations_per_round: 2   # near-miss sets the code mutates each round (Claude adds structural ideas)
+
+telegram:
+  secret_file: "telegram"       # {"bot_token": "...", "chat_id": "..."} in secrets_dir; notifications are skipped if absent
 
 bitmeta:
   secret_file: "ocmetaweb"
@@ -13,22 +25,27 @@ bitmeta:
   max_sets_per_job: 20      # platform limit is 50
   poll_seconds: 30
   corr_wait_seconds: 120
+  allowed_universes: [MinCap20MVol2M_NF10]     # every universeId in an idea must be one of these
+  excluded_template_prefixes: [ethereum-]      # ethereum needs Total IR >= 0.19; not searched by default
   criteria:
     is_sharpe_min: 0.0
     semios_sharpe_min: 0.0
     total_ir_min: {default: 0.10, ethereum: 0.19}
     ir_margin: 0.0          # extra margin over total_ir_min; IR exactly at the line is re-checked on the pnl curve
-    sharpe_x_mrgn_min: 8.0
+    sharpe_x_mrgn_min: 8.0  # signed product
     pool_corr_max: 0.5
-    min_nlong: 3            # extra: reject books that are too sparse (Total row)
+    min_nlong: 3            # reject books that are too sparse (Total row)
     min_nshort: 3
     max_maxdd: null         # e.g. 40 to cap the drawdown, null = off
-    # per-year minimums on the portfolio's yearly rows (user rule 2026-11-28: IR of 2025 and 2026 >= 0.06)
+    # per-year minimums on the portfolio's yearly rows (user rule: IR of 2025 and 2026 >= 0.06)
     yearly_min:
       "2025": {ir: 0.06}
       "2026": {ir: 0.06}
     sentence_min_chars: 20
-    allow_custom_start_date: false   # extra: candidates must use the template's default start date
+    allow_custom_start_date: true
+    # robustness: every neighbouring parameter set (one numeric value one step away) must reach this
+    # fraction of the Total IR threshold; a set with no tested neighbour gets a robustness probe first
+    robustness: {enabled: true, neighbor_ir_frac: 0.8}
 
 bitalgo:
   secret_file: "bitalgo"
@@ -36,6 +53,7 @@ bitalgo:
   cert_file: "certs/bitalgo.pem"          # pinned self-signed certificate
   cert_sha256: "df1d743c194fce52bb2c7c69be30fb9ccba5fd4fca08e6391307009dbf4659fc"
   max_jobs: 1
+  max_alphas_per_job: 20   # server limit: cartesian product of all | lists
   job_timeout_seconds: 3600
   # passed to /simulate and the result websocket; the server itself picks the "top alphas"
   server_filters: {select_top: true, max_corr: 0.65, min_sharpe: 1.9, min_mrgn: 1.0, min_sharpe_margin: 8}
@@ -44,3 +62,7 @@ bitalgo:
     mrgn_min: 1.0
     sharpe_x_mrgn_min: 8.0
     require_server_top: true   # must appear in the server's top_alphas list (passes its corr filter)
+    # user rule written as "0.6"; 0.06 used for consistency with BitMeta until confirmed
+    yearly_min:
+      "2025": {ir: 0.06}
+      "2026": {ir: 0.06}

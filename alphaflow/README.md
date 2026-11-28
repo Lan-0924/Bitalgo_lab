@@ -13,6 +13,21 @@ py -3.12 -m venv .venv
 Credentials are read at run time from `E:\Lam_viec\secrets\ocmetaweb` and `E:\Lam_viec\secrets\bitalgo`.
 They are never copied, logged or stored. BitAlgo's self-signed certificate is pinned in `certs/bitalgo.pem` (sha256 in config.yaml).
 
+## Search campaign (recommended)
+Start Claude Code in this folder and run `/loop /alpha-iterate`. Each round runs `alphaflow campaign step`, which:
+- collects results and launches queued ideas;
+- refines the best near misses by itself (window sweeps, smoothing, widening, robustness probes);
+- checks the stop rules and sends Telegram.
+
+Claude adds new structural ideas when a near miss needs a different signal (e.g. correlation too high).
+The loop stops at the first limit in `config.yaml` → `campaign`: 5 distinct alphas, 6 h, 40 jobs, or 5 rounds without progress.
+
+**Telegram:**
+1. Create a bot with @BotFather and send it one message.
+2. Get your chat id from `https://api.telegram.org/bot<TOKEN>/getUpdates`.
+3. Save `{"bot_token": "...", "chat_id": "..."}` as `E:\Lam_viec\secrets\telegram`.
+4. Test with `alphaflow notify-test`.
+
 ## Daily use
 - **Automatic research:** start Claude Code in this folder and run `/loop /alpha-iterate`.
   Each round:

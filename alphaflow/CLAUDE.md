@@ -19,7 +19,8 @@ Run everything from this folder with the venv interpreter (Python 3.12):
 .venv\Scripts\python -m alphaflow.cli run                                # loop until nothing queued/running
 .venv\Scripts\python -m alphaflow.cli status [--json] | report | templates | sync-docs | requeue <idea_id>
 ```
-`/alpha-iterate` (in `.claude/commands/`) is one research round, meant to run under `/loop /alpha-iterate`.
+`/alpha-iterate` (in `.claude/commands/`) is one campaign round, meant to run under `/loop /alpha-iterate`.
+Campaign CLI: `campaign start | step [--no-bitalgo] | status | stop`, `notify-test`, `import <meta> <ideaN>`.
 
 ## Hard rules
 - **Never submit.** `alphaflow approve <set_id>` (`cli.approve`) is the only code path that calls a submit endpoint. It is for the human. Do not run it, and do not add any other path to `BitMetaClient.submit` or `BitAlgoClient.submit_idea`.
@@ -40,7 +41,23 @@ Run everything from this folder with the venv interpreter (Python 3.12):
 - **Evaluation** happens in two stages in `criteria.py`. `bitmeta_perf_reasons` runs before corr; `bitmeta_final_reasons` adds corr, sentence and start date. A set with zero reasons becomes `candidate=1`.
 - **IR rounding:** the API rounds IR to 2 decimals. When IR sits exactly on the threshold, `clients/bitmeta.ir_from_curve` estimates it from the portfolio pnl curve as a tie-breaker.
 - **Store** (`store.py`, SQLite in `data/`) has two tables. `ideas` holds one row per submitted XML. `sets` holds one row per parameter set: the BitMeta set index, or the BitAlgo alpha id.
-- **Output:** `report.py` writes `reports/candidates.md` and `reports/status.json`. `status --json` is what the `/alpha-iterate` prompt reads.
+- **Output:** `report.py` writes `reports/candidates.md` and `reports/status.json`.
+
+### Search loop (campaign)
+- `campaign.step` is one round:
+  1. `run_once`. Launching is blocked once `campaign.max_jobs` ideas have launched.
+  2. `_auto_mutate` picks the lowest-`score` near misses from the whole history and writes children to `inbox/`.
+  3. Progress is updated, Telegram is sent for new candidates, then the stop rules are checked: target distinct candidates, max hours, job budget, or N result-producing rounds without progress.
+  4. It returns JSON. `needs_claude` lists near misses that a window change cannot fix, e.g. pool corr.
+- **Near-miss score** (`scoring.gaps`): a sum of normalised shortfalls against each criterion. 0 means everything measured passes. When the rounded IR sits exactly on the threshold, the curve IR estimate is used instead.
+- **Mutations** (`mutate.py`):
+  1. `materialize` writes a set's chosen values (`{"<out>.<attr>": v}`) into the XML.
+  2. `apply` adds a ≤ 20-set sweep. The strategy comes from the dominant gap: `sweep` for IR, yearly IR or IS/semiOS; `smooth` for sharpe×mrgn; `widen` for a sparse book; `robust_probe` when robustness is untested.
+  3. Children keep lineage in `ideas.parent_id / parent_set / mutation`.
+  4. A parent in a non-`af-` meta gets its child in `af-<meta>`.
+- **Robustness** (`criteria.neighbors` / `robustness_reasons`): every set one numeric step away in one parameter must reach `neighbor_ir_frac` × the IR threshold. With no numeric neighbour the set is "not tested" and gets a probe.
+- **Distinct alphas** (`Worker._distinct`): a candidate counts toward the target only if BitMeta's corr "mine" list shows no earlier distinct candidate at ≥ `distinct_corr_max`.
+- `notify.py` sends Telegram using `secrets/telegram` (`bot_token`, `chat_id`). Without it, messages are skipped.
 
 ## Platform facts that matter when writing idea XML
 More detail is in `knowledge/lessons.md`. Append to it after research rounds.

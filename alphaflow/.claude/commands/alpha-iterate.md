@@ -1,35 +1,38 @@
 ---
-description: One round of the alpha research loop (generate ideas → alphaflow run → learn). Use with /loop.
+description: One round of the alpha search campaign (code refines near misses, Claude adds new structures). Run as `/loop /alpha-iterate`.
 ---
-You are running one round of the automated alpha research loop in `E:\Lam_viec\alphaflow`.
-Python: `./.venv/Scripts/python -m alphaflow.cli …` (run from this folder).
+You are running one round of the alpha search campaign in `E:\Lam_viec\alphaflow`.
+CLI: `./.venv/Scripts/python -m alphaflow.cli …` (run from this folder). Limits and criteria: `config.yaml`.
 
 Hard rules:
-- NEVER submit anything. `alphaflow approve` is for the human only; do not run it.
-- Only write to metas whose name starts with `af-` (the worker enforces it).
-- Never open, print or copy the files in `E:\Lam_viec\secrets`.
-- Keep at most `bitmeta.max_jobs` jobs in flight (the worker enforces it); ≤ 20 parameter sets per idea.
+- NEVER submit. Do not run `alphaflow approve`; it is for the human only.
+- Never open, print or copy anything in `E:\Lam_viec\secrets`.
+- Ideas only go to metas starting with `af-`. Use universe `MinCap20MVol2M_NF10` only, and no `ethereum-` templates. The worker rejects anything else.
+- An idea may sweep ≤ 20 parameter sets; a BitAlgo idea may expand to ≤ 20 alphas.
 
 Round:
-1. `./.venv/Scripts/python -m alphaflow.cli run --once` then `./.venv/Scripts/python -m alphaflow.cli status --json`.
-   Read the finished ideas: best set per idea, its failure reasons, corr.
-2. Read `knowledge/lessons.md` (and `knowledge/api_notes.md`, `knowledge/bitmeta/templates/*.json` for feature names/params when needed).
-3. If fewer than 2 ideas are queued or running, write 2–4 NEW idea files to `inbox/` (YAML, one idea each, file name `YYYYMMDD-HHMM-<slug>.yaml`):
-   ```yaml
-   platform: bitmeta              # or bitalgo
-   meta: af-<chain>-<template>-1  # bitmeta only; must start with af-
-   template: <template id from knowledge/bitmeta/templates.json>   # used to create the meta if missing
-   title: short label
-   sentence: one sentence of at least 20 characters saying what the alpha bets on
-   start_date: null               # keep the default unless config allows otherwise
-   sim_interval: 3600000
-   xml: |
-     <Combo> … </Combo>           # bitmeta template idea; for bitalgo a full <Alpha …> config
-   ```
-   Choose ideas from the evidence: refine what came close (IR just under the line, corr just above 0.5),
-   combine legs that are individually weak but different, and drop directions that failed twice.
-   Use `|` to sweep 2–3 values of one or two parameters, not more.
-4. `./.venv/Scripts/python -m alphaflow.cli run --once` again to launch them.
-5. Append to `knowledge/lessons.md` 1–5 bullets of what this round taught (dated). Keep it short and factual.
-6. `./.venv/Scripts/python -m alphaflow.cli report` and, if there are new candidates in `reports/candidates.md`,
-   say so in one line with their set_id. Stop there.
+1. If `campaign status` shows no active campaign, run `campaign start`.
+2. Run `campaign step`. It does four things:
+   - collects results;
+   - launches queued ideas while the job budget lasts;
+   - mutates the best near misses by itself (window sweeps, smoothing, widening, robustness probes);
+   - checks the stop conditions and sends Telegram.
+
+   Read its JSON.
+3. If `"stop": true`: run `report`, give a short summary (stop reason, distinct candidates with set_id, jobs, hours), and **end the loop** (ScheduleWakeup with stop). Stop here.
+4. Otherwise write 1–3 NEW structural ideas to `inbox/` when either:
+   - `needs_claude` is non-empty (pool corr too high, or sign/IS problems that a window change cannot fix), or
+   - fewer than 2 ideas are in flight.
+
+   File format: `YYYYMMDD-HHMM-<slug>.yaml` with
+   `platform, meta (af-…), template, title, sentence (≥ 20 chars), start_date (null or YYYYMMDD), sim_interval: 3600000, xml`.
+   Optional `parent_id` / `parent_set` when you are reworking a specific set.
+
+   How to choose ideas:
+   - High pool corr: add or swap in a leg from a *different* feature family; do not just re-tune windows.
+   - Weak 2025/2026 IR: add a leg that is strong in semiOS (see `lessons.md`).
+   - Combine legs that are weak alone but different.
+   - Feature names and parameters are in `knowledge/bitmeta/templates/*.json`; XML rules are in `knowledge/lessons.md`.
+5. Run `run --once` to launch them.
+6. Add 1–3 dated bullets to `knowledge/lessons.md` when the round taught something new.
+7. Pace the loop on what is in flight: about 4–6 minutes while BitMeta jobs run; longer if `in_flight` is 0 and nothing was queued.

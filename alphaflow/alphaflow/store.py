@@ -42,7 +42,29 @@ CREATE TABLE IF NOT EXISTS sets (
   updated_at REAL,
   UNIQUE(idea_id, set_key)
 );
+CREATE TABLE IF NOT EXISTS campaigns (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  started_at REAL NOT NULL,
+  ended_at REAL,
+  status TEXT NOT NULL DEFAULT 'active',   -- active|done
+  stop_reason TEXT,
+  rounds INTEGER DEFAULT 0,
+  rounds_without_progress INTEGER DEFAULT 0,
+  best_score REAL,                         -- lowest near-miss score seen (0 = passes)
+  config TEXT                              -- JSON snapshot of the campaign limits
+);
 """
+
+# columns added after the first release: (table, column, type)
+MIGRATIONS = [
+    ("ideas", "parent_id", "INTEGER"),      # idea this one was derived from
+    ("ideas", "parent_set", "TEXT"),        # set of the parent that was mutated
+    ("ideas", "mutation", "TEXT"),          # how it was derived (sweep, smooth, robust_probe, claude, ...)
+    ("ideas", "campaign_id", "INTEGER"),
+    ("ideas", "launched_at", "REAL"),
+    ("sets", "score", "REAL"),              # near-miss score, 0 = passes everything measured
+    ("sets", "distinct_ok", "INTEGER"),     # 1 if it counts as a new alpha (low corr with earlier candidates)
+]
 
 
 def xml_hash(xml: str) -> str:
@@ -56,6 +78,26 @@ class Store:
         self.db = sqlite3.connect(str(path))
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
+        for table, col, typ in MIGRATIONS:
+            cols = {r["name"] for r in self.db.execute(f"PRAGMA table_info({table})")}
+            if col not in cols:
+                self.db.execute(f"ALTER TABLE {table} ADD COLUMN {col} {typ}")
+        self.db.commit()
+
+    # campaigns
+    def active_campaign(self) -> sqlite3.Row | None:
+        return self.db.execute("SELECT * FROM campaigns WHERE status='active' ORDER BY id DESC LIMIT 1").fetchone()
+
+    def start_campaign(self, cfg_snapshot: dict) -> int:
+        cur = self.db.execute("INSERT INTO campaigns (started_at, config) VALUES (?, ?)",
+                              [time.time(), json.dumps(cfg_snapshot)])
+        self.db.commit()
+        return cur.lastrowid
+
+    def update_campaign(self, cid: int, **kw) -> None:
+        s = ",".join(f"{k}=?" for k in kw)
+        self.db.execute(f"UPDATE campaigns SET {s} WHERE id=?", [*kw.values(), cid])
+        self.db.commit()
 
     # ideas
     def add_idea(self, **kw) -> int | None:

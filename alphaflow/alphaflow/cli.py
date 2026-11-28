@@ -6,6 +6,9 @@
   alphaflow sync-docs                                      platform docs/templates/datasets -> knowledge/
   alphaflow templates                                      BitMeta templates (id, version)
   alphaflow requeue <idea_id>                              run a failed idea again
+  alphaflow import <meta> <ideaN|selectN>                  pull an idea made on the web into the local store (read-only)
+  alphaflow campaign start|step|status|stop [--no-bitalgo] search until the target or a budget is reached
+  alphaflow notify-test                                    send a Telegram test message
   alphaflow approve <set_id>                               the ONLY submit path; asks for confirmation
 """
 from __future__ import annotations
@@ -33,6 +36,10 @@ def main(argv=None) -> int:
     sub.add_parser("templates")
     a = sub.add_parser("approve"); a.add_argument("set_id", type=int)
     q = sub.add_parser("requeue"); q.add_argument("idea_id", type=int)
+    im = sub.add_parser("import"); im.add_argument("meta"); im.add_argument("idea", help="selectN or ideaN")
+    cp = sub.add_parser("campaign"); cp.add_argument("action", choices=["start", "step", "status", "stop"])
+    cp.add_argument("--no-bitalgo", action="store_true")
+    sub.add_parser("notify-test")
     args = ap.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -46,7 +53,8 @@ def main(argv=None) -> int:
             write_reports(w.store, resolve(cfg, cfg["reports_dir"]))
             if args.once:
                 break
-            busy = any(i["status"] in ("queued", "running", "corr_wait") for i in w.store.ideas())
+            busy = any(i["status"] in ("queued", "running", "corr_wait") for i in w.store.ideas()
+                       if not (args.no_bitalgo and i["platform"] == "bitalgo"))
             if not busy:
                 logging.info("nothing queued or running; exiting")
                 break
@@ -78,6 +86,27 @@ def main(argv=None) -> int:
     if args.cmd == "sync-docs":
         from .docs import sync_docs
         sync_docs(w)
+        return 0
+
+    if args.cmd == "campaign":
+        from . import campaign
+        fn = {"start": lambda: campaign.start(w), "step": lambda: campaign.step(w, bitalgo=not args.no_bitalgo),
+              "status": lambda: campaign.status(w), "stop": lambda: campaign.stop(w)}[args.action]
+        print(json.dumps(fn(), indent=1, ensure_ascii=False, default=str))
+        return 0
+
+    if args.cmd == "notify-test":
+        from . import notify
+        ok = notify.send(cfg, "alphaflow: test notification")
+        print("sent" if ok else "not sent (telegram not configured or failed)")
+        return 0 if ok else 1
+
+    if args.cmd == "import":
+        sel = args.idea.replace("idea", "select", 1) if args.idea.startswith("idea") else args.idea
+        iid = w.import_bitmeta(args.meta, sel)
+        for s in w.store.sets_for(iid):
+            print(f"set_id {s['id']}  set {s['set_key']}  {s['verdict']:4}  corr={s['corr_pool']}  {s['reasons']}")
+        write_reports(w.store, resolve(cfg, cfg["reports_dir"]))
         return 0
 
     if args.cmd == "requeue":

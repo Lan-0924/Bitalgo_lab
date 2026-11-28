@@ -30,3 +30,11 @@
 | submit (irreversible) | `POST /api/submit-idea {alpha_id, config_path}` |
 
 Server rejects custom code containing subprocess, eval, os.system, file deletion or network access.
+
+### BitAlgo limits and failures observed (2026-11-28)
+- A job may expand to at most **20 alphas** (cartesian product of all `|` lists). More → HTTP 400
+  "Job exceeds maximum limit of 20 alphas (requested N)". The page's default sample expands to 32.
+- `/api/me` → `{group: researcher, max_alpha_per_simulation_job: null, max_parallel_jobs: 50}`.
+- From 12:03 to at least 14:22 on 2026-11-28, every *valid* `/simulate` for user dungna returned HTTP 500,
+  both from the web UI and the API, and with or without alpha logs. That included a saved idea that ran before.
+  Other users ran ~2.6k simulations that day, so the fault is account-specific on the server (job creation).

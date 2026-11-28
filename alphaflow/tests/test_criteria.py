@@ -52,6 +52,7 @@ def test_corr_and_negative_semios():
 
 def test_sharpe_x_mrgn_and_custom_start():
     assert any("sharpe*mrgn" in r for r in final(mkset(mrgn=3.0)))
+    assert any("sharpe*mrgn" in r for r in final(mkset(mrgn=-22.4)))  # negative margin, positive sharpe
     assert any("start" in r for r in final(mkset(), custom_start=True))
 
 

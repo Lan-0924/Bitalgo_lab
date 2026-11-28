@@ -94,6 +94,9 @@ class BitAlgoClient:
     def user_matrix(self):
         return self._get("/api/user-matrix")
 
+    def alpha_analysis(self, alpha_id: str):
+        return self._get(f"/api/alpha-analysis/{alpha_id}")
+
     def data_detail(self, name: str):
         return self._get(f"/api/data-detail/{name}")
 
@@ -153,3 +156,30 @@ class BitAlgoClient:
         r = self.http.post("/api/submit-idea", json={"alpha_id": alpha_id, "config_path": config_path}, headers=self._h())
         r.raise_for_status()
         return r.json()
+
+
+def yearly_rows(analysis) -> list[dict] | None:
+    """Best-effort: find per-year rows ({"year": "2025", "ir": ...}) in an /api/alpha-analysis payload.
+
+    The payload shape has not been observed yet (the account could not simulate when this was written), so
+    this searches for a list of dicts carrying a "year" key, or a dict keyed by 4-digit years.
+    Returns None when nothing is found; the yearly rule then fails the alpha rather than passing it.
+    """
+    def walk(x):
+        if isinstance(x, list) and x and all(isinstance(r, dict) and "year" in r for r in x):
+            return [{**r, "year": str(r["year"])} for r in x]
+        if isinstance(x, dict):
+            years = {k: v for k, v in x.items() if isinstance(k, str) and k.isdigit() and len(k) == 4 and isinstance(v, dict)}
+            if years:
+                return [{"year": k, **v} for k, v in years.items()]
+            for v in x.values():
+                r = walk(v)
+                if r:
+                    return r
+        if isinstance(x, list):
+            for v in x:
+                r = walk(v)
+                if r:
+                    return r
+        return None
+    return walk(analysis)

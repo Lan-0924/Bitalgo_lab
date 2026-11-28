@@ -6,17 +6,18 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import shutil
 import time
 from pathlib import Path
 
 import yaml
 
-from . import criteria
-from .clients.bitalgo import BitAlgoClient, pinned_context, summary_row
+from . import criteria, scoring
+from .clients.bitalgo import BitAlgoClient, pinned_context, summary_row, yearly_rows
 from .clients.bitmeta import BitMetaClient, BitMetaError, ir_from_curve
 from .config import load_credentials, resolve
-from .store import Store
+from .store import Store, xml_hash
 
 log = logging.getLogger("alphaflow")
 
@@ -65,7 +66,9 @@ class Worker:
             iid = self.store.add_idea(
                 platform=d["platform"], meta=d.get("meta"), template=d.get("template"), title=d.get("title"),
                 sentence=d.get("sentence"), start_date=_s(d.get("start_date")), sim_interval=d.get("sim_interval"),
-                xml=d["xml"].strip(), source_file=f.name, notes=d.get("notes"))
+                xml=d["xml"].strip(), source_file=f.name, notes=d.get("notes"),
+                parent_id=d.get("parent_id"), parent_set=_s(d.get("parent_set")),
+                mutation=d.get("mutation") or "claude", campaign_id=self._campaign_id())
             if iid is None:
                 log.info("duplicate idea skipped: %s", f.name)
             else:
@@ -80,6 +83,13 @@ class Worker:
             raise ValueError("xml missing")
         if "--" in "".join(seg.split("-->")[0] for seg in d["xml"].split("<!--")[1:]):
             raise ValueError("an XML comment contains '--'")
+        if d["platform"] == "bitalgo":
+            n = 1
+            for val in re.findall(r'="([^"]*\|[^"]*)"', d["xml"]):
+                n *= len(val.split("|"))
+            lim = self.cfg["bitalgo"].get("max_alphas_per_job", 20)
+            if n > lim:
+                raise ValueError(f"expands to {n} alphas > server limit {lim}")
         if d["platform"] == "bitmeta":
             if not d.get("meta"):
                 raise ValueError("bitmeta idea needs meta")
@@ -87,6 +97,40 @@ class Worker:
                 raise ValueError(f"meta must start with {self.cfg['meta_prefix']!r} (workflow-owned metas only)")
             if len((d.get("sentence") or "").strip()) < self.cfg["bitmeta"]["criteria"]["sentence_min_chars"]:
                 raise ValueError("sentence shorter than required")
+            allowed = self.cfg["bitmeta"].get("allowed_universes")
+            if allowed:
+                bad = sorted(set(re.findall(r'universeId="([^"]*)"', d["xml"])) - set(allowed))
+                if bad:
+                    raise ValueError(f"universe(s) {bad} not allowed; use {allowed}")
+            tpl = d.get("template") or ""
+            for pre in self.cfg["bitmeta"].get("excluded_template_prefixes") or []:
+                if tpl.startswith(pre):
+                    raise ValueError(f"template {tpl} is excluded by config")
+
+    # ---------- campaign helpers ----------
+    def _campaign_id(self) -> int | None:
+        c = self.store.active_campaign()
+        return c["id"] if c else None
+
+    def _distinct(self, mine: list[dict], idea_id: int | None = None, set_key: str | None = None) -> int:
+        """1 unless this set duplicates an earlier distinct candidate: a sibling set of the same idea (one
+        parameter apart, BitMeta's corr list never compares them), or one of the user's own books it is highly
+        correlated with (BitMeta's corr 'mine' list names meta/select/set)."""
+        if idea_id is not None and self.store.db.execute(
+                "SELECT 1 FROM sets WHERE idea_id=? AND set_key<>? AND candidate=1 AND distinct_ok=1",
+                [idea_id, str(set_key)]).fetchone():
+            return 0
+        lim = (self.cfg.get("campaign") or {}).get("distinct_corr_max", 0.7)
+        for m in mine or []:
+            if (m.get("corr") or 0) < lim:
+                continue
+            row = self.store.db.execute(
+                "SELECT s.id FROM sets s JOIN ideas i ON i.id=s.idea_id WHERE i.meta=? AND i.remote_id=? "
+                "AND s.set_key=? AND s.candidate=1 AND s.distinct_ok=1", [m.get("meta"), m.get("select"), str(m.get("set"))]
+            ).fetchone()
+            if row:
+                return 0
+        return 1
 
     # ---------- BitMeta ----------
     def _ensure_meta(self, meta: str, template: str | None) -> None:
@@ -121,7 +165,8 @@ class Worker:
                 if nsets > c["max_sets_per_job"]:
                     raise ValueError(f"{nsets} parameter sets > max_sets_per_job {c['max_sets_per_job']}")
                 self.bm.run(idea["meta"], sel["id"])
-                self.store.update_idea(idea["id"], status="running", remote_id=sel["id"], error=None)
+                self.store.update_idea(idea["id"], status="running", remote_id=sel["id"], error=None,
+                                       launched_at=time.time())
                 log.info("launched idea %s as %s/%s (%s sets)", idea["id"], idea["meta"], sel["id"], nsets)
             except BitMetaError as e:
                 if "jobs going" in e.message or "memory" in e.message:
@@ -167,9 +212,14 @@ class Worker:
                         log.warning("portfolio %s/%s set %s: %s", meta, sid, st["index"], e)
                     reasons = (criteria.bitmeta_perf_reasons(st, crit, idea["xml"], ir_est)
                                + criteria.yearly_reasons(yearly, crit))
+                    if not reasons:
+                        reasons = criteria.robustness_reasons(st["index"], s.get("sets", []), crit, idea["xml"])
+                g = scoring.gaps(st.get("rows") or {}, crit, xml=idea["xml"], yearly=yearly, ir_est=ir_est)
                 self.store.upsert_set(idea["id"], str(st["index"]), params=st.get("values"), metrics=st.get("rows"),
-                                      extra={"ir_est": ir_est, "yearly": yearly, "submitted": st.get("submitted")},
-                                      verdict="fail" if reasons else "pending", reasons=reasons, candidate=0)
+                                      extra={"ir_est": ir_est, "yearly": yearly, "submitted": st.get("submitted"),
+                                             "gaps": g},
+                                      verdict="fail" if reasons else "pending", reasons=reasons, candidate=0,
+                                      score=scoring.score(g))
                 if not reasons:
                     perf_pass.append(st["index"])
             if not perf_pass:
@@ -198,10 +248,75 @@ class Worker:
                     st, crit, xml=idea["xml"], sentence=idea["sentence"], corr_pool=pool,
                     custom_start=bool(idea["start_date"]), ir_est=extra.get("ir_est"),
                     yearly_rows=extra.get("yearly"))
+                g = scoring.gaps(st.get("rows") or {}, crit, xml=idea["xml"], yearly=extra.get("yearly"),
+                                 corr_pool=pool, ir_est=extra.get("ir_est"))
+                extra["gaps"] = g
                 self.store.upsert_set(idea["id"], str(i), corr_pool=pool, corr_mine=mine,
                                       verdict="fail" if reasons else "pass", reasons=reasons,
-                                      candidate=0 if reasons else 1)
+                                      candidate=0 if reasons else 1, score=scoring.score(g), extra=extra,
+                                      distinct_ok=self._distinct(c.get("mine", []), idea["id"], str(i)) if not reasons else None)
             self.store.update_idea(idea["id"], status="done")
+
+    # ---------- import an existing BitMeta idea (read-only on the platform) ----------
+    def import_bitmeta(self, meta: str, select_id: str) -> int:
+        """Pull an idea that was made outside the workflow (e.g. in the browser) into the local store and
+        evaluate it with the current criteria. Reads only: no job, no corr request, no submit."""
+        crit = self.cfg["bitmeta"]["criteria"]
+        m = self.bm.meta(meta)
+        sel = next((s for s in self.bm.selects(meta) if s["id"] == select_id or s.get("name") == select_id), None)
+        if not sel:
+            raise ValueError(f"{select_id} not found in {meta}")
+        xml = sel.get("cosmos") or sel.get("combo") or ""
+        default_start = (m.get("window") or {}).get("start")
+        custom_start = bool(sel.get("startDate") and default_start and sel["startDate"] != default_start)
+        latest = {t["id"]: t["version"] for t in self.bm.templates()}
+        outdated = [f"template {t['id']} v{t['version']} is not the newest (v{latest.get(t['id'])})"
+                    for t in (m.get("templates") or []) if latest.get(t["id"]) not in (None, t["version"])]
+        existing = self.store.db.execute("SELECT id FROM ideas WHERE platform='bitmeta' AND meta=? AND remote_id=?",
+                                         [meta, sel["id"]]).fetchone()
+        fields = dict(template=",".join(t["id"] for t in (m.get("templates") or [])) or None,
+                      title=f"imported {meta}/{sel['id']}", sentence=sel.get("idea"),
+                      start_date=sel.get("startDate") if custom_start else None,
+                      sim_interval=sel.get("simIntervalTime"), xml=xml.strip(), status="done",
+                      remote_id=sel["id"], notes="imported from the web")
+        if existing:
+            iid = existing["id"]
+            self.store.update_idea(iid, **fields)
+        else:
+            iid = self.store.add_idea(platform="bitmeta", meta=meta, source_file=None, **fields)
+            if iid is None:  # same xml already stored under another select
+                iid = self.store.db.execute("SELECT id FROM ideas WHERE platform='bitmeta' AND meta=? AND xml_hash=?",
+                                            [meta, xml_hash(xml.strip())]).fetchone()["id"]
+                self.store.update_idea(iid, **fields)
+        s = self.bm.sets(meta, sel["id"])
+        saved = (self.bm.corr_saved(meta, sel["id"]) or {}).get("sets", {})
+        for st in s.get("sets", []):
+            i = st["index"]
+            yearly, ir_est = None, None
+            try:
+                pf = self.bm.portfolio(meta, sel["id"], i)
+                yearly = pf.get("rows")
+                ir_est = ir_from_curve(pf.get("curve"))
+            except Exception as e:
+                log.warning("portfolio %s/%s set %s: %s", meta, sel["id"], i, e)
+            c = saved.get(str(i)) or {}
+            pool = max((x["corr"] for x in c.get("top", [])), default=None)
+            mine = max((x["corr"] for x in c.get("mine", [])), default=None)
+            reasons = criteria.bitmeta_final_reasons(
+                st, crit, xml=xml, sentence=sel.get("idea") or "", corr_pool=pool, custom_start=custom_start,
+                ir_est=ir_est, yearly_rows=yearly) + outdated
+            reasons += criteria.robustness_reasons(i, s.get("sets", []), crit, xml)
+            if st.get("state") is None and not st.get("rows"):
+                reasons.append("no book (cleared after 7 days or never run): re-run on the web first")
+            g = scoring.gaps(st.get("rows") or {}, crit, xml=xml, yearly=yearly, corr_pool=pool, ir_est=ir_est)
+            self.store.upsert_set(iid, str(i), params=st.get("values"), metrics=st.get("rows"),
+                                  extra={"ir_est": ir_est, "yearly": yearly, "submitted": st.get("submitted"),
+                                         "corr_stale": c.get("stale"), "gaps": g},
+                                  corr_pool=pool, corr_mine=mine, verdict="fail" if reasons else "pass",
+                                  reasons=reasons, candidate=0 if reasons else 1, score=scoring.score(g),
+                                  distinct_ok=self._distinct(c.get("mine", []), iid, str(i)) if not reasons else None,
+                                  submitted=1 if st.get("submitted") else 0)
+        return iid
 
     # ---------- BitAlgo ----------
     def run_bitalgo(self, max_jobs: int | None = None) -> None:
@@ -237,6 +352,14 @@ class Worker:
                 in_top = str(aid) in top
                 reasons = criteria.bitalgo_reasons(summ, c["criteria"], in_top)
                 extra = {"config_path": (top.get(str(aid)) or {}).get("config_path") or alpha.get("config_path")}
+                if not reasons and c["criteria"].get("yearly_min"):
+                    try:
+                        yearly = yearly_rows(self.ba.alpha_analysis(str(aid)))
+                    except Exception as e:
+                        log.warning("alpha-analysis %s: %s", aid, e)
+                        yearly = None
+                    extra["yearly"] = yearly
+                    reasons = criteria.yearly_reasons(yearly, c["criteria"])
                 self.store.upsert_set(idea["id"], str(aid), params=alpha.get("params"), metrics=summ, extra=extra,
                                       verdict="fail" if reasons else "pass", reasons=reasons,
                                       candidate=0 if reasons else 1)
@@ -253,12 +376,13 @@ class Worker:
             self.store.update_idea(idea["id"], status="done")
 
     # ---------- one pass ----------
-    def run_once(self, bitalgo: bool = True) -> None:
+    def run_once(self, bitalgo: bool = True, launch: bool = True) -> None:
         self.ingest_inbox()
         if self.store.ideas(platform="bitmeta"):
             self.collect_bitmeta()
-            self.launch_bitmeta()
-        if bitalgo and self.store.ideas(status="queued", platform="bitalgo"):
+            if launch:
+                self.launch_bitmeta()
+        if launch and bitalgo and self.store.ideas(status="queued", platform="bitalgo"):
             self.run_bitalgo()
         if self.store.ideas(platform="bitmeta"):
             self.collect_bitmeta()
