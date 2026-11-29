@@ -80,3 +80,60 @@ def test_dead_branches_are_not_swept():
     assert mutate.reachable(xml) == {"alpha", "LIVE", "A"}
     sw = mutate.apply(xml, "sweep")
     assert 'window="48|72|108"' in sw and 'window="24" out="DEAD"' in sw
+
+
+def test_campaign_template_focus():
+    import json
+    import pytest
+    from alphaflow.campaign import _in_focus
+    from alphaflow.worker import Worker
+
+    assert _in_focus("ethereum-cex-flow-0003", ["ethereum-"])
+    assert not _in_focus("bsc-cex-flow-0008", ["ethereum-"])
+    assert not _in_focus("ethereum-cex-flow-0003,bsc-cex-flow-0008", ["ethereum-"])
+    assert _in_focus("bsc-cex-flow-0008", None)
+
+    class _Store:
+        def __init__(self, focus):
+            self.row = None if focus is False else {"id": 1, "config": json.dumps({"template_prefixes": focus})}
+        def active_campaign(self):
+            return self.row
+
+    w = Worker.__new__(Worker)
+    w.cfg = {"meta_prefix": "af-", "bitmeta": {"criteria": {"sentence_min_chars": 20},
+                                               "allowed_universes": ["MinCap20MVol2M_NF10"],
+                                               "excluded_template_prefixes": ["ethereum-"]}}
+    idea = lambda tpl: {"platform": "bitmeta", "meta": "af-x", "template": tpl, "sentence": "x" * 25,
+                        "xml": '<Node type="universe" universeId="MinCap20MVol2M_NF10"/>'}
+    w.store = _Store(False)                    # no campaign: ethereum stays excluded
+    with pytest.raises(ValueError, match="excluded"):
+        w._validate(idea("ethereum-cex-flow-0003"))
+    w._validate(idea("bsc-cex-flow-0008"))
+    w.store = _Store(["ethereum-"])            # ethereum campaign: ethereum allowed, the rest refused
+    w._validate(idea("ethereum-cex-flow-0003"))
+    with pytest.raises(ValueError, match="outside the campaign focus"):
+        w._validate(idea("bsc-cex-flow-0008"))
+    w.store = _Store(None)                     # unfocused campaign: as before
+    with pytest.raises(ValueError, match="excluded"):
+        w._validate(idea("ethereum-cex-flow-0003"))
+
+
+def test_ethereum_start_date_needs_reason():
+    import pytest
+    from alphaflow.worker import Worker
+
+    class _Store:
+        def active_campaign(self):
+            return None
+
+    w = Worker.__new__(Worker)
+    w.store = _Store()
+    w.cfg = {"meta_prefix": "af-", "bitmeta": {"criteria": {"sentence_min_chars": 20}, "excluded_template_prefixes": []}}
+    base = {"platform": "bitmeta", "meta": "af-x", "template": "ethereum-cex-flow-0003", "sentence": "x" * 25,
+            "xml": '<Node type="load_template_data" name="eth.cex.flow"/>'}
+    w._validate(dict(base, start_date=None))
+    with pytest.raises(ValueError, match="start_date_reason"):
+        w._validate(dict(base, start_date="20240101"))
+    w._validate(dict(base, start_date="20240101", start_date_reason="2023: 2 coins a side"))
+    w._validate(dict(base, start_date="20240101", mutation="sweep"))          # inherited by an auto child
+    w._validate(dict(base, xml='<Node name="bsc.cex.flow"/>', template="bsc-cex-flow-0008", start_date="20240101"))

@@ -1,8 +1,8 @@
-# Alpha thành phẩm — tổng hợp (2026-11-28 23:20)
+# Alpha thành phẩm — tổng hợp (2026-11-29 17:53)
 
-Campaign #4 đã dừng: target reached: 5 distinct submittable alphas. Alpha mới trong campaign này: 618, 644, 648, 662, 671.
+Campaign #5 đã dừng: target reached: 5 distinct submittable alphas. Alpha mới trong campaign này: 918, 1020, 1085, 1122, 1166.
 
-17 alpha khác biệt, đạt đủ tiêu chí hiện hành trong `config.yaml` (BitMeta). Đã nộp: 1.
+22 alpha khác biệt, đạt đủ tiêu chí hiện hành trong `config.yaml` (BitMeta). Đã nộp: 1.
 
 Tiêu chí: IS và semiOS sharpe ≥ 0 · Total IR ≥ 0.10 (IR làm tròn đúng 0.10 thì kiểm tra lại bằng đường cong PnL) · sharpe×mrgn ≥ 8 · corr pool < 0.5 · IR năm 2025 và 2026 ≥ 0.06 · ≥ 3 long và 3 short · các bộ lân cận đạt IR ≥ 80% ngưỡng (độ bền) · universe MinCap20MVol2M_NF10 · template bản mới nhất. Hai alpha được coi là khác biệt khi corr PnL theo ngày (từ 2025) < 0.7.
 
@@ -27,28 +27,38 @@ Tiêu chí: IS và semiOS sharpe ≥ 0 · Total IR ≥ 0.10 (IR làm tròn đún
 | 15 | 648 | sweep of idea 114 set 2: holders on "other" wallets (618 recipe), ZHo 720|1080|1620 x D 11… | `af-bsc-cex-holding-2` · idea10 · set 2 | 2.29 | 0.12 | 0.57 / 3.06 | 0.17 / 0.15 | 7.62 | 33.69 | 17/17 | 0.35 | chưa |
 | 16 | 662 | robust_probe of idea 120 set 1: ZHo 480|720|1080 x holders decay 168|252|336, weight FS,M2 | `af-bsc-flow-holding-4` · idea10 · set 1 | 2.67 | 0.14 | 0.38 / 3.44 | 0.22 / 0.13 | 13.85 | 167.6 | 12/12 | 0.20 | chưa |
 | 17 | 671 | robust_probe of idea 121 set 0: ZHo 480|720|1080 x holders decay 168|252|336, weight FS,M | `af-bsc-flow-holding-4` · idea11 · set 1 | 2.67 | 0.14 | 0.57 / 3.44 | 0.2 / 0.14 | 9.2 | 74.57 | 12/13 | 0.29 | chưa |
+| 18 | 918 | eth fast net deposit share on hot exchange wallets only + hot breadth 6h, short | `af-eth-cex-flow-5` · idea2 · set 0 | 3.63 | 0.19 | 3.25 / 6.88 | 0.49 / 0.09 | 14.61 | 514.39 | 33/33 | 0.47 | chưa |
+| 19 | 1020 | eth largest-deposit share x2 + hot breadth 6h + exchange inventory z, short (no net-share … | `af-eth-flow-holding-3` · idea2 · set 1 | 4.01 | 0.21 | 3.63 / 6.11 | 0.45 / 0.12 | 14.21 | 669.01 | 35/35 | 0.50 | chưa |
+| 20 | 1085 | eth third family (set 1076, pnl corr 0.68 with 918) with a faster Binance deposits leg, fo… | `af-eth-flow-holding-5` · idea11 · set 0 | 4.59 | 0.24 | 4.39 / 6.5 | 0.47 / 0.09 | 9.99 | 531.74 | 36/36 | 0.49 | chưa |
+| 21 | 1122 | eth Binance-only deposits mix (set 1098) + slow exchange-inventory leg to clear sharpe x m… | `af-eth-flow-holding-6` · idea2 · set 1 | 4.78 | 0.25 | 3.82 / 10.32 | 0.65 / 0.31 | 17.37 | 817.33 | 30/30 | 0.48 | chưa |
+| 22 | 1166 | eth Binance share of inventory rising (fast) x2 + exchange inventory z (x1|x2), short | `af-eth-cex-holding-2` · idea4 · set 1 | 3.63 | 0.19 | 3.06 / 8.41 | 0.59 / 0.14 | 30.71 | 564.63 | 44/44 | 0.50 | chưa |
 
 ## Corr PnL theo ngày giữa các alpha (từ 2025-01-01)
 
-| set_id | 2 | 34 | 137 | 140 | 360 | 394 | 405 | 423 | 456 | 461 | 483 | 543 | 618 | 644 | 648 | 662 | 671 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **2** | 1.00 | -0.05 | 0.02 | -0.06 | 0.09 | 0.06 | 0.03 | 0.07 | 0.09 | 0.02 | 0.02 | 0.13 | 0.07 | 0.07 | 0.05 | 0.01 | 0.06 |
-| **34** | -0.05 | 1.00 | 0.59 | 0.02 | -0.03 | 0.03 | 0.01 | 0.19 | 0.11 | 0.19 | 0.05 | 0.07 | 0.07 | 0.11 | -0.08 | 0.02 | -0.06 |
-| **137** | 0.02 | 0.59 | 1.00 | 0.08 | 0.15 | 0.13 | -0.00 | 0.23 | 0.12 | 0.21 | 0.07 | 0.13 | 0.16 | 0.13 | -0.15 | -0.06 | 0.00 |
-| **140** | -0.06 | 0.02 | 0.08 | 1.00 | 0.17 | 0.02 | 0.08 | 0.13 | 0.06 | 0.04 | 0.08 | 0.03 | 0.16 | 0.11 | -0.02 | -0.00 | 0.15 |
-| **360** | 0.09 | -0.03 | 0.15 | 0.17 | 1.00 | 0.59 | 0.43 | 0.49 | 0.32 | 0.40 | 0.50 | 0.27 | 0.52 | 0.34 | 0.27 | 0.16 | 0.24 |
-| **394** | 0.06 | 0.03 | 0.13 | 0.02 | 0.59 | 1.00 | 0.28 | 0.16 | 0.18 | 0.60 | 0.58 | 0.16 | 0.35 | 0.12 | 0.23 | 0.05 | 0.11 |
-| **405** | 0.03 | 0.01 | -0.00 | 0.08 | 0.43 | 0.28 | 1.00 | 0.26 | 0.56 | 0.24 | 0.30 | 0.22 | 0.39 | 0.24 | 0.26 | 0.15 | 0.15 |
-| **423** | 0.07 | 0.19 | 0.23 | 0.13 | 0.49 | 0.16 | 0.26 | 1.00 | 0.55 | 0.61 | 0.45 | 0.55 | 0.36 | 0.68 | 0.06 | 0.36 | 0.26 |
-| **456** | 0.09 | 0.11 | 0.12 | 0.06 | 0.32 | 0.18 | 0.56 | 0.55 | 1.00 | 0.43 | 0.30 | 0.68 | 0.28 | 0.48 | 0.14 | 0.31 | 0.23 |
-| **461** | 0.02 | 0.19 | 0.21 | 0.04 | 0.40 | 0.60 | 0.24 | 0.61 | 0.43 | 1.00 | 0.68 | 0.45 | 0.31 | 0.47 | 0.14 | 0.29 | 0.19 |
-| **483** | 0.02 | 0.05 | 0.07 | 0.08 | 0.50 | 0.58 | 0.30 | 0.45 | 0.30 | 0.68 | 1.00 | 0.30 | 0.34 | 0.36 | 0.21 | 0.23 | 0.33 |
-| **543** | 0.13 | 0.07 | 0.13 | 0.03 | 0.27 | 0.16 | 0.22 | 0.55 | 0.68 | 0.45 | 0.30 | 1.00 | 0.19 | 0.38 | 0.12 | 0.31 | 0.18 |
-| **618** | 0.07 | 0.07 | 0.16 | 0.16 | 0.52 | 0.35 | 0.39 | 0.36 | 0.28 | 0.31 | 0.34 | 0.19 | 1.00 | 0.64 | 0.35 | 0.24 | 0.28 |
-| **644** | 0.07 | 0.11 | 0.13 | 0.11 | 0.34 | 0.12 | 0.24 | 0.68 | 0.48 | 0.47 | 0.36 | 0.38 | 0.64 | 1.00 | 0.21 | 0.44 | 0.33 |
-| **648** | 0.05 | -0.08 | -0.15 | -0.02 | 0.27 | 0.23 | 0.26 | 0.06 | 0.14 | 0.14 | 0.21 | 0.12 | 0.35 | 0.21 | 1.00 | 0.55 | 0.44 |
-| **662** | 0.01 | 0.02 | -0.06 | -0.00 | 0.16 | 0.05 | 0.15 | 0.36 | 0.31 | 0.29 | 0.23 | 0.31 | 0.24 | 0.44 | 0.55 | 1.00 | 0.70 |
-| **671** | 0.06 | -0.06 | 0.00 | 0.15 | 0.24 | 0.11 | 0.15 | 0.26 | 0.23 | 0.19 | 0.33 | 0.18 | 0.28 | 0.33 | 0.44 | 0.70 | 1.00 |
+| set_id | 2 | 34 | 137 | 140 | 360 | 394 | 405 | 423 | 456 | 461 | 483 | 543 | 618 | 644 | 648 | 662 | 671 | 918 | 1020 | 1085 | 1122 | 1166 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **2** | 1.00 | -0.05 | 0.02 | -0.06 | 0.09 | 0.06 | 0.03 | 0.07 | 0.09 | 0.02 | 0.02 | 0.13 | 0.07 | 0.07 | 0.05 | 0.01 | 0.06 | 0.06 | 0.02 | -0.03 | -0.03 | -0.03 |
+| **34** | -0.05 | 1.00 | 0.59 | 0.02 | -0.03 | 0.03 | 0.01 | 0.19 | 0.11 | 0.19 | 0.05 | 0.07 | 0.07 | 0.11 | -0.08 | 0.02 | -0.06 | 0.15 | 0.14 | 0.14 | 0.04 | 0.05 |
+| **137** | 0.02 | 0.59 | 1.00 | 0.08 | 0.15 | 0.13 | -0.00 | 0.23 | 0.12 | 0.21 | 0.07 | 0.13 | 0.16 | 0.13 | -0.15 | -0.06 | 0.00 | 0.11 | 0.18 | 0.15 | 0.04 | -0.00 |
+| **140** | -0.06 | 0.02 | 0.08 | 1.00 | 0.17 | 0.02 | 0.08 | 0.13 | 0.06 | 0.04 | 0.08 | 0.03 | 0.16 | 0.11 | -0.02 | -0.00 | 0.15 | -0.09 | -0.18 | -0.22 | -0.20 | -0.21 |
+| **360** | 0.09 | -0.03 | 0.15 | 0.17 | 1.00 | 0.59 | 0.43 | 0.49 | 0.32 | 0.40 | 0.50 | 0.27 | 0.52 | 0.34 | 0.27 | 0.16 | 0.24 | 0.05 | 0.03 | 0.04 | -0.04 | -0.01 |
+| **394** | 0.06 | 0.03 | 0.13 | 0.02 | 0.59 | 1.00 | 0.28 | 0.16 | 0.18 | 0.60 | 0.58 | 0.16 | 0.35 | 0.12 | 0.23 | 0.05 | 0.11 | -0.03 | 0.04 | -0.05 | -0.04 | -0.12 |
+| **405** | 0.03 | 0.01 | -0.00 | 0.08 | 0.43 | 0.28 | 1.00 | 0.26 | 0.56 | 0.24 | 0.30 | 0.22 | 0.39 | 0.24 | 0.26 | 0.15 | 0.15 | 0.10 | -0.01 | -0.00 | 0.07 | 0.14 |
+| **423** | 0.07 | 0.19 | 0.23 | 0.13 | 0.49 | 0.16 | 0.26 | 1.00 | 0.55 | 0.61 | 0.45 | 0.55 | 0.36 | 0.68 | 0.06 | 0.36 | 0.26 | 0.19 | 0.18 | 0.19 | 0.10 | 0.19 |
+| **456** | 0.09 | 0.11 | 0.12 | 0.06 | 0.32 | 0.18 | 0.56 | 0.55 | 1.00 | 0.43 | 0.30 | 0.68 | 0.28 | 0.48 | 0.14 | 0.31 | 0.23 | 0.19 | 0.08 | 0.12 | 0.14 | 0.19 |
+| **461** | 0.02 | 0.19 | 0.21 | 0.04 | 0.40 | 0.60 | 0.24 | 0.61 | 0.43 | 1.00 | 0.68 | 0.45 | 0.31 | 0.47 | 0.14 | 0.29 | 0.19 | 0.09 | 0.15 | 0.08 | 0.05 | 0.05 |
+| **483** | 0.02 | 0.05 | 0.07 | 0.08 | 0.50 | 0.58 | 0.30 | 0.45 | 0.30 | 0.68 | 1.00 | 0.30 | 0.34 | 0.36 | 0.21 | 0.23 | 0.33 | 0.01 | 0.02 | 0.04 | -0.05 | 0.07 |
+| **543** | 0.13 | 0.07 | 0.13 | 0.03 | 0.27 | 0.16 | 0.22 | 0.55 | 0.68 | 0.45 | 0.30 | 1.00 | 0.19 | 0.38 | 0.12 | 0.31 | 0.18 | 0.21 | 0.15 | 0.13 | 0.09 | 0.13 |
+| **618** | 0.07 | 0.07 | 0.16 | 0.16 | 0.52 | 0.35 | 0.39 | 0.36 | 0.28 | 0.31 | 0.34 | 0.19 | 1.00 | 0.64 | 0.35 | 0.24 | 0.28 | 0.07 | 0.11 | 0.04 | -0.03 | -0.00 |
+| **644** | 0.07 | 0.11 | 0.13 | 0.11 | 0.34 | 0.12 | 0.24 | 0.68 | 0.48 | 0.47 | 0.36 | 0.38 | 0.64 | 1.00 | 0.21 | 0.44 | 0.33 | 0.13 | 0.17 | 0.12 | 0.06 | 0.17 |
+| **648** | 0.05 | -0.08 | -0.15 | -0.02 | 0.27 | 0.23 | 0.26 | 0.06 | 0.14 | 0.14 | 0.21 | 0.12 | 0.35 | 0.21 | 1.00 | 0.55 | 0.44 | -0.10 | -0.03 | -0.09 | -0.09 | -0.08 |
+| **662** | 0.01 | 0.02 | -0.06 | -0.00 | 0.16 | 0.05 | 0.15 | 0.36 | 0.31 | 0.29 | 0.23 | 0.31 | 0.24 | 0.44 | 0.55 | 1.00 | 0.70 | 0.00 | -0.02 | -0.02 | -0.01 | 0.06 |
+| **671** | 0.06 | -0.06 | 0.00 | 0.15 | 0.24 | 0.11 | 0.15 | 0.26 | 0.23 | 0.19 | 0.33 | 0.18 | 0.28 | 0.33 | 0.44 | 0.70 | 1.00 | -0.09 | -0.04 | 0.03 | -0.01 | 0.09 |
+| **918** | 0.06 | 0.15 | 0.11 | -0.09 | 0.05 | -0.03 | 0.10 | 0.19 | 0.19 | 0.09 | 0.01 | 0.21 | 0.07 | 0.13 | -0.10 | 0.00 | -0.09 | 1.00 | 0.60 | 0.67 | 0.44 | 0.42 |
+| **1020** | 0.02 | 0.14 | 0.18 | -0.18 | 0.03 | 0.04 | -0.01 | 0.18 | 0.08 | 0.15 | 0.02 | 0.15 | 0.11 | 0.17 | -0.03 | -0.02 | -0.04 | 0.60 | 1.00 | 0.66 | 0.45 | 0.42 |
+| **1085** | -0.03 | 0.14 | 0.15 | -0.22 | 0.04 | -0.05 | -0.00 | 0.19 | 0.12 | 0.08 | 0.04 | 0.13 | 0.04 | 0.12 | -0.09 | -0.02 | 0.03 | 0.67 | 0.66 | 1.00 | 0.51 | 0.48 |
+| **1122** | -0.03 | 0.04 | 0.04 | -0.20 | -0.04 | -0.04 | 0.07 | 0.10 | 0.14 | 0.05 | -0.05 | 0.09 | -0.03 | 0.06 | -0.09 | -0.01 | -0.01 | 0.44 | 0.45 | 0.51 | 1.00 | 0.60 |
+| **1166** | -0.03 | 0.05 | -0.00 | -0.21 | -0.01 | -0.12 | 0.14 | 0.19 | 0.19 | 0.05 | 0.07 | 0.13 | -0.00 | 0.17 | -0.08 | 0.06 | 0.09 | 0.42 | 0.42 | 0.48 | 0.60 | 1.00 |
 
 ## Lưu ý trước khi nộp
 
@@ -1318,4 +1328,360 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
       </Nodes>
     </Mnp>
   </Combo>
+```
+
+## 18. set_id 918 — eth fast net deposit share on hot exchange wallets only + hot breadth 6h, short
+
+- **Nơi chạy:** BitMeta meta `af-eth-cex-flow-5`, idea2 (select2), set 0
+- **Template:** `ethereum-cex-flow-0003` v1.0.5
+- **Ngày bắt đầu:** mặc định của template · bar 1h
+- **Tham số của set:** `{"N.scope": "wallet", "rn.window": "2", "d.window": "16"}`
+- **Câu mô tả (idea sentence):** Coins that hot exchange wallets on ethereum take in on balance over a few hours, received by more hot wallets than send them, are about to be sold; short them, long the coins being withdrawn.
+- **Corr pool:** 0.47
+- **Đã nộp:** chưa · IR ước lượng từ đường cong PnL: 0.264
+
+| | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.25 | 0.17 | 67.09 | 524.25 | 14.61 | 3.56 | 24 | 24 |
+| semiOS | 6.88 | 0.36 | 51.96 | 494.64 | 6.68 | 2.92 | 52 | 49 |
+| Total | 3.63 | 0.19 | 62.04 | 514.39 | 14.61 | 3.34 | 33 | 33 |
+
+| năm | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| sharpe | 1.72 | 3.44 | 6.5 | 4.2 | 9.36 | 1.72 |
+| ir | 0.09 | 0.18 | 0.34 | 0.22 | 0.49 | 0.09 |
+
+XML của đúng set này (tham số đã cố định, chạy ra một set):
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <!-- net share measured on hot wallets only (where selling happens), wallet or exchange scope -->
+      <Node type="load_template_data" name="eth.cex.flow" side="net" unit="shares" scope="wallet" exchange="offshore" class="hot" out="N"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" out="G"/>
+      <Node type="rolling_sum" in="N" window="2" out="rn"/>
+      <Node type="rolling_sum" in="G" window="24" out="rg"/>
+      <Node type="div" in="rn,rg" out="r"/>
+      <Node type="rolling_decay" in="r" window="16" out="d"/>
+      <Node type="universe" in="d" universeId="MinCap20MVol2M_NF10" out="du"/>
+      <Node type="csrank" in="du" out="Nk"/>
+      <Node type="add" in="Nk,Nk" out="N2"/>
+      <Node type="load_template_data" name="eth.cex.wallets" side="in" class="hot" out="Hi"/>
+      <Node type="load_template_data" name="eth.cex.wallets" side="out" class="hot" out="Ho"/>
+      <Node type="flip" in="Ho" out="Hn"/>
+      <Node type="add" in="Hi,Hn" out="Hd"/>
+      <Node type="add" in="Hi,Ho" out="Ht"/>
+      <Node type="rolling_sum" in="Hd" window="6" out="Phsd"/>
+      <Node type="rolling_sum" in="Ht" window="6" out="Phst"/>
+      <Node type="div" in="Phsd,Phst" out="Phr"/>
+      <Node type="rolling_decay" in="Phr" window="72" out="Phy"/>
+      <Node type="universe" in="Phy" universeId="MinCap20MVol2M_NF10" out="Phu"/>
+      <Node type="csrank" in="Phu" out="Phk"/>
+      <Node type="add" in="N2,Phk" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## 19. set_id 1020 — eth largest-deposit share x2 + hot breadth 6h + exchange inventory z, short (no net-share …
+
+- **Nơi chạy:** BitMeta meta `af-eth-flow-holding-3`, idea2 (select2), set 1
+- **Template:** `ethereum-cex-flow-0003` v1.0.5, `ethereum-cex-holding-0002` v1.0.5
+- **Ngày bắt đầu:** mặc định của template · bar 1h
+- **Tham số của set:** `{"Ly.window": "8", "ZHh.window": "720"}`
+- **Câu mô tả (idea sentence):** A coin whose largest moves into ethereum exchanges outweigh its largest withdrawals, received by more hot wallets while exchange inventory builds, is being lined up for sale; short it, long the rest.
+- **Corr pool:** 0.50
+- **Đã nộp:** chưa
+
+| | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.63 | 0.19 | 75.44 | 680.4 | 14.21 | 3.07 | 26 | 26 |
+| semiOS | 6.11 | 0.32 | 53.12 | 646.26 | 9.51 | 2.26 | 53 | 53 |
+| Total | 4.01 | 0.21 | 67.98 | 669.01 | 14.21 | 2.8 | 35 | 35 |
+
+| năm | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| sharpe | 2.1 | 3.44 | 6.11 | 6.11 | 8.6 | 2.29 |
+| ir | 0.11 | 0.18 | 0.32 | 0.32 | 0.45 | 0.12 |
+
+XML của đúng set này (tham số đã cố định, chạy ra một set):
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <!-- built without the net-share leg that 918 rests on, to find an alpha with low corr to it -->
+      <Node type="load_template_data" name="eth.cex.largest" side="in" unit="shares" class="all" out="Li"/>
+      <Node type="load_template_data" name="eth.cex.largest" side="out" unit="shares" class="hot" out="Lo"/>
+      <Node type="flip" in="Lo" out="Ln"/>
+      <Node type="add" in="Li,Ln" out="Ld"/>
+      <Node type="add" in="Li,Lo" out="Lt"/>
+      <Node type="rolling_sum" in="Ld" window="4" out="Lsd"/>
+      <Node type="rolling_sum" in="Lt" window="4" out="Lst"/>
+      <Node type="div" in="Lsd,Lst" out="Lr"/>
+      <Node type="rolling_decay" in="Lr" window="8" out="Ly"/>
+      <Node type="universe" in="Ly" universeId="MinCap20MVol2M_NF10" out="Lu"/>
+      <Node type="csrank" in="Lu" out="Lk"/>
+      <Node type="add" in="Lk,Lk" out="L2"/>
+      <Node type="load_template_data" name="eth.cex.wallets" side="in" class="hot" out="Hi"/>
+      <Node type="load_template_data" name="eth.cex.wallets" side="out" class="hot" out="Ho"/>
+      <Node type="flip" in="Ho" out="Hn"/>
+      <Node type="add" in="Hi,Hn" out="Hd"/>
+      <Node type="add" in="Hi,Ho" out="Ht"/>
+      <Node type="rolling_sum" in="Hd" window="6" out="Phsd"/>
+      <Node type="rolling_sum" in="Ht" window="6" out="Phst"/>
+      <Node type="div" in="Phsd,Phst" out="Phr"/>
+      <Node type="rolling_decay" in="Phr" window="24" out="Phy"/>
+      <Node type="universe" in="Phy" universeId="MinCap20MVol2M_NF10" out="Phu"/>
+      <Node type="csrank" in="Phu" out="Phk"/>
+      <!-- holding leg (as in idea 167): rank z(exchange holding); the sum is flipped -->
+        <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Hh"/>
+        <Node type="rolling_zscore" in="Hh" window="720" out="ZHh"/>
+        <Node type="universe" in="ZHh" universeId="MinCap20MVol2M_NF10" out="UHh"/>
+        <Node type="csrank" in="UHh" out="RHh"/>
+        <Node type="add" in="L2,Phk" out="s2"/>
+        <Node type="add" in="s2,RHh" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## 20. set_id 1085 — eth third family (set 1076, pnl corr 0.68 with 918) with a faster Binance deposits leg, fo…
+
+- **Nơi chạy:** BitMeta meta `af-eth-flow-holding-5`, idea11 (select11), set 0
+- **Template:** `ethereum-cex-flow-0003` v1.0.5, `ethereum-cex-holding-0002` v1.0.5
+- **Ngày bắt đầu:** mặc định của template · bar 1h
+- **Tham số của set:** `{"rfb.window": "1", "db.window": "6"}`
+- **Câu mô tả (idea sentence):** Coins pulled out of ethereum exchanges by many venues, deposited to Korean exchanges where retail buys them, while total exchange inventory falls, are in demand; long them, short the rest.
+- **Corr pool:** 0.49
+- **Đã nộp:** chưa
+
+| | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 4.39 | 0.23 | 86.78 | 544.19 | 9.0 | 4.38 | 26 | 26 |
+| semiOS | 6.5 | 0.34 | 49.06 | 506.79 | 9.99 | 2.66 | 55 | 54 |
+| Total | 4.59 | 0.24 | 74.27 | 531.74 | 9.99 | 3.8 | 36 | 36 |
+
+| năm | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| sharpe | 3.63 | 4.2 | 7.07 | 4.78 | 8.98 | 1.72 |
+| ir | 0.19 | 0.22 | 0.37 | 0.25 | 0.47 | 0.09 |
+
+XML của đúng set này (tham số đã cố định, chạy ra một set):
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <!-- withdrawals legs (idea 179 set 0, pnl corr ~0.26 with 918) -->
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="24" out="rg"/>
+      <Node type="rolling_sum" in="G" window="168" out="rg168"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="out" unit="shares" scope="exchange" exchange="offshore" class="all" out="Fo"/>
+      <Node type="rolling_sum" in="Fo" window="2" out="rfo"/>
+      <Node type="div" in="rfo,rg" out="ro"/>
+      <Node type="rolling_decay" in="ro" window="12" out="do"/>
+      <Node type="universe" in="do" universeId="MinCap20MVol2M_NF10" out="uo"/>
+      <Node type="csrank" in="uo" out="O1"/>
+      <Node type="rolling_sum" in="Fo" window="24" out="rfo24"/>
+      <Node type="div" in="rfo24,rg168" out="ro24"/>
+      <Node type="rolling_decay" in="ro24" window="48" out="do24"/>
+      <Node type="universe" in="do24" universeId="MinCap20MVol2M_NF10" out="uo24"/>
+      <Node type="csrank" in="uo24" out="O2"/>
+      <Node type="load_template_data" name="eth.cex.exchanges" side="out" out="Eo"/>
+      <Node type="load_template_data" name="eth.cex.exchanges" side="in" out="Ei"/>
+      <Node type="add" in="Eo,Ei" out="Et"/>
+      <Node type="rolling_sum" in="Eo" window="24" out="Eso"/>
+      <Node type="rolling_sum" in="Et" window="24" out="Est"/>
+      <Node type="div" in="Eso,Est" out="Er"/>
+      <Node type="rolling_decay" in="Er" window="48" out="Ey"/>
+      <Node type="universe" in="Ey" universeId="MinCap20MVol2M_NF10" out="Eu"/>
+      <Node type="csrank" in="Eu" out="Ek"/>
+      <!-- Korean venues: net deposits there go with rising prices (idea 178 korea, flipped, was sharpe -1.5) -->
+      <Node type="load_template_data" name="eth.cex.flow" side="net" unit="shares" scope="exchange" exchange="korea" out="Kn"/>
+      <Node type="rolling_sum" in="Kn" window="2" out="rkn"/>
+      <Node type="div" in="rkn,rg" out="kr"/>
+      <Node type="rolling_decay" in="kr" window="12" out="kd"/>
+      <Node type="universe" in="kd" universeId="MinCap20MVol2M_NF10" out="ku"/>
+      <Node type="csrank" in="ku" out="Kk"/>
+      <!-- exchange inventory z, falling is good -->
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Hh"/>
+      <Node type="rolling_zscore" in="Hh" window="720" out="ZHh"/>
+      <Node type="universe" in="ZHh" universeId="MinCap20MVol2M_NF10" out="UHh"/>
+      <Node type="csrank" in="UHh" out="RHh"/>
+      <Node type="flip" in="RHh" out="FHh"/>
+      <Node type="add" in="O1,O2" out="a1"/>
+      <Node type="add" in="a1,Ek" out="a2"/>
+      <Node type="add" in="a2,Kk" out="a3"/>
+      <Node type="add" in="a3,FHh" out="A0"/>
+        <!-- extra legs, both shorted: deposits share 2h (pnl corr 0.23 with 918) and hot breadth 6h -->
+        <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="offshore" class="all" out="Fi"/>
+        <Node type="rolling_sum" in="Fi" window="2" out="rfi"/>
+        <Node type="div" in="rfi,rg" out="ri"/>
+        <Node type="rolling_decay" in="ri" window="12" out="di"/>
+        <Node type="universe" in="di" universeId="MinCap20MVol2M_NF10" out="ui"/>
+        <Node type="csrank" in="ui" out="Ik"/>
+        <Node type="flip" in="Ik" out="If"/>
+        <Node type="load_template_data" name="eth.cex.wallets" side="in" class="hot" out="Hi"/>
+        <Node type="load_template_data" name="eth.cex.wallets" side="out" class="hot" out="Ho"/>
+        <Node type="flip" in="Ho" out="Hn"/>
+        <Node type="add" in="Hi,Hn" out="Hd"/>
+        <Node type="add" in="Hi,Ho" out="Ht"/>
+        <Node type="rolling_sum" in="Hd" window="6" out="Phsd"/>
+        <Node type="rolling_sum" in="Ht" window="6" out="Phst"/>
+        <Node type="div" in="Phsd,Phst" out="Phr"/>
+        <Node type="rolling_decay" in="Phr" window="24" out="Phy"/>
+        <Node type="universe" in="Phy" universeId="MinCap20MVol2M_NF10" out="Phu"/>
+        <Node type="csrank" in="Phu" out="Phk"/>
+        <Node type="flip" in="Phk" out="Pf"/>
+        <Node type="add" in="If,Pf" out="IP"/>
+        <Node type="add" in="A0,Pf" out="A1"/>
+        <!-- deposits share on hot offshore wallets or on Binance only: the all-wallet offshore version kills 2026 (IR 0.0) -->
+        <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="offshore" class="hot" out="Fh"/>
+        <Node type="rolling_sum" in="Fh" window="2" out="rfh"/>
+        <Node type="div" in="rfh,rg" out="rh"/>
+        <Node type="rolling_decay" in="rh" window="12" out="dh"/>
+        <Node type="universe" in="dh" universeId="MinCap20MVol2M_NF10" out="uh"/>
+        <Node type="csrank" in="uh" out="Ih"/>
+        <Node type="flip" in="Ih" out="Ihf"/>
+        <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+        <Node type="rolling_sum" in="Fb" window="1" out="rfb"/>
+        <Node type="div" in="rfb,rg" out="rb"/>
+        <Node type="rolling_decay" in="rb" window="6" out="db"/>
+        <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+        <Node type="csrank" in="ub" out="Ib"/>
+        <Node type="flip" in="Ib" out="Ibf"/>
+        <Node type="add" in="A1,Ibf" out="A"/>
+      <Node type="rolling_decay" in="A" window="1" out="Ad"/>
+      <Node type="universe" in="Ad" universeId="MinCap20MVol2M_NF10" out="Au"/>
+      <Node type="csznormalize" in="Au" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## 21. set_id 1122 — eth Binance-only deposits mix (set 1098) + slow exchange-inventory leg to clear sharpe x m…
+
+- **Nơi chạy:** BitMeta meta `af-eth-flow-holding-6`, idea2 (select2), set 1
+- **Template:** `ethereum-cex-flow-0003` v1.0.5, `ethereum-cex-holding-0002` v1.0.5
+- **Ngày bắt đầu:** mặc định của template · bar 1h
+- **Tham số của set:** `{"Ly.window": "8", "s.in": "s3,RH2"}`
+- **Câu mô tả (idea sentence):** Coins sent to Binance in the last hour, in its largest single moves, while exchange inventory builds against its month, are about to be sold; short them, long the coins leaving exchanges.
+- **Corr pool:** 0.48
+- **Đã nộp:** chưa
+
+| | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.82 | 0.2 | 75.21 | 833.03 | 17.37 | 2.5 | 23 | 23 |
+| semiOS | 10.32 | 0.54 | 90.5 | 785.86 | 3.51 | 3.14 | 44 | 45 |
+| Total | 4.78 | 0.25 | 80.34 | 817.33 | 17.37 | 2.72 | 30 | 30 |
+
+| năm | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| sharpe | 1.53 | 4.2 | 6.5 | 5.73 | 12.42 | 5.92 |
+| ir | 0.08 | 0.22 | 0.34 | 0.3 | 0.65 | 0.31 |
+
+XML của đúng set này (tham số đã cố định, chạy ra một set):
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <!-- no hot-breadth leg (918, 1020 and 1085 all carry it) -->
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="24" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="1" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="6" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="load_template_data" name="eth.cex.largest" side="in" unit="shares" exchange="binance" class="all" out="Li"/>
+      <Node type="load_template_data" name="eth.cex.largest" side="out" unit="shares" exchange="binance" class="all" out="Lo"/>
+      <Node type="flip" in="Lo" out="Ln"/>
+      <Node type="add" in="Li,Ln" out="Ld"/>
+      <Node type="add" in="Li,Lo" out="Lt"/>
+      <Node type="rolling_sum" in="Ld" window="4" out="Lsd"/>
+      <Node type="rolling_sum" in="Lt" window="4" out="Lst"/>
+      <Node type="div" in="Lsd,Lst" out="Lr"/>
+      <Node type="rolling_decay" in="Lr" window="8" out="Ly"/>
+      <Node type="universe" in="Ly" universeId="MinCap20MVol2M_NF10" out="Lu"/>
+      <Node type="csrank" in="Lu" out="Lk"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="net" unit="shares" scope="exchange" exchange="korea" out="Kn"/>
+      <Node type="rolling_sum" in="Kn" window="2" out="rkn"/>
+      <Node type="div" in="rkn,rg" out="kr"/>
+      <Node type="rolling_decay" in="kr" window="12" out="kd"/>
+      <Node type="universe" in="kd" universeId="MinCap20MVol2M_NF10" out="ku"/>
+      <Node type="csrank" in="ku" out="Kk"/>
+      <Node type="flip" in="Kk" out="Kf"/>
+      <!-- short side sum: Binance deposits, largest Binance deposits, minus korea deposits; flipped at the end -->
+      <Node type="add" in="Ib,Lk" out="s1"/>
+      <Node type="add" in="s1,Ib" out="s3"/>
+        <!-- slow exchange-inventory leg to lift the margin of this fast signal (pnl corr with 1020 was only 0.21) -->
+        <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Hh"/>
+        <Node type="rolling_zscore" in="Hh" window="720" out="ZHh"/>
+        <Node type="universe" in="ZHh" universeId="MinCap20MVol2M_NF10" out="UHh"/>
+        <Node type="csrank" in="UHh" out="RHh"/>
+        <Node type="add" in="RHh,RHh" out="RH2"/>
+        <Node type="add" in="s3,RH2" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## 22. set_id 1166 — eth Binance share of inventory rising (fast) x2 + exchange inventory z (x1|x2), short
+
+- **Nơi chạy:** BitMeta meta `af-eth-cex-holding-2`, idea4 (select4), set 1
+- **Template:** `ethereum-cex-holding-0002` v1.0.5
+- **Ngày bắt đầu:** mặc định của template · bar 1h
+- **Tham số của set:** `{"dl.window": "2", "s.in": "R2,RH2"}`
+- **Câu mô tả (idea sentence):** A coin whose exchange inventory is moving onto Binance within hours while total exchange inventory builds against its month is being put up for sale; short it, long the coins leaving exchanges.
+- **Corr pool:** 0.50
+- **Đã nộp:** chưa · IR ước lượng từ đường cong PnL: 0.271
+
+| | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.06 | 0.16 | 58.44 | 570.2 | 30.71 | 2.84 | 32 | 32 |
+| semiOS | 8.41 | 0.44 | 56.43 | 553.46 | 3.63 | 2.86 | 67 | 68 |
+| Total | 3.63 | 0.19 | 57.84 | 564.63 | 30.71 | 2.85 | 44 | 44 |
+
+| năm | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| sharpe | 1.34 | 4.78 | 5.73 | 3.44 | 11.27 | 2.67 |
+| ir | 0.07 | 0.25 | 0.3 | 0.18 | 0.59 | 0.14 |
+
+XML của đúng set này (tham số đã cố định, chạy ra một set):
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.share" exchange="binance" class="all" out="Sb"/>
+      <Node type="rolling_delta" in="Sb" window="2" out="dl"/>
+      <Node type="rolling_decay" in="dl" window="12" out="d"/>
+      <Node type="universe" in="d" universeId="MinCap20MVol2M_NF10" out="du"/>
+      <Node type="csrank" in="du" out="R"/>
+      <Node type="add" in="R,R" out="R2"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Hh"/>
+      <Node type="rolling_zscore" in="Hh" window="720" out="ZHh"/>
+      <Node type="universe" in="ZHh" universeId="MinCap20MVol2M_NF10" out="UHh"/>
+      <Node type="csrank" in="UHh" out="RHh"/>
+      <Node type="add" in="RHh,RHh" out="RH2"/>
+      <Node type="add" in="R2,RH2" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
 ```

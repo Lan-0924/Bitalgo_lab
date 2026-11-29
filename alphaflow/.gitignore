@@ -7,5 +7,5 @@ reports/*
 inbox/processed/
 inbox/rejected/
 *.db
-# credentials live outside this folder (E:\Lam_viec\secrets) and must never be committed
+# credentials live outside this folder and must never be committed
 secrets/

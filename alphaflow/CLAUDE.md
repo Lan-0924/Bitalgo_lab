@@ -20,7 +20,8 @@ Run everything from this folder with the venv interpreter (Python 3.12):
 .venv\Scripts\python -m alphaflow.cli status [--json] | report | templates | sync-docs | requeue <idea_id>
 ```
 `/alpha-iterate` (in `.claude/commands/`) is one campaign round, meant to run under `/loop /alpha-iterate`.
-Campaign CLI: `campaign start | step [--no-bitalgo] | status | stop`, `final`, `notify-test`, `import <meta> <ideaN>`.
+Campaign CLI: `campaign start [--templates ethereum-] | step [--no-bitalgo] | status | stop`, `final`, `notify-test`, `import <meta> <ideaN>`.
+`--templates` focuses a campaign on template prefixes: only those ideas are accepted, only their near misses are auto-mutated, and the prefixes are exempt from `excluded_template_prefixes` for that campaign.
 
 ## Hard rules
 - **Never submit.** `alphaflow approve <set_id>` (`cli.approve`) is the only code path that calls a submit endpoint. It is for the human. Do not run it, and do not add any other path to `BitMetaClient.submit` or `BitAlgoClient.submit_idea`.

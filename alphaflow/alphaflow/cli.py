@@ -40,6 +40,7 @@ def main(argv=None) -> int:
     im = sub.add_parser("import"); im.add_argument("meta"); im.add_argument("idea", help="selectN or ideaN")
     cp = sub.add_parser("campaign"); cp.add_argument("action", choices=["start", "step", "status", "stop"])
     cp.add_argument("--no-bitalgo", action="store_true")
+    cp.add_argument("--templates", help="start only: comma list of template prefixes to limit the campaign to, e.g. ethereum-")
     sub.add_parser("notify-test")
     sub.add_parser("final")
     args = ap.parse_args(argv)
@@ -92,7 +93,7 @@ def main(argv=None) -> int:
 
     if args.cmd == "campaign":
         from . import campaign
-        fn = {"start": lambda: campaign.start(w), "step": lambda: campaign.step(w, bitalgo=not args.no_bitalgo),
+        fn = {"start": lambda: campaign.start(w, [t.strip() for t in (args.templates or "").split(",") if t.strip()]), "step": lambda: campaign.step(w, bitalgo=not args.no_bitalgo),
               "status": lambda: campaign.status(w), "stop": lambda: campaign.stop(w)}[args.action]
         print(json.dumps(fn(), indent=1, ensure_ascii=False, default=str))
         return 0

@@ -102,15 +102,35 @@ class Worker:
                 bad = sorted(set(re.findall(r'universeId="([^"]*)"', d["xml"])) - set(allowed))
                 if bad:
                     raise ValueError(f"universe(s) {bad} not allowed; use {allowed}")
-            for tpl in [x.strip() for x in (d.get("template") or "").split(",") if x.strip()]:
+            # user rule (2026-11-29): ethereum keeps the default start date; a later start is allowed only when the
+            # early years hold too few coins, and the idea must say so (children inherit the parent's start date)
+            if (criteria.reads_ethereum(d["xml"]) and d.get("start_date") and not d.get("mutation")
+                    and not str(d.get("start_date_reason") or "").strip()):
+                raise ValueError("ethereum idea with a custom start_date needs start_date_reason "
+                                 "(only allowed when the early years have too few coins)")
+            focus = self.campaign_focus()
+            tpls = [x.strip() for x in (d.get("template") or "").split(",") if x.strip()]
+            if focus and not tpls:
+                raise ValueError(f"campaign is focused on {focus}; the idea must name its template")
+            for tpl in tpls:
+                if focus and not any(tpl.startswith(f) for f in focus):
+                    raise ValueError(f"template {tpl} is outside the campaign focus {focus}")
                 for pre in self.cfg["bitmeta"].get("excluded_template_prefixes") or []:
-                    if tpl.startswith(pre):
+                    # a campaign started with --templates <prefix> lifts that prefix's exclusion for itself
+                    if tpl.startswith(pre) and not (focus and pre in focus):
                         raise ValueError(f"template {tpl} is excluded by config")
 
     # ---------- campaign helpers ----------
     def _campaign_id(self) -> int | None:
         c = self.store.active_campaign()
         return c["id"] if c else None
+
+    def campaign_focus(self) -> list[str] | None:
+        """Template prefixes the active campaign is limited to (`campaign start --templates`), or None."""
+        c = self.store.active_campaign()
+        if not c:
+            return None
+        return (json.loads(c["config"] or "{}").get("template_prefixes")) or None
 
     def _daily_pnl(self, meta: str, select_id: str, set_key: str) -> dict[int, float]:
         key = (meta, select_id, str(set_key))

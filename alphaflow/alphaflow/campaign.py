@@ -27,16 +27,29 @@ def _cfg(w) -> dict:
     return w.cfg.get("campaign") or {}
 
 
-def start(w) -> dict:
+def start(w, templates: list[str] | None = None) -> dict:
+    """`templates`: template-name prefixes (e.g. ["ethereum-"]) the campaign is limited to: only such ideas are
+    accepted, only their near misses are auto-mutated, and those prefixes are exempt from
+    `bitmeta.excluded_template_prefixes` for this campaign."""
     c = w.store.active_campaign()
     if c:
-        return {"campaign": c["id"], "already_active": True}
+        return {"campaign": c["id"], "already_active": True,
+                "template_prefixes": json.loads(c["config"] or "{}").get("template_prefixes")}
     snap = dict(_cfg(w))
     snap["notified"] = []
+    snap["template_prefixes"] = [t for t in (templates or []) if t] or None
     cid = w.store.start_campaign(snap)
+    focus = f" Templates: {', '.join(snap['template_prefixes'])}*." if snap["template_prefixes"] else ""
     notify.send(w.cfg, f"alphaflow: campaign #{cid} started. Target {snap.get('target_candidates')} alphas, "
-                       f"max {snap.get('max_hours')} h / {snap.get('max_jobs')} jobs.")
-    return {"campaign": cid, "already_active": False}
+                       f"max {snap.get('max_hours')} h / {snap.get('max_jobs')} jobs.{focus}")
+    return {"campaign": cid, "already_active": False, "template_prefixes": snap["template_prefixes"]}
+
+
+def _in_focus(template: str | None, focus: list[str] | None) -> bool:
+    if not focus:
+        return True
+    tpls = [x.strip() for x in (template or "").split(",") if x.strip()]
+    return bool(tpls) and all(any(t.startswith(f) for f in focus) for t in tpls)
 
 
 def _campaign_sets(w, cid: int, where: str = "1=1", args=()):
@@ -61,7 +74,10 @@ def _near_misses(w, cid: int, limit: int = 8) -> list[dict]:
     out = []
     cap = _cfg(w).get("max_auto_per_lineage", 4)
     root_count: dict[int, int] = {}
+    focus = w.campaign_focus()
     for r in rows:
+        if not _in_focus(r["template"], focus):
+            continue
         extra = json.loads(r["extra"] or "{}")
         gaps = extra.get("gaps") or {}
         reasons = json.loads(r["reasons"] or "[]")
@@ -121,7 +137,7 @@ def _auto_mutate(w, cid: int) -> list[str]:
     for nm in _near_misses(w, cid, limit=60):   # wide: capped lineages are skipped below
         if len(made) >= n:
             break
-        if nm["score"] > MAX_SCORE_TO_MUTATE or not nm["strategy"]:
+        if nm["score"] > _cfg(w).get("max_score_to_mutate", MAX_SCORE_TO_MUTATE) or not nm["strategy"]:
             continue
         if _already_mutated(w, nm["idea_id"], nm["set"], nm["strategy"]):
             continue
@@ -250,7 +266,7 @@ def step(w, bitalgo: bool = True) -> dict:
 
     nms = _near_misses(w, cid, limit=6)
     return {
-        "campaign": cid, "stop": bool(reason), "stop_reason": reason, "final_alphas_file": final_path,
+        "campaign": cid, "template_prefixes": snap.get("template_prefixes"), "stop": bool(reason), "stop_reason": reason, "final_alphas_file": final_path,
         "hours": round(hours, 2), "jobs_used": used, "jobs_max": cc.get("max_jobs"),
         "in_flight": running, "rounds": (c["rounds"] or 0) + 1, "rounds_without_progress": rwp,
         "distinct_candidates": [{"set_id": r["id"], "meta": r["meta"], "idea": r["remote_id"], "set": r["set_key"],
@@ -278,6 +294,7 @@ def status(w) -> dict:
     if not c:
         return {"campaign": None}
     return {"campaign": c["id"], "status": c["status"], "stop_reason": c["stop_reason"],
+            "template_prefixes": json.loads(c["config"] or "{}").get("template_prefixes"),
             "hours": round(((c["ended_at"] or time.time()) - c["started_at"]) / 3600, 2),
             "jobs_used": _jobs_used(w, c["id"]), "rounds": c["rounds"],
             "rounds_without_progress": c["rounds_without_progress"], "best_score": c["best_score"],
