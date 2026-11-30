@@ -214,3 +214,88 @@
 - 03:48 round 35: 1d funding-diff sweep (146) IR ≤ 0.07; 4h basis-level + liq smooth (147) IR 0.09 at decay 12–18, s×m ≤ 6.7.
   Loop paused again by memory pressure (ideas 148–151 still running on BitMeta).
 - 2026-11-30 07:39 — Campaign #2 stopped by the user (36 rounds, 104 jobs, 537 sets; 10 distinct pure alphas: 317 374 390 391 405 411 489 601 667 709). Last ideas 148–151 all failed: average trade size and buyer-vwap premium on the Binance perp are dead (IR ≤ 0.03); the OI smooth (760/761) stalls at IR 0.06; the 1d basis+liq sweep (762–767) stalls at IR 0.09 with mrgn < 8.
+
+## Campaign pure #3 (2026-11-30 11:26, default limits: target 5, 6 h, 100 jobs, 5 rounds without progress)
+- Round 1: auto smooth of 762 (idea 152) stays IR 0.09. New families launched: Binance spot premium over the Binance
+  perp (153), liquidation fill slippage sell minus buy (154), Binance funding intra-interval range (155), each z/mean +
+  liquidation ×1, both signs, decay 24|36.
+- 11:33 round 2: Binance spot premium over perp, unflipped + liq (153, set 771): IR 0.10, IS 2.29 but semiOS 0.76,
+  s×m 5.35, **2025 IR 0.00**. Liquidation slippage sell − buy (154): IR 0.06 with mrgn 7–9 but a lopsided book
+  (14 long / 138 short) — fillna 0 before csznormalize made every quiet coin a short; idea 158 ranks slippage only
+  among coins with liquidations. Funding intra-interval range (155) ≈ 0 either sign (IR ≤ 0.05).
+- 11:40 round 3: spot premium smooth (156): **set 784** (decay 72) passes everything but **2025 IR 0.00** (IR 0.10, mrgn
+  5.8). Slippage ranked among active coins (158): book balanced (56–70 a side), IR 0.07–0.08, IS weak (0.8–1.2) but
+  **semiOS 2.5–2.9** — the opposite profile of the spot premium; idea 162 mixes them. Spot-minus-perp taker share (159)
+  ≈ 0. Idea 163: circulating-supply growth (CMC, daily read on 1h) shorted + liq.
+- 11:47 round 4: spot-premium sweep (160): IR 0.10 only at decay 72 and there 2025 IR 0.00–0.01 everywhere (pm 4|6|9);
+  longer decay → IR 0.07–0.09. Slippage sweep (161): IR 0.08 plateau, mrgn up to 9.8 at decay 54. Spot premium +
+  slippage (162) IR 0.09 — no gain. **Supply growth shorted** (163): IR 0.05–0.06, semiOS 1.9–2.7, **mrgn 11–22**
+  (the cheapest leg yet), but a lopsided book (108–117 long / 38–45 short: most coins have zero supply change).
+  Idea 166: spot premium + supply (± slippage).
+- 11:54 round 5: spot premium + slippage sweep (164) IR 0.07–0.09; supply sweep (165) IR 0.05–0.06 everywhere (mrgn up to
+  28.6); **spot premium + supply (166) IR 0.06–0.07 — the supply leg lowers IR** in a mix. Spot-premium level family
+  capped at IR 0.10 with 2025 ≈ 0. Ideas 169–170: change of the Binance spot premium; top-trader position ratio over
+  account ratio (whale concentration).
+- 12:01 round 6: change of the Binance spot premium (169) IR ≤ 0.07, mrgn ≤ 3.6 — dropped. **Whale concentration**
+  (top position ratio / top account ratio, z168) *flipped* + liq (170, set 876): IR 0.05 but **semiOS 3.44**, IS 0.57.
+  Several new legs share this profile (weak IS, strong 2025–26): slippage, supply, whale. Idea 171 stacks them
+  (+ the IS-strong spot premium as an option); idea 172 tries the Gate.io perp premium over Binance perp.
+- 12:08 round 7: stacking the semiOS-strong legs (171: whale + slippage ± supply ± spot premium) keeps IS ≤ 1.15 →
+  IR 0.04–0.07; they don't add up in IS. **Gate.io perp premium over Binance perp, flipped** + liq (172, set 886,
+  decay 48): IR 0.08, IS 1.53 / semiOS 1.53 (balanced), s×m 7.0 — unflipped ≈ 0. Unlike Bybit, the Gate.io
+  perp-vs-perp gap carries some edge. Idea 175: Gate premium + whale and/or slippage.
+- 12:15 round 8: Gate premium sweep (174): IR 0.07–0.08 on every cell (robust), s×m up to 7.85 — one IR point short.
+  The whale leg drags IS in any mix (175: IS 0.38–0.57, IR 0.04–0.05); Gate + slippage IR 0.07. Whale sweep with
+  spot premium + slippage (173) IR 0.06–0.08. Idea 178: Gate premium + Gate.io funding differential (two Gate.io legs).
+- 12:22 round 9: Gate premium + Gate funding differential (178) IR 0.07–0.08 — the two Gate.io legs don't add. Gate sweep
+  (177) and whale sweep (176) stay at 0.05–0.08. Plateau of the new legs at IR 0.08; idea 181 pairs the Gate leg with
+  an IS-strong price-premium leg (Coinbase USD or Binance spot).
+- 12:29 round 10: **first campaign-3 candidate, set 953** (idea 181 set 0, `af-pure-gate-2`): 1h, Coinbase USD premium
+  (unflipped, 6 h mean, z168) + **Gate.io perp premium over Binance perp, flipped** + liquidation ×1, decay 36: sharpe
+  2.1, IR 0.11, mrgn 4.34 (s×m 9.1), IS 2.29 / semiOS 1.91, yearly 0.15 / 0.20 / 0.08 / 0.07 / 0.10 / 0.09, 84/79
+  coins, **pool corr 0.23**. The Gate leg fixed the Coinbase premium's weak 2026 (667 needed the funding leg for that).
+  Decay 48 (954) passes too (IR 0.12) but is the same alpha. Binance spot premium + Gate (957/958) keeps 2025 IR < 0.
+  Ideas 182–183: Gate leg with Phemex / Bitfinex premium, and with the KuCoin gap change.
+- 12:37 round 11: Gate leg + Phemex premium (182) IR 0.10–0.11 but 2025 IR 0.01–0.03; + Bitfinex premium IR 0.09,
+  s×m 7.91 at decay 48 (966). Gate + KuCoin gap change (183) IR ≤ 0.08. Of the USD premiums, only Coinbase pairs with
+  the Gate leg into a pass so far. Ideas 184 (Bitfinex + Gate smooth) and 185 (Gate + Crypto.com / XT gap legs).
+- 12:44 round 12: **Gate + XT Binance-side gap (flipped) + liq** (185, set 982): passes everything (IR 0.11, IS 2.1 / semiOS
+  2.29, pool 0.31) but corr 0.79 with an earlier pure alpha (411's XT leg) — not distinct. Gate + Crypto.com gap IR 0.09.
+  Bitfinex + Gate smooth (184): premium mean 12 h lifts IR to 0.10 but 2025 IR 0.04. Ideas 186 (Phemex/Bitfinex + Gate +
+  Hyperliquid-vs-Binance perp gap leg, data from 2024-10, for 2025) and 187 (Gate + LBank / WhiteBIT gap).
+- 12:53 round 13: **second campaign-3 candidate, set 985** (idea 186 set 2, `af-pure-gate-2`): 1h, Phemex USDT premium
+  (12 h mean, z168) + Gate.io premium flipped + liq ×1 + **Hyperliquid-vs-Binance perp gap flipped** (Binance-side
+  delta_mean 6 h, z168, fillna 0 — data only from 2024-10), decay 36: sharpe 1.91, IR 0.10, mrgn 4.54 (s×m 8.7), IS 2.1 /
+  semiOS 1.91, pool 0.25, distinct. The flipped Hyperliquid leg lifts semiOS (Phemex 1.15 → 1.91, Bitfinex 1.53 → 2.48);
+  unflipped it kills semiOS (≤ 0). Bitfinex version (989/990) passes but is not distinct. Idea 188: Gate + Hyperliquid
+  legs alone or with Crypto.com gap / Bitso premium (the "GQH,Q" set doubles the liquidation leg).
+- 12:59 round 14: Gate + LBank / WhiteBIT Binance-side gap + liq (187) IR 0.08–0.09, s×m ≤ 6.7. Idea 189 adds the flipped
+  Hyperliquid leg to Gate + LBank / WhiteBIT / XT.
+- 13:06 round 15: Gate + Hyperliquid + Crypto.com gap (188, 997/998) passes (IR 0.10, semiOS 2.29) but corr 0.77–0.79 with an
+  earlier candidate — the Gate + Hyperliquid core ties these mixes together. Gate + H alone / + Bitso IR 0.09. Idea 190
+  drops the Gate leg: Hyperliquid leg as the 2025–26 rescuer for the Binance spot premium and the Coinbase premium.
+- 13:14 round 16: **third and fourth campaign-3 candidates.** **Set 1004** (idea 189 set 3, `af-pure-gate-3`): Gate premium
+  flipped + WhiteBIT Binance-side gap flipped + Hyperliquid gap flipped + liq, decay 48: IR 0.10, IS 1.91 / semiOS 2.1,
+  pool 0.25. LBank (1002) and XT (1005/1006, IR 0.12, semiOS 3.06) versions pass but are not distinct. **Set 1009**
+  (idea 190 set 2, `af-pure-hl-1`, no Gate leg): Binance spot premium + liq + **2 × Hyperliquid gap flipped**, decay 36:
+  sharpe 2.1, IR 0.11, IS 2.1 / semiOS 2.1, pool 0.48. The Hyperliquid leg turned the 2025 IR of the spot premium from
+  0.00 to ≥ 0.06. Coinbase + liq + H (1011: IR 0.13, semiOS 2.87, pool 0.46) passes too but counts as the same alpha as
+  1009 (taken first). Idea 191: the 1009 recipe on Phemex / Bitfinex / Bitso premiums.
+- 13:22 round 17: the 1009 recipe on Phemex / Bitfinex premiums (191) passes in 4 of 6 sets (IR 0.10–0.11, Bitfinex decay 72
+  mrgn 8.4) but none is distinct — with Hyperliquid ×2 every premium book is one alpha. Bitso IR ≤ 0.09. Idea 192:
+  Hyperliquid ×1 + liq + one non-premium IS leg (Crypto.com gap, Gate funding differential, basis level).
+- 13:41 round 18: Hyperliquid ×1 + liq + basis level flipped (192, set 1025): IR 0.14, IS 2.87 — passes but corr 0.75 with an
+  earlier candidate; + Crypto.com gap (1022) passes, 0.75 too. **Why:** distinctness is daily pnl corr from 2025-01-01, the
+  window where the Hyperliquid leg exists (data from 2024-10) — every H-containing book looks alike there. H family
+  exhausted after one alpha (1009). Idea 193: Coinbase premium with non-H 2025–26 legs (slippage, whale, supply).
+- 13:56 round 19: Coinbase premium + slippage (193) IR 0.10–0.12 but **2026 IR −0.05 to −0.13** (slippage hurts 2026);
+  + whale IR 0.08 (semiOS 3.4); + supply IR 0.07–0.08. Coinbase + Gate funding differential (194) IR 0.10–0.11, 2026 IR
+  0.03–0.04. Idea 195: Coinbase ×2 + Gate funding and/or whale.
+- 14:03 round 20: **fifth campaign-3 candidate, set 1045** (idea 195 set 4, `af-pure-cb-3`): 1h, 2 × Coinbase USD premium +
+  liq ×1 + Gate.io-minus-Binance funding differential (unflipped) + whale concentration flipped, decay 36: sharpe 2.1,
+  IR 0.11, mrgn 5.62, IS 1.91 / semiOS 3.25, yearly 2025 / 2026 0.16 / 0.17, pool 0.36. Neither stabiliser alone fixes
+  2026 (F: −0.02, W: IR 0.09); together they do. Phemex / Bitfinex + Gate funding (196) IR 0.08–0.09.
+- **Campaign pure #3 stopped: target reached — 5 distinct pure alphas (953, 985, 1004, 1009, 1045), 45 jobs, 2.6 h.**
+  New families that worked: Gate.io perp premium over Binance perp (flipped), Hyperliquid-vs-Binance perp gap (flipped,
+  2025–26 only), whale concentration as a semiOS stabiliser. Dead: funding intra-interval range, spot-minus-perp taker
+  share, change of the Binance spot premium, Gate + Gate funding together. Note: pnl corr 953–1004 is 0.70 (on the line).

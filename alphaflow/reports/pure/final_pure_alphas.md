@@ -1,8 +1,8 @@
-# Pure alpha thành phẩm — tổng hợp (2026-11-30 07:39)
+# Pure alpha thành phẩm — tổng hợp (2026-11-30 14:03)
 
-Campaign pure #2 đã dừng: stopped by user. Alpha mới trong campaign này: 317, 374, 390, 391, 405, 411, 489, 601, 667, 709.
+Campaign pure #3 đã dừng: target reached: 5 distinct submittable pure alphas. Alpha mới trong campaign này: 953, 985, 1004, 1009, 1045.
 
-10 pure alpha khác biệt, đạt đủ tiêu chí trong `purealpha.yaml`. Đã nộp: 0.
+15 pure alpha khác biệt, đạt đủ tiêu chí trong `purealpha.yaml`. Đã nộp: 0.
 
 Tiêu chí: IS và semiOS sharpe ≥ 0.0 · Total IR ≥ 0.1 (≥ 0.19 khi đọc dataset onchain ethereum) · sharpe×mrgn ≥ 8.0 · corr pool < 0.66 · IR năm 2025 và 2026 ≥ 0.06 · ≥ 3 long và 3 short · các bộ lân cận đạt IR ≥ 80% ngưỡng · universe MinCap20MVol2M_NF10. Hai alpha được coi là khác biệt khi corr PnL theo ngày (từ 2025) < 0.7.
 
@@ -22,21 +22,31 @@ Tiêu chí: IS và semiOS sharpe ≥ 0.0 · Total IR ≥ 0.1 (≥ 0.19 khi đọ
 | 8 | 601 | robust_probe of idea 118 set 1 | `af-pure-usd-1` · idea5 · set 0 | 2.1 | 0.11 | 2.1 / 2.1 | 0.06 / 0.21 | 15.86 | 239.32 | 80/80 | 0.24 | chưa |
 | 9 | 667 | 1h bar - Coinbase USD premium x2 + liquidation x1 + a 2026 leg (601 funding differential o… | `af-pure-usd-2` · idea7 · set 0 | 2.48 | 0.13 | 2.48 / 2.87 | 0.16 / 0.12 | 10.63 | 221.53 | 85/78 | 0.39 | chưa |
 | 10 | 709 | 1h bar - KuCoin gap change (mrgn 10, IR 0.09) x2 + funding differential (601 leg) + liquid… | `af-pure-usd-4` · idea2 · set 1 | 1.91 | 0.1 | 1.91 / 1.91 | 0.07 / 0.19 | 15.15 | 124.98 | 84/85 | 0.28 | chưa |
+| 11 | 953 | 1h bar - Gate.io perp premium flipped (IR 0.08, balanced years) x1|x2 + Coinbase USD premi… | `af-pure-gate-2` · idea2 · set 0 | 2.1 | 0.11 | 2.29 / 1.91 | 0.1 / 0.09 | 17.94 | 211.1 | 84/79 | 0.23 | chưa |
+| 12 | 985 | 1h bar - Phemex or Bitfinex premium (12 h) + Gate.io premium flipped + liq x1 (IR 0.10-0.1… | `af-pure-gate-2` · idea5 · set 2 | 1.91 | 0.1 | 2.1 / 1.91 | 0.06 / 0.21 | 9.39 | 199.73 | 80/78 | 0.25 | chưa |
+| 13 | 1004 | 1h bar - Gate.io premium flipped + LBank, WhiteBIT or XT Binance-side gap flipped + Hyperl… | `af-pure-gate-3` · idea6 · set 3 | 1.91 | 0.1 | 1.91 / 2.1 | 0.06 / 0.23 | 12.25 | 200.21 | 81/77 | 0.25 | chưa |
+| 14 | 1009 | 1h bar - no Gate leg - Binance spot premium (set 784, 2025 IR 0.00) or Coinbase USD premiu… | `af-pure-hl-1` · idea2 · set 2 | 2.1 | 0.11 | 2.1 / 2.1 | 0.07 / 0.21 | 18.96 | 196.17 | 80/79 | 0.48 | chưa |
+| 15 | 1045 | 1h bar - 2 x Coinbase USD premium + liq x1 + Gate.io funding differential (2026 0.03) and-… | `af-pure-cb-3` · idea4 · set 4 | 2.1 | 0.11 | 1.91 / 3.25 | 0.16 / 0.17 | 25.65 | 145.37 | 77/77 | 0.36 | chưa |
 
 ## Corr PnL theo ngày giữa các alpha (từ 2025-01-01)
 
-| set_id | 317 | 374 | 390 | 391 | 405 | 411 | 489 | 601 | 667 | 709 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| **317** | 1.00 | 0.32 | 0.25 | 0.48 | 0.55 | 0.34 | 0.43 | -0.05 | 0.11 | 0.13 |
-| **374** | 0.32 | 1.00 | 0.10 | 0.16 | 0.45 | 0.13 | 0.43 | -0.18 | -0.03 | -0.09 |
-| **390** | 0.25 | 0.10 | 1.00 | 0.59 | 0.58 | 0.53 | 0.35 | 0.45 | 0.39 | 0.39 |
-| **391** | 0.48 | 0.16 | 0.59 | 1.00 | 0.55 | 0.57 | 0.61 | 0.19 | 0.40 | 0.28 |
-| **405** | 0.55 | 0.45 | 0.58 | 0.55 | 1.00 | 0.42 | 0.45 | 0.17 | 0.31 | 0.27 |
-| **411** | 0.34 | 0.13 | 0.53 | 0.57 | 0.42 | 1.00 | 0.60 | 0.29 | 0.39 | 0.27 |
-| **489** | 0.43 | 0.43 | 0.35 | 0.61 | 0.45 | 0.60 | 1.00 | 0.06 | 0.39 | 0.18 |
-| **601** | -0.05 | -0.18 | 0.45 | 0.19 | 0.17 | 0.29 | 0.06 | 1.00 | 0.66 | 0.64 |
-| **667** | 0.11 | -0.03 | 0.39 | 0.40 | 0.31 | 0.39 | 0.39 | 0.66 | 1.00 | 0.55 |
-| **709** | 0.13 | -0.09 | 0.39 | 0.28 | 0.27 | 0.27 | 0.18 | 0.64 | 0.55 | 1.00 |
+| set_id | 317 | 374 | 390 | 391 | 405 | 411 | 489 | 601 | 667 | 709 | 953 | 985 | 1004 | 1009 | 1045 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **317** | 1.00 | 0.32 | 0.25 | 0.48 | 0.55 | 0.34 | 0.43 | -0.05 | 0.11 | 0.13 | -0.02 | 0.03 | 0.05 | 0.27 | 0.19 |
+| **374** | 0.32 | 1.00 | 0.10 | 0.16 | 0.45 | 0.13 | 0.43 | -0.18 | -0.03 | -0.09 | 0.00 | 0.03 | 0.05 | 0.12 | 0.05 |
+| **390** | 0.25 | 0.10 | 1.00 | 0.59 | 0.58 | 0.53 | 0.35 | 0.45 | 0.39 | 0.39 | 0.42 | 0.34 | 0.33 | 0.28 | 0.16 |
+| **391** | 0.48 | 0.16 | 0.59 | 1.00 | 0.55 | 0.57 | 0.61 | 0.19 | 0.40 | 0.28 | 0.16 | 0.18 | 0.14 | 0.38 | 0.30 |
+| **405** | 0.55 | 0.45 | 0.58 | 0.55 | 1.00 | 0.42 | 0.45 | 0.17 | 0.31 | 0.27 | 0.25 | 0.18 | 0.20 | 0.25 | 0.20 |
+| **411** | 0.34 | 0.13 | 0.53 | 0.57 | 0.42 | 1.00 | 0.60 | 0.29 | 0.39 | 0.27 | 0.24 | 0.33 | 0.23 | 0.36 | 0.27 |
+| **489** | 0.43 | 0.43 | 0.35 | 0.61 | 0.45 | 0.60 | 1.00 | 0.06 | 0.39 | 0.18 | 0.04 | 0.26 | 0.05 | 0.49 | 0.37 |
+| **601** | -0.05 | -0.18 | 0.45 | 0.19 | 0.17 | 0.29 | 0.06 | 1.00 | 0.66 | 0.64 | 0.34 | 0.34 | 0.23 | -0.00 | -0.02 |
+| **667** | 0.11 | -0.03 | 0.39 | 0.40 | 0.31 | 0.39 | 0.39 | 0.66 | 1.00 | 0.55 | 0.40 | 0.28 | 0.11 | 0.20 | 0.33 |
+| **709** | 0.13 | -0.09 | 0.39 | 0.28 | 0.27 | 0.27 | 0.18 | 0.64 | 0.55 | 1.00 | 0.19 | 0.19 | 0.15 | 0.03 | -0.05 |
+| **953** | -0.02 | 0.00 | 0.42 | 0.16 | 0.25 | 0.24 | 0.04 | 0.34 | 0.40 | 0.19 | 1.00 | 0.60 | 0.70 | 0.12 | 0.17 |
+| **985** | 0.03 | 0.03 | 0.34 | 0.18 | 0.18 | 0.33 | 0.26 | 0.34 | 0.28 | 0.19 | 0.60 | 1.00 | 0.69 | 0.48 | 0.16 |
+| **1004** | 0.05 | 0.05 | 0.33 | 0.14 | 0.20 | 0.23 | 0.05 | 0.23 | 0.11 | 0.15 | 0.70 | 0.69 | 1.00 | 0.50 | 0.02 |
+| **1009** | 0.27 | 0.12 | 0.28 | 0.38 | 0.25 | 0.36 | 0.49 | -0.00 | 0.20 | 0.03 | 0.12 | 0.48 | 0.50 | 1.00 | 0.27 |
+| **1045** | 0.19 | 0.05 | 0.16 | 0.30 | 0.20 | 0.27 | 0.37 | -0.02 | 0.33 | -0.05 | 0.17 | 0.16 | 0.02 | 0.27 | 1.00 |
 
 ## 1. set_id 317 — 4h bar - sets 303 and 307 (OKX spot gap + liquidation reversal) + KuCoin spot gap (2025 IR…
 
@@ -534,6 +544,316 @@ XML của đúng set này (`<Nodes>` dán vào ô idea của meta pure alpha):
   <Node type="add" in="F,Q" out="FQ"/>
   <Node type="add" in="D2,FQ" out="s"/>
   <Node type="rolling_decay" in="s" window="72" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## 11. set_id 953 — 1h bar - Gate.io perp premium flipped (IR 0.08, balanced years) x1|x2 + Coinbase USD premi…
+
+- **Nơi chạy:** BitMeta meta `af-pure-gate-2` (pure alpha), idea2 (select2), set 0
+- **Ngày bắt đầu:** mặc định (2021-01-01) · bar 1h
+- **Tham số của set:** `{"s.in": "CQ,G", "sd.window": "36"}`
+- **Câu mô tả (idea sentence):** Spot buyers on Coinbase or Binance paying above the Binance perpetual lead the price, while retail Gate.io perps trading rich to Binance mark a crowd that gets faded; long the spot-led coins, short the Gate-chased ones.
+- **Corr pool:** 0.23
+
+| | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 2.29 | 0.12 | 41.96 | 214.27 | 17.94 | 5.37 | 55 | 51 |
+| semiOS | 1.91 | 0.1 | 17.2 | 204.75 | 13.87 | 2.3 | 141 | 137 |
+| Total | 2.1 | 0.11 | 33.63 | 211.1 | 17.94 | 4.34 | 84 | 79 |
+
+| năm | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| sharpe | 2.87 | 3.82 | 1.53 | 1.34 | 1.91 | 1.72 |
+| ir | 0.15 | 0.2 | 0.08 | 0.07 | 0.1 | 0.09 |
+
+XML của đúng set này (`<Nodes>` dán vào ô idea của meta pure alpha):
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="load_data_resample" in="gateio_usdm_usdt_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="gc"/>
+  <Node type="div" in="gc,px" out="gr"/>
+  <Node type="rolling_mean" in="gr" window="6" out="gm"/>
+  <Node type="rolling_zscore" in="gm" window="168" out="zg"/>
+  <Node type="universe" in="zg" universeId="MinCap20MVol2M_NF10" out="zgu"/>
+  <Node type="csznormalize" in="zgu" out="Cg"/>
+  <Node type="flip" in="Cg" out="CgN"/>
+  <Node type="fillna" in="CgN" value="0" out="G"/>
+  <Node type="add" in="G,G" out="G2"/>
+  <Node type="load_data_resample" in="coinbase_spot_usd_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="cu"/>
+  <Node type="div" in="cu,px" out="cr"/>
+  <Node type="rolling_mean" in="cr" window="6" out="cm"/>
+  <Node type="rolling_zscore" in="cm" window="168" out="zc"/>
+  <Node type="universe" in="zc" universeId="MinCap20MVol2M_NF10" out="zcu"/>
+  <Node type="csznormalize" in="zcu" out="Cc"/>
+  <Node type="fillna" in="Cc" value="0" out="C"/>
+  <Node type="load_data_resample" in="binance_spot_usdt_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="sp"/>
+  <Node type="div" in="sp,px" out="sr"/>
+  <Node type="rolling_mean" in="sr" window="6" out="sm"/>
+  <Node type="rolling_zscore" in="sm" window="168" out="zs"/>
+  <Node type="universe" in="zs" universeId="MinCap20MVol2M_NF10" out="zsu"/>
+  <Node type="csznormalize" in="zsu" out="Cs"/>
+  <Node type="fillna" in="Cs" value="0" out="B"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="C,Q" out="CQ"/>
+  <Node type="add" in="B,Q" out="BQ"/>
+  <Node type="add" in="CQ,G" out="s"/>
+  <Node type="rolling_decay" in="s" window="36" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## 12. set_id 985 — 1h bar - Phemex or Bitfinex premium (12 h) + Gate.io premium flipped + liq x1 (IR 0.10-0.1…
+
+- **Nơi chạy:** BitMeta meta `af-pure-gate-2` (pure alpha), idea5 (select5), set 2
+- **Ngày bắt đầu:** mặc định (2021-01-01) · bar 1h
+- **Tham số của set:** `{"vu.in": "phemex_spot_usdt_close_5m", "s.in": "VQG,Hn", "sd.window": "36"}`
+- **Câu mô tả (idea sentence):** Spot buyers paying above the Binance perpetual lead the price, retail Gate.io perps trading rich are faded, and the gap between Binance and Hyperliquid perps shows where on-chain traders lean; combine them with the liquidation reversal.
+- **Corr pool:** 0.25
+
+| | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 2.1 | 0.11 | 40.72 | 206.29 | 9.39 | 5.32 | 53 | 51 |
+| semiOS | 1.91 | 0.1 | 20.54 | 186.6 | 8.41 | 2.99 | 132 | 132 |
+| Total | 1.91 | 0.1 | 33.98 | 199.73 | 9.39 | 4.54 | 80 | 78 |
+
+| năm | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| sharpe | 3.63 | 2.1 | 1.34 | 1.53 | 1.15 | 4.01 |
+| ir | 0.19 | 0.11 | 0.07 | 0.08 | 0.06 | 0.21 |
+
+XML của đúng set này (`<Nodes>` dán vào ô idea của meta pure alpha):
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="load_data_resample" in="gateio_usdm_usdt_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="gc"/>
+  <Node type="div" in="gc,px" out="gr"/>
+  <Node type="rolling_mean" in="gr" window="6" out="gm"/>
+  <Node type="rolling_zscore" in="gm" window="168" out="zg"/>
+  <Node type="universe" in="zg" universeId="MinCap20MVol2M_NF10" out="zgu"/>
+  <Node type="csznormalize" in="zgu" out="Cg"/>
+  <Node type="flip" in="Cg" out="CgN"/>
+  <Node type="fillna" in="CgN" value="0" out="G"/>
+  <Node type="load_data_resample" in="phemex_spot_usdt_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="vu"/>
+  <Node type="div" in="vu,px" out="vr"/>
+  <Node type="rolling_mean" in="vr" window="12" out="vm"/>
+  <Node type="rolling_zscore" in="vm" window="168" out="zv"/>
+  <Node type="universe" in="zv" universeId="MinCap20MVol2M_NF10" out="zvu"/>
+  <Node type="csznormalize" in="zvu" out="Cv"/>
+  <Node type="fillna" in="Cv" value="0" out="V"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_hyperliquid_usdm_usdc.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="hd"/>
+  <Node type="rolling_mean" in="hd" window="6" out="hm"/>
+  <Node type="rolling_zscore" in="hm" window="168" out="zh"/>
+  <Node type="universe" in="zh" universeId="MinCap20MVol2M_NF10" out="zhu"/>
+  <Node type="csznormalize" in="zhu" out="Ch"/>
+  <Node type="flip" in="Ch" out="ChN"/>
+  <Node type="fillna" in="Ch" value="0" out="Hp"/>
+  <Node type="fillna" in="ChN" value="0" out="Hn"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="V,Q" out="VQ"/>
+  <Node type="add" in="VQ,G" out="VQG"/>
+  <Node type="add" in="VQG,Hn" out="s"/>
+  <Node type="rolling_decay" in="s" window="36" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## 13. set_id 1004 — 1h bar - Gate.io premium flipped + LBank, WhiteBIT or XT Binance-side gap flipped + Hyperl…
+
+- **Nơi chạy:** BitMeta meta `af-pure-gate-3` (pure alpha), idea6 (select6), set 3
+- **Ngày bắt đầu:** mặc định (2021-01-01) · bar 1h
+- **Tham số của set:** `{"gx.in": "binance_usdm_usdt_whitebit_spot_usdt.delta_mean_5m", "sd.window": "48"}`
+- **Câu mô tả (idea sentence):** Binance perps trading rich to small spot venues or to Hyperliquid perps, and retail Gate.io perps trading rich to Binance, all mark leveraged crowds that get faded; short those coins and long the cheap ones, with the liquidation reversal.
+- **Corr pool:** 0.25
+
+| | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.91 | 0.1 | 35.67 | 212.71 | 12.25 | 4.68 | 55 | 51 |
+| semiOS | 2.1 | 0.11 | 23.1 | 175.24 | 10.34 | 3.58 | 133 | 131 |
+| Total | 1.91 | 0.1 | 31.48 | 200.21 | 12.25 | 4.31 | 81 | 77 |
+
+| năm | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| sharpe | 2.29 | 3.25 | -0.19 | 2.48 | 1.15 | 4.39 |
+| ir | 0.12 | 0.17 | -0.01 | 0.13 | 0.06 | 0.23 |
+
+XML của đúng set này (`<Nodes>` dán vào ô idea của meta pure alpha):
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="load_data_resample" in="gateio_usdm_usdt_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="gc"/>
+  <Node type="div" in="gc,px" out="gr"/>
+  <Node type="rolling_mean" in="gr" window="6" out="gm"/>
+  <Node type="rolling_zscore" in="gm" window="168" out="zg"/>
+  <Node type="universe" in="zg" universeId="MinCap20MVol2M_NF10" out="zgu"/>
+  <Node type="csznormalize" in="zgu" out="Cg"/>
+  <Node type="flip" in="Cg" out="CgN"/>
+  <Node type="fillna" in="CgN" value="0" out="G"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_whitebit_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="gx"/>
+  <Node type="rolling_zscore" in="gx" window="168" out="zx"/>
+  <Node type="universe" in="zx" universeId="MinCap20MVol2M_NF10" out="zxu"/>
+  <Node type="csznormalize" in="zxu" out="Cx"/>
+  <Node type="flip" in="Cx" out="CxN"/>
+  <Node type="fillna" in="CxN" value="0" out="X"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_hyperliquid_usdm_usdc.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="hd"/>
+  <Node type="rolling_mean" in="hd" window="6" out="hm"/>
+  <Node type="rolling_zscore" in="hm" window="168" out="zh"/>
+  <Node type="universe" in="zh" universeId="MinCap20MVol2M_NF10" out="zhu"/>
+  <Node type="csznormalize" in="zhu" out="Ch"/>
+  <Node type="flip" in="Ch" out="ChN"/>
+  <Node type="fillna" in="ChN" value="0" out="H"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="G,Q" out="GQ"/>
+  <Node type="add" in="GQ,X" out="GQX"/>
+  <Node type="add" in="GQX,H" out="s"/>
+  <Node type="rolling_decay" in="s" window="48" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## 14. set_id 1009 — 1h bar - no Gate leg - Binance spot premium (set 784, 2025 IR 0.00) or Coinbase USD premiu…
+
+- **Nơi chạy:** BitMeta meta `af-pure-hl-1` (pure alpha), idea2 (select2), set 2
+- **Ngày bắt đầu:** mặc định (2021-01-01) · bar 1h
+- **Tham số của set:** `{"s.in": "PQ,H2", "sd.window": "36"}`
+- **Câu mô tả (idea sentence):** Spot buyers on Binance or Coinbase paying above the Binance perpetual lead the price, and Binance perps trading rich to Hyperliquid perps mark a crowd that gets faded; long the spot-led coins, short the perp-rich ones, with the liquidation reversal.
+- **Corr pool:** 0.48
+
+| | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 2.1 | 0.11 | 35.92 | 206.17 | 18.96 | 4.68 | 52 | 54 |
+| semiOS | 2.1 | 0.11 | 19.86 | 176.2 | 7.12 | 3.08 | 135 | 131 |
+| Total | 2.1 | 0.11 | 30.54 | 196.17 | 18.96 | 4.14 | 80 | 79 |
+
+| năm | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| sharpe | 2.1 | 4.97 | 0.96 | 1.15 | 1.34 | 4.01 |
+| ir | 0.11 | 0.26 | 0.05 | 0.06 | 0.07 | 0.21 |
+
+XML của đúng set này (`<Nodes>` dán vào ô idea của meta pure alpha):
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="load_data_resample" in="binance_spot_usdt_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="sp"/>
+  <Node type="div" in="sp,px" out="sr"/>
+  <Node type="rolling_mean" in="sr" window="6" out="sm"/>
+  <Node type="rolling_zscore" in="sm" window="168" out="zs"/>
+  <Node type="universe" in="zs" universeId="MinCap20MVol2M_NF10" out="zsu"/>
+  <Node type="csznormalize" in="zsu" out="Cs"/>
+  <Node type="fillna" in="Cs" value="0" out="P"/>
+  <Node type="load_data_resample" in="coinbase_spot_usd_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="cu"/>
+  <Node type="div" in="cu,px" out="cr"/>
+  <Node type="rolling_mean" in="cr" window="6" out="cm"/>
+  <Node type="rolling_zscore" in="cm" window="168" out="zc"/>
+  <Node type="universe" in="zc" universeId="MinCap20MVol2M_NF10" out="zcu"/>
+  <Node type="csznormalize" in="zcu" out="Cc"/>
+  <Node type="fillna" in="Cc" value="0" out="C"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_hyperliquid_usdm_usdc.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="hd"/>
+  <Node type="rolling_mean" in="hd" window="6" out="hm"/>
+  <Node type="rolling_zscore" in="hm" window="168" out="zh"/>
+  <Node type="universe" in="zh" universeId="MinCap20MVol2M_NF10" out="zhu"/>
+  <Node type="csznormalize" in="zhu" out="Ch"/>
+  <Node type="flip" in="Ch" out="ChN"/>
+  <Node type="fillna" in="ChN" value="0" out="H"/>
+  <Node type="add" in="H,H" out="H2"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="P,Q" out="PQ"/>
+  <Node type="add" in="C,Q" out="CQ"/>
+  <Node type="add" in="PQ,H2" out="s"/>
+  <Node type="rolling_decay" in="s" window="36" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## 15. set_id 1045 — 1h bar - 2 x Coinbase USD premium + liq x1 + Gate.io funding differential (2026 0.03) and-…
+
+- **Nơi chạy:** BitMeta meta `af-pure-cb-3` (pure alpha), idea4 (select4), set 4
+- **Ngày bắt đầu:** mặc định (2021-01-01) · bar 1h
+- **Tham số của set:** `{"s.in": "CQF,W", "sd.window": "36"}`
+- **Câu mô tả (idea sentence):** Coinbase buyers paying above the Binance perpetual lead the price; a Gate.io funding rate above Binance's and a long side resting on a few large top traders mark crowds that get faded; combine them with the liquidation reversal.
+- **Corr pool:** 0.36
+
+| | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.91 | 0.1 | 33.32 | 148.93 | 25.65 | 6.02 | 52 | 53 |
+| semiOS | 3.25 | 0.17 | 24.7 | 138.24 | 5.03 | 4.89 | 128 | 126 |
+| Total | 2.1 | 0.11 | 30.33 | 145.37 | 25.65 | 5.62 | 77 | 77 |
+
+| năm | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| sharpe | 1.34 | 5.73 | 0.57 | 1.53 | 3.06 | 3.25 |
+| ir | 0.07 | 0.3 | 0.03 | 0.08 | 0.16 | 0.17 |
+
+XML của đúng set này (`<Nodes>` dán vào ô idea của meta pure alpha):
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="load_data_resample" in="coinbase_spot_usd_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="cu"/>
+  <Node type="div" in="cu,px" out="cr"/>
+  <Node type="rolling_mean" in="cr" window="6" out="cm"/>
+  <Node type="rolling_zscore" in="cm" window="168" out="zc"/>
+  <Node type="universe" in="zc" universeId="MinCap20MVol2M_NF10" out="zcu"/>
+  <Node type="csznormalize" in="zcu" out="Cc"/>
+  <Node type="fillna" in="Cc" value="0" out="C"/>
+  <Node type="add" in="C,C" out="C2"/>
+  <Node type="load_data_resample" in="gateio_usdm_usdt.funding_rate_stats.mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="fo"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt.funding_rate_stats.mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="fb"/>
+  <Node type="flip" in="fb" out="fbN"/>
+  <Node type="add" in="fo,fbN" out="fd"/>
+  <Node type="rolling_mean" in="fd" window="24" out="fm"/>
+  <Node type="rolling_zscore" in="fm" window="168" out="zf"/>
+  <Node type="universe" in="zf" universeId="MinCap20MVol2M_NF10" out="zfu"/>
+  <Node type="csznormalize" in="zfu" out="Cf"/>
+  <Node type="fillna" in="Cf" value="0" out="F"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt.top_long_short_position.long_short_ratio_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="tp"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt.top_long_short_account.long_short_ratio_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="ta"/>
+  <Node type="div" in="tp,ta" out="wr"/>
+  <Node type="rolling_mean" in="wr" window="6" out="wm"/>
+  <Node type="rolling_zscore" in="wm" window="168" out="zw"/>
+  <Node type="universe" in="zw" universeId="MinCap20MVol2M_NF10" out="zwu"/>
+  <Node type="csznormalize" in="zwu" out="Cw"/>
+  <Node type="flip" in="Cw" out="CwN"/>
+  <Node type="fillna" in="CwN" value="0" out="W"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="C2,Q" out="CQ"/>
+  <Node type="add" in="CQ,F" out="CQF"/>
+  <Node type="add" in="CQF,W" out="s"/>
+  <Node type="rolling_decay" in="s" window="36" out="sd"/>
   <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
   <Node type="csznormalize" in="Su" out="alpha"/>
 </Nodes>
