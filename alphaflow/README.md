@@ -20,7 +20,7 @@ Start Claude Code in this folder and run `/loop /alpha-iterate`. Each round runs
 - checks the stop rules and sends Telegram.
 
 Claude adds new structural ideas when a near miss needs a different signal (e.g. correlation too high).
-The loop stops at the first limit in `config.yaml` → `campaign`: 5 distinct alphas, 6 h, 40 jobs, or 5 rounds without progress.
+The loop stops at the first limit in `config.yaml` → `campaign`: 5 distinct alphas, 6 h, or the job budget. After 5 rounds without progress it does not stop: Claude decides to keep developing the current direction (`campaign decide continue`) or to drop it and try another (`campaign decide pivot`); the choice and reason are sent to Telegram and kept in `campaign status`.
 
 **When a campaign stops**, `reports/final_alphas.md` is written automatically: every finished (distinct, passing) alpha with metrics, pairwise correlation and ready-to-run XML. A dated copy is kept too. Run `alphaflow final` to rebuild it at any time.
 

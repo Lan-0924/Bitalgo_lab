@@ -13,6 +13,10 @@ campaign:
   max_hours: 6
   max_jobs: 100                 # 60 -> 100 on user request 2026-11-29 22:45 (same as alphaflow; read live by campaign step)
   max_rounds_without_progress: 5
+  # what happens after that many result rounds with no progress (2026-11-30, user): "decide" = no stop; Claude
+  # chooses with `campaign decide continue|pivot` to keep developing the direction or drop it for another.
+  # "stop" = the old rule (campaign ends).
+  on_no_progress: decide
   distinct_corr_max: 0.7        # a candidate counts as new only if its daily pnl corr with earlier pure candidates is below this
   auto_mutations_per_round: 2
   max_auto_per_lineage: 4

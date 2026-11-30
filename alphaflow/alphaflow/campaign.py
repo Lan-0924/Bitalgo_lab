@@ -4,6 +4,9 @@
   1. pipeline pass (collect results, launch queued ideas while the job budget lasts)
   2. auto-mutate the best near-miss sets (mutate.py), launch them
   3. update progress, check stop conditions, notify Telegram on new candidates / stop
+  4. after `max_rounds_without_progress` result rounds with no progress the campaign does not stop
+     (`on_no_progress: decide`): it raises a decision point, and Claude chooses with `campaign decide`
+     to keep developing the stalled direction or to drop it (its lineages are no longer refined) and try another.
 It returns a JSON-able summary that tells Claude what to do next (incl. near misses that need a
 structural change, which the code does not attempt).
 """
@@ -45,6 +48,90 @@ def start(w, templates: list[str] | None = None) -> dict:
     return {"campaign": cid, "already_active": False, "template_prefixes": snap["template_prefixes"]}
 
 
+def _hit(value, limit) -> bool:
+    """A limit of None switches that rule off."""
+    return limit is not None and value >= limit
+
+
+def _abandoned_roots(w) -> set[int]:
+    """Lineage roots dropped by `campaign decide pivot` in the active campaign: never refined again."""
+    c = w.store.active_campaign()
+    return set(json.loads(c["config"] or "{}").get("abandoned_roots") or []) if c else set()
+
+
+def stall_directions(w, snap: dict) -> list[dict]:
+    """The direction(s) the current no-progress streak was spent on: lineages of the ideas that finished
+    during the streak, best first."""
+    groups: dict[int, list[int]] = {}
+    for iid in snap.get("streak_ideas") or []:
+        groups.setdefault(_lineage_root(w, iid), []).append(iid)
+    out = []
+    for root, ids in groups.items():
+        r = w.store.db.execute("SELECT title, meta FROM ideas WHERE id=?", [root]).fetchone()
+        scores = [s for s in (_best_score(w, i) for i in ids) if s is not None]
+        out.append({"root_id": root, "title": r["title"] if r else None, "meta": r["meta"] if r else None,
+                    "streak_ideas": ids, "best_score_in_streak": min(scores) if scores else None})
+    return sorted(out, key=lambda d: (d["best_score_in_streak"] is None, d["best_score_in_streak"] or 0))
+
+
+def track_stall(snap: dict, finished: list[int], progressed: bool) -> None:
+    """Keep the ideas of the current no-progress streak; progress ends the streak and any pending decision."""
+    if progressed:
+        snap["streak_ideas"] = []
+        snap["decision_pending"] = False
+    elif finished:
+        snap["streak_ideas"] = [*(snap.get("streak_ideas") or []), *finished]
+
+
+def no_progress_rule(w, cid: int, snap: dict, cc: dict, rwp: int, label: str) -> str | None:
+    """Apply the no-progress rule. Returns a stop reason only in the old `on_no_progress: stop` mode;
+    otherwise raises (once) a decision point for Claude and returns None."""
+    if not _hit(rwp, cc.get("max_rounds_without_progress", 5)):
+        return None
+    if cc.get("on_no_progress", "decide") == "stop":
+        return f"no progress for {rwp} rounds with results"
+    if not snap.get("decision_pending"):
+        snap["decision_pending"] = True
+        dirs = ", ".join(f"#{d['root_id']} {d['title'] or ''}".strip() for d in stall_directions(w, snap)[:4])
+        notify.send(w.cfg, f"{label}: campaign #{cid}: no progress for {rwp} rounds. Decision point: keep developing "
+                           f"the current direction or drop it for another. Directions: {dirs or 'n/a'}")
+    return None
+
+
+def decide(w, choice: str, reason: str, drop: list[int] | None = None, label: str = "alphaflow") -> dict:
+    """`campaign decide continue|pivot` after a no-progress decision point (also allowed at any time).
+    continue: keep developing the stalled direction; the no-progress count restarts.
+    pivot: drop the direction: its lineages (`drop`, default: every lineage of the streak) are no longer
+    auto-mutated or offered as near misses; Claude writes ideas from a different family next."""
+    c = w.store.active_campaign()
+    if not c:
+        return {"error": "no active campaign"}
+    if choice not in ("continue", "pivot"):
+        return {"error": "choice must be continue or pivot"}
+    if len((reason or "").strip()) < 10:
+        return {"error": "give a reason (>= 10 chars): why this direction is kept or dropped"}
+    snap = json.loads(c["config"] or "{}")
+    dirs = stall_directions(w, snap)
+    dropped: list[int] = []
+    if choice == "pivot":
+        dropped = sorted({_lineage_root(w, i) for i in drop}) if drop else [d["root_id"] for d in dirs]
+        if not dropped:
+            return {"error": "nothing to drop: no lineage in the current streak; pass --drop <idea id>"}
+        snap["abandoned_roots"] = sorted(set(snap.get("abandoned_roots") or []) | set(dropped))
+    snap.setdefault("decisions", []).append({
+        "at": time.strftime("%Y-%m-%d %H:%M"), "round": c["rounds"], "choice": choice, "reason": reason.strip(),
+        "rounds_without_progress": c["rounds_without_progress"], "directions": [d["root_id"] for d in dirs],
+        "dropped": dropped})
+    snap["decision_pending"] = False
+    snap["streak_ideas"] = []
+    w.store.update_campaign(c["id"], rounds_without_progress=0, config=json.dumps(snap))
+    what = ("keep developing the current direction" if choice == "continue"
+            else f"drop lineage(s) {', '.join(map(str, dropped))} and try another direction")
+    notify.send(w.cfg, f"{label}: campaign #{c['id']} decision: {what}. Reason: {reason.strip()}")
+    return {"campaign": c["id"], "choice": choice, "dropped": dropped,
+            "abandoned_roots": snap.get("abandoned_roots") or [], "rounds_without_progress": 0}
+
+
 def _in_focus(template: str | None, focus: list[str] | None) -> bool:
     if not focus:
         return True
@@ -75,6 +162,7 @@ def _near_misses(w, cid: int, limit: int = 8) -> list[dict]:
     cap = _cfg(w).get("max_auto_per_lineage", 4)
     root_count: dict[int, int] = {}
     focus = w.campaign_focus()
+    abandoned = _abandoned_roots(w)
     for r in rows:
         if not _in_focus(r["template"], focus):
             continue
@@ -87,6 +175,8 @@ def _near_misses(w, cid: int, limit: int = 8) -> list[dict]:
             strat = "sweep"
         # skip exhausted work: lineage at its automatic-child cap, or this mutation already made
         root = _lineage_root(w, r["iid"])
+        if root in abandoned:   # direction dropped by `campaign decide pivot`
+            continue
         if root not in root_count:
             root_count[root] = _lineage_auto_count(w, root)
         if strat and (root_count[root] >= cap or _already_mutated(w, r["iid"], r["set_key"], strat)):
@@ -202,7 +292,8 @@ def step(w, bitalgo: bool = True) -> dict:
     budget_left = _jobs_used(w, cid) < cc.get("max_jobs", 40)
 
     w.run_once(bitalgo=bitalgo, launch=budget_left)
-    made = _auto_mutate(w, cid) if budget_left else []
+    # while a keep-or-drop decision is pending, do not spend jobs refining the stalled direction
+    made = _auto_mutate(w, cid) if budget_left and not snap.get("decision_pending") else []
     if made:
         w.ingest_inbox()
         if _jobs_used(w, cid) < cc.get("max_jobs", 40):
@@ -216,14 +307,15 @@ def step(w, bitalgo: bool = True) -> dict:
     done_after = w.store.db.execute("SELECT COUNT(*) FROM ideas WHERE campaign_id=? AND status IN ('done','failed')",
                                     [cid]).fetchone()[0]
     rwp = c["rounds_without_progress"] or 0
+    finished = [r[0] for r in w.store.db.execute(
+        "SELECT id FROM ideas WHERE campaign_id=? AND status IN ('done','failed')", [cid])
+        if r[0] not in done_ids_before]
     if done_after > done_before:   # only rounds that produced results count toward "no progress"
         improved = best is not None and (c["best_score"] is None or best < c["best_score"] - 1e-6)
-        finished = [r[0] for r in w.store.db.execute(
-            "SELECT id FROM ideas WHERE campaign_id=? AND status IN ('done','failed')", [cid])
-            if r[0] not in done_ids_before]
         improved = improved or any(_idea_progress(w, iid) for iid in finished)
         new_cand = any(r["id"] not in snap.get("notified", []) for r in distinct)
         rwp = 0 if (improved or new_cand) else rwp + 1
+        track_stall(snap, finished, improved or new_cand)
     w.store.update_campaign(cid, rounds=(c["rounds"] or 0) + 1, rounds_without_progress=rwp,
                             best_score=best if best is not None else c["best_score"])
 
@@ -250,8 +342,9 @@ def step(w, bitalgo: bool = True) -> dict:
         reason = f"time budget reached ({hours:.1f} h)"
     elif used >= cc.get("max_jobs", 40) and running == 0:
         reason = f"job budget reached ({used} jobs)"
-    elif rwp >= cc.get("max_rounds_without_progress", 5):
-        reason = f"no progress for {rwp} rounds with results"
+    else:
+        reason = no_progress_rule(w, cid, snap, cc, rwp, "alphaflow")
+    w.store.update_campaign(cid, config=json.dumps(snap))
     write_reports(w.store, resolve(w.cfg, w.cfg["reports_dir"]))
     final_path = None
     if reason:
@@ -269,6 +362,9 @@ def step(w, bitalgo: bool = True) -> dict:
         "campaign": cid, "template_prefixes": snap.get("template_prefixes"), "stop": bool(reason), "stop_reason": reason, "final_alphas_file": final_path,
         "hours": round(hours, 2), "jobs_used": used, "jobs_max": cc.get("max_jobs"),
         "in_flight": running, "rounds": (c["rounds"] or 0) + 1, "rounds_without_progress": rwp,
+        "decision_needed": bool(snap.get("decision_pending")) and not reason,
+        "stall_directions": stall_directions(w, snap) if snap.get("decision_pending") and not reason else [],
+        "abandoned_roots": snap.get("abandoned_roots") or [],
         "distinct_candidates": [{"set_id": r["id"], "meta": r["meta"], "idea": r["remote_id"], "set": r["set_key"],
                                  "corr_pool": r["corr_pool"]} for r in distinct],
         "target": cc.get("target_candidates"), "best_score": best,
@@ -298,4 +394,7 @@ def status(w) -> dict:
             "hours": round(((c["ended_at"] or time.time()) - c["started_at"]) / 3600, 2),
             "jobs_used": _jobs_used(w, c["id"]), "rounds": c["rounds"],
             "rounds_without_progress": c["rounds_without_progress"], "best_score": c["best_score"],
+            "decision_pending": bool(json.loads(c["config"] or "{}").get("decision_pending")),
+            "abandoned_roots": json.loads(c["config"] or "{}").get("abandoned_roots") or [],
+            "decisions": json.loads(c["config"] or "{}").get("decisions") or [],
             "distinct_candidates": len(_campaign_sets(w, c["id"], "s.candidate=1 AND s.distinct_ok=1"))}

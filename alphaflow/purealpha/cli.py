@@ -9,6 +9,7 @@
   python -m purealpha.cli import <meta> <ideaN|selectN>    evaluate a pure alpha made on the web (read-only)
   python -m purealpha.cli campaign start|step|status|stop  search until the target or a budget is reached
   python -m purealpha.cli campaign set k=v ...            limits for the active campaign only (v=none: rule off)
+  python -m purealpha.cli campaign decide continue|pivot --reason "..." [--drop ID ...]  no-progress decision point
   python -m purealpha.cli final                            reports/pure/final_pure_alphas.md
 
 Submitting is not part of this tool: submit a candidate on the BitMeta web page.
@@ -41,8 +42,12 @@ def main(argv=None) -> int:
     ds = sub.add_parser("datasets"); ds.add_argument("--group"); ds.add_argument("--grep")
     q = sub.add_parser("requeue"); q.add_argument("idea_id", type=int)
     im = sub.add_parser("import"); im.add_argument("meta"); im.add_argument("idea")
-    cp = sub.add_parser("campaign"); cp.add_argument("action", choices=["start", "step", "status", "stop", "set"])
-    cp.add_argument("pairs", nargs="*", help="set only: key=value overrides for the active campaign (value none = rule off)")
+    cp = sub.add_parser("campaign"); cp.add_argument("action", choices=["start", "step", "status", "stop", "set", "decide"])
+    cp.add_argument("pairs", nargs="*", help="set: key=value overrides for the active campaign (value none = rule off); "
+                                             "decide: continue|pivot")
+    cp.add_argument("--reason", help="decide only: why the direction is kept or dropped")
+    cp.add_argument("--drop", type=int, nargs="*", help="decide pivot only: idea ids whose lineages are dropped "
+                                                         "(default: every lineage of the no-progress streak)")
     sub.add_parser("final")
     args = ap.parse_args(argv)
 
@@ -132,6 +137,10 @@ def main(argv=None) -> int:
         from . import campaign
         if args.action == "set":
             print(json.dumps(campaign.set_overrides(w, args.pairs), indent=1))
+            return 0
+        if args.action == "decide":
+            choice = args.pairs[0] if args.pairs else ""
+            print(json.dumps(campaign.decide(w, choice, args.reason or "", args.drop), indent=1, ensure_ascii=False))
             return 0
         fn = {"start": campaign.start, "step": campaign.step, "status": campaign.status, "stop": campaign.stop}[args.action]
         print(json.dumps(fn(w), indent=1, ensure_ascii=False, default=str))

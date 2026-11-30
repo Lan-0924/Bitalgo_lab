@@ -12,6 +12,10 @@ campaign:
   max_hours: 6
   max_jobs: 100                 # ideas launched (one job each); 40 -> 80 on user request 2026-11-28 18:25, 80 -> 100 on 2026-11-29 17:35 (campaign 5, ethereum)
   max_rounds_without_progress: 5
+  # what happens after that many result rounds with no progress (2026-11-30, user): "decide" = no stop; Claude
+  # chooses with `campaign decide continue|pivot` to keep developing the direction or drop it for another.
+  # "stop" = the old rule (campaign ends).
+  on_no_progress: decide
   distinct_corr_max: 0.7        # a candidate counts as new only if its corr with earlier candidates is below this
   auto_mutations_per_round: 2   # near-miss sets the code mutates each round (Claude adds structural ideas)
   max_auto_per_lineage: 4       # stop auto-mutating a lineage after this many children (plateau)

@@ -1,5 +1,6 @@
 """Pure-alpha search campaign. Same round as alphaflow's campaign (collect, launch, auto-mutate near misses,
-progress, stop rules), using alphaflow's helpers, with purealpha's own messages and final file."""
+progress, stop rules, no-progress decision point), using alphaflow's helpers, with purealpha's own messages
+and final file."""
 from __future__ import annotations
 
 import json
@@ -48,8 +49,12 @@ def set_overrides(w, pairs: list[str]) -> dict:
     return {"campaign": c["id"], "overrides": ov}
 
 
-def _hit(value, limit) -> bool:
-    return limit is not None and value >= limit
+_hit = af._hit
+
+
+def decide(w, choice: str, reason: str, drop: list[int] | None = None) -> dict:
+    """Keep developing the stalled direction (continue) or drop it and try another (pivot)."""
+    return af.decide(w, choice, reason, drop, label="purealpha")
 
 
 def step(w) -> dict:
@@ -65,7 +70,8 @@ def step(w) -> dict:
     budget_left = max_jobs is None or af._jobs_used(w, cid) < max_jobs
 
     w.run_once(launch=budget_left)
-    made = af._auto_mutate(w, cid) if budget_left else []
+    # while a keep-or-drop decision is pending, do not spend jobs refining the stalled direction
+    made = af._auto_mutate(w, cid) if budget_left and not snap.get("decision_pending") else []
     if made:
         w.ingest_inbox()
         if max_jobs is None or af._jobs_used(w, cid) < max_jobs:
@@ -83,6 +89,7 @@ def step(w) -> dict:
         improved = improved or any(af._idea_progress(w, iid) for iid in finished)
         new_cand = any(r["id"] not in snap.get("notified", []) for r in distinct)
         rwp = 0 if (improved or new_cand) else rwp + 1
+        af.track_stall(snap, finished, improved or new_cand)
     w.store.update_campaign(cid, rounds=(c["rounds"] or 0) + 1, rounds_without_progress=rwp,
                             best_score=best if best is not None else c["best_score"])
 
@@ -107,8 +114,9 @@ def step(w) -> dict:
         reason = f"time budget reached ({hours:.1f} h)"
     elif _hit(used, max_jobs) and running == 0:
         reason = f"job budget reached ({used} jobs)"
-    elif _hit(rwp, cc.get("max_rounds_without_progress", 5)):
-        reason = f"no progress for {rwp} rounds with results"
+    else:
+        reason = af.no_progress_rule(w, cid, snap, cc, rwp, "purealpha")
+    w.store.update_campaign(cid, config=json.dumps(snap))
     write_reports(w.store, resolve(w.cfg, w.cfg["reports_dir"]))
     final_path = None
     if reason:
@@ -122,6 +130,9 @@ def step(w) -> dict:
         "campaign": cid, "stop": bool(reason), "stop_reason": reason, "final_alphas_file": final_path,
         "hours": round(hours, 2), "jobs_used": used, "jobs_max": max_jobs, "overrides": snap.get("overrides"), "in_flight": running,
         "rounds": (c["rounds"] or 0) + 1, "rounds_without_progress": rwp,
+        "decision_needed": bool(snap.get("decision_pending")) and not reason,
+        "stall_directions": af.stall_directions(w, snap) if snap.get("decision_pending") and not reason else [],
+        "abandoned_roots": snap.get("abandoned_roots") or [],
         "distinct_candidates": [{"set_id": r["id"], "meta": r["meta"], "idea": r["remote_id"], "set": r["set_key"],
                                  "corr_pool": r["corr_pool"]} for r in distinct],
         "target": cc.get("target_candidates"), "best_score": best, "auto_mutations_queued": made,

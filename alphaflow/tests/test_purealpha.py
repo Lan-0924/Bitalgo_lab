@@ -90,3 +90,38 @@ def test_client_never_submits():
     c = PureBitMetaClient.__new__(PureBitMetaClient)
     with pytest.raises(PermissionError):
         c.submit("af-pure-x", "select1", 0)
+
+
+def test_no_progress_decision_point(worker, monkeypatch):
+    """5 flat rounds no longer stop the campaign: they raise a keep-or-drop decision (alphaflow + purealpha)."""
+    from alphaflow import campaign as af
+    from purealpha import campaign as pc
+    sent = []
+    monkeypatch.setattr(af.notify, "send", lambda cfg, msg: sent.append(msg))
+    db = worker.store.db
+    cid = worker.store.start_campaign({"max_rounds_without_progress": 5})
+    for iid, parent, title in ((1, None, "funding"), (2, 1, "funding sweep"), (3, None, "basis")):
+        db.execute("INSERT INTO ideas (id, platform, meta, title, xml, xml_hash, status, parent_id, campaign_id) "
+                   "VALUES (?, 'bitmeta', 'af-pure-t', ?, 'x', ?, 'done', ?, ?)", [iid, title, f"h{iid}", parent, cid])
+    db.commit()
+    snap = {"streak_ideas": []}
+    af.track_stall(snap, [2, 3], progressed=False)
+    assert {d["root_id"] for d in af.stall_directions(worker, snap)} == {1, 3}
+
+    cc = {"max_rounds_without_progress": 5}
+    assert af.no_progress_rule(worker, cid, snap, cc, 4, "purealpha") is None and not snap.get("decision_pending")
+    assert af.no_progress_rule(worker, cid, snap, cc, 5, "purealpha") is None and snap["decision_pending"]
+    af.no_progress_rule(worker, cid, snap, cc, 6, "purealpha")
+    assert len(sent) == 1                                   # notified once per decision point
+    assert af.no_progress_rule(worker, cid, {}, {**cc, "on_no_progress": "stop"}, 5, "x").startswith("no progress")
+    assert af.no_progress_rule(worker, cid, {}, {"max_rounds_without_progress": None}, 99, "x") is None
+
+    worker.store.update_campaign(cid, rounds_without_progress=5, config=json.dumps(snap))
+    assert "error" in pc.decide(worker, "continue", "short")    # a reason is required
+    out = pc.decide(worker, "pivot", "funding lineage flat for 5 rounds", drop=[2])
+    assert out["dropped"] == [1] and af._abandoned_roots(worker) == {1}
+    c = worker.store.active_campaign()
+    s = json.loads(c["config"])
+    assert c["rounds_without_progress"] == 0 and not s["decision_pending"] and s["decisions"][0]["choice"] == "pivot"
+    af.track_stall(s, [], progressed=True)
+    assert s["streak_ideas"] == []

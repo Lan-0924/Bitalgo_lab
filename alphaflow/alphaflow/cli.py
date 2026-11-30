@@ -8,6 +8,7 @@
   alphaflow requeue <idea_id>                              run a failed idea again
   alphaflow import <meta> <ideaN|selectN>                  pull an idea made on the web into the local store (read-only)
   alphaflow campaign start|step|status|stop [--no-bitalgo] search until the target or a budget is reached
+  alphaflow campaign decide continue|pivot --reason "..." [--drop ID ...]  answer a no-progress decision point
   alphaflow notify-test                                    send a Telegram test message
   alphaflow final                                          write reports/final_alphas.md (all finished alphas)
   alphaflow approve <set_id>                               the ONLY submit path; asks for confirmation
@@ -38,7 +39,11 @@ def main(argv=None) -> int:
     a = sub.add_parser("approve"); a.add_argument("set_id", type=int)
     q = sub.add_parser("requeue"); q.add_argument("idea_id", type=int)
     im = sub.add_parser("import"); im.add_argument("meta"); im.add_argument("idea", help="selectN or ideaN")
-    cp = sub.add_parser("campaign"); cp.add_argument("action", choices=["start", "step", "status", "stop"])
+    cp = sub.add_parser("campaign"); cp.add_argument("action", choices=["start", "step", "status", "stop", "decide"])
+    cp.add_argument("choice", nargs="?", choices=["continue", "pivot"], help="decide only")
+    cp.add_argument("--reason", help="decide only: why the direction is kept or dropped")
+    cp.add_argument("--drop", type=int, nargs="*", help="decide pivot only: idea ids whose lineages are dropped "
+                                                         "(default: every lineage of the no-progress streak)")
     cp.add_argument("--no-bitalgo", action="store_true")
     cp.add_argument("--templates", help="start only: comma list of template prefixes to limit the campaign to, e.g. ethereum-")
     sub.add_parser("notify-test")
@@ -94,7 +99,8 @@ def main(argv=None) -> int:
     if args.cmd == "campaign":
         from . import campaign
         fn = {"start": lambda: campaign.start(w, [t.strip() for t in (args.templates or "").split(",") if t.strip()]), "step": lambda: campaign.step(w, bitalgo=not args.no_bitalgo),
-              "status": lambda: campaign.status(w), "stop": lambda: campaign.stop(w)}[args.action]
+              "status": lambda: campaign.status(w), "stop": lambda: campaign.stop(w),
+              "decide": lambda: campaign.decide(w, args.choice or "", args.reason or "", args.drop)}[args.action]
         print(json.dumps(fn(), indent=1, ensure_ascii=False, default=str))
         return 0
 

@@ -21,10 +21,22 @@ Round:
    - checks the stop conditions and sends Telegram.
 
    Read its JSON.
-3. If `"stop": true`: the step has already written `reports/final_alphas.md` (all finished alphas, plus a dated copy). Run `report`, give a short summary (stop reason, distinct candidates with set_id, jobs, hours, path of the final file), and **end the loop** (ScheduleWakeup with stop). Stop here.
-4. Otherwise write 1–3 NEW structural ideas to `inbox/` when either:
+3. If `"stop": true` (target, hours or job budget): the step has already written `reports/final_alphas.md` (all finished alphas, plus a dated copy). Run `report`, give a short summary (stop reason, distinct candidates with set_id, jobs, hours, path of the final file), and **end the loop** (ScheduleWakeup with stop). Stop here.
+4. If `"decision_needed": true` (`max_rounds_without_progress` result rounds without progress; the campaign does NOT stop): decide now,
+   before writing ideas. `stall_directions` lists the lineages the streak was spent on (root idea, title, best score).
+   - **continue**: the direction still has a concrete untried lever (a different leg, sign, normalisation, data
+     field) and its best score is close (≲ 0.5) or still falling over the streak. Run
+     `campaign decide continue --reason "<what will be tried next>"`, then write ideas that use that lever.
+   - **pivot**: the streak only re-tuned windows/params, the best score is stuck or far, or pool corr keeps it out.
+     Run `campaign decide pivot --reason "<why it is dropped>"` (add `--drop <idea id> …` to drop only some
+     lineages). Dropped lineages are no longer auto-mutated or listed as near misses. Then write ideas from a
+     *different family*; do not rework a dropped lineage with `parent_id`.
+   Either way add a dated bullet to `knowledge/lessons.md` with the choice and the reason. While the decision is pending the
+   step does not auto-mutate.
+5. Otherwise write 1–3 NEW structural ideas to `inbox/` when either:
    - `needs_claude` is non-empty (pool corr too high, or sign/IS problems that a window change cannot fix), or
-   - fewer than 2 ideas are in flight.
+   - fewer than 2 ideas are in flight, or
+   - you just answered a decision point (step 4).
 
    File format: `YYYYMMDD-HHMM-<slug>.yaml` with
    `platform, meta (af-…), template, title, sentence (≥ 20 chars), start_date (null or YYYYMMDD), sim_interval: 3600000, xml`.
@@ -35,6 +47,6 @@ Round:
    - Weak 2025/2026 IR: add a leg that is strong in semiOS (see `lessons.md`).
    - Combine legs that are weak alone but different.
    - Feature names and parameters are in `knowledge/bitmeta/templates/*.json`; XML rules are in `knowledge/lessons.md`.
-5. Run `run --once` to launch them.
-6. Add 1–3 dated bullets to `knowledge/lessons.md` when the round taught something new.
-7. Pace the loop on what is in flight: about 4–6 minutes while BitMeta jobs run; longer if `in_flight` is 0 and nothing was queued.
+6. Run `run --once` to launch them.
+7. Add 1–3 dated bullets to `knowledge/lessons.md` when the round taught something new.
+8. Pace the loop on what is in flight: about 4–6 minutes while BitMeta jobs run; longer if `in_flight` is 0 and nothing was queued.

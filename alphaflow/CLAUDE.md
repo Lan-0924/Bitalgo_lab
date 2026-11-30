@@ -20,7 +20,7 @@ Run everything from this folder with the venv interpreter (Python 3.12):
 .venv\Scripts\python -m alphaflow.cli status [--json] | report | templates | sync-docs | requeue <idea_id>
 ```
 `/alpha-iterate` (in `.claude/commands/`) is one campaign round, meant to run under `/loop /alpha-iterate`.
-Campaign CLI: `campaign start [--templates ethereum-] | step [--no-bitalgo] | status | stop`, `final`, `notify-test`, `import <meta> <ideaN>`.
+Campaign CLI: `campaign start [--templates ethereum-] | step [--no-bitalgo] | status | stop | decide continue|pivot --reason "…" [--drop ID …]`, `final`, `notify-test`, `import <meta> <ideaN>`.
 `--templates` focuses a campaign on template prefixes: only those ideas are accepted, only their near misses are auto-mutated, and the prefixes are exempt from `excluded_template_prefixes` for that campaign.
 
 ## Hard rules
@@ -48,7 +48,8 @@ Campaign CLI: `campaign start [--templates ethereum-] | step [--no-bitalgo] | st
 - `campaign.step` is one round:
   1. `run_once`. Launching is blocked once `campaign.max_jobs` ideas have launched.
   2. `_auto_mutate` picks the lowest-`score` near misses from the whole history and writes children to `inbox/`.
-  3. Progress is updated, Telegram is sent for new candidates, then the stop rules are checked: target distinct candidates, max hours, job budget, or N result-producing rounds without progress.
+  3. Progress is updated, Telegram is sent for new candidates, then the stop rules are checked: target distinct candidates, max hours, job budget.
+  3b. N result-producing rounds without progress (`max_rounds_without_progress`) do **not** stop the campaign (`on_no_progress: decide`; `stop` restores the old rule). The step sets `decision_needed` and lists `stall_directions` (lineages of the ideas finished during the streak, tracked in the campaign config as `streak_ideas`). Claude answers with `campaign decide continue` (keep developing; counter restarts) or `campaign decide pivot` (lineage roots go to `abandoned_roots`, which `_near_misses`/`_auto_mutate` skip). Auto-mutation pauses while a decision is pending. Decisions are kept in the campaign config (`decisions`) and shown by `campaign status`. purealpha uses the same helpers (`af.track_stall`, `af.no_progress_rule`, `af.decide`).
   4. It returns JSON. `needs_claude` lists near misses that a window change cannot fix, e.g. pool corr.
 - **Near-miss score** (`scoring.gaps`): a sum of normalised shortfalls against each criterion. 0 means everything measured passes. When the rounded IR sits exactly on the threshold, the curve IR estimate is used instead.
 - **Mutations** (`mutate.py`):
