@@ -1,0 +1,216 @@
+# Pure-alpha lessons (BitMeta combiner "alpha")
+
+## Platform
+- 2026-11-29: a pure-alpha meta is created with `copyFrom: "Cosmos"` + `combiner: "alpha"`; it opens with a starter
+  select1 (close_5m pct_change reversal, 4 sets). Window 2021-01-01 → 2026-06-01, IS ends 2024-12-31, bar 1h.
+- Submit bar: IS/semiOS sharpe ≥ 0, Total IR ≥ 0.10, sharpe×mrgn ≥ 8, pool corr < 0.66. Production re-runs it.
+- 2026-11-29 smoke test (idea 1, `af-pure-funding-1`): flip(rank(Binance funding mean 24|72h)) → sharpe ≈ 0
+  (IR 0.01 / 0.00), ~75 coins a side, yet **pool corr 0.57** (alpha7002) — plain funding is already in the pure pool.
+  Corr, portfolio (yearly rows 2021–2026 + IS/semiOS rows) and sets endpoints all work on pure metas; the corr
+  response carries `limit: 0.66`.
+
+## Campaign pure #1 (2026-11-29 21:55)
+- 22:01 round 1: OI vs price (idea 2), top trader vs crowd long/short (3), perp taker-buy share (4) all ≈ 0
+  (IR ≤ 0.04) and **mrgn tiny (0.03–0.5)**: hourly-recomputed signals turn over too fast for sharpe×mrgn ≥ 8.
+  Liquidation imbalance reversal (5, flipped) best: IR 0.05–0.07 but the book thins to 2–6 coins a side at
+  24–72h windows (most coins have no liquidation most hours). Next: slow signals with decay (low vol, basis change,
+  volume surge × return).
+- 22:07 round 2: **basis-change reversal** (idea 8: flip(rank(decay12(Δ24h of 6h-mean basis_bps)))) sharpe 1.72, IR 0.09,
+  IS 2.1 but semiOS ≈ 0, mrgn 2.1–2.5, 73 coins a side. **Volume surge × day return, reversal** (idea 9) sharpe 1.15,
+  IR 0.06, semiOS 0.76. Low realised vol (idea 7, rolling_std works) ≈ 0 either sign. Liquidation lineage stays at
+  IR ≤ 0.07 with 1–3 coins a side. Ideas 12 (basis + volume-surge mix ± funding change) and 13 (perp vs OKX spot gap z).
+- 22:14 round 3: IR 0.10 reached three ways — perp-over-OKX-spot gap z168 reversal (set 76: sharpe 1.91, IS 2.1 /
+  semiOS 1.15, 46 coins a side), basis Δ + volume-surge mix (72), basis Δ with decay 24 (67) — but all stop at
+  **sharpe×mrgn 3.6–6.7** (mrgn ~2–3.5 at 1h). 2025 IR is also weak (0.02–0.05). Funding-change leg hurts.
+  Next: same legs on 4h and 1d bars (simInterval), which cut turnover.
+- 22:21 round 4: **longer bars fix the margin.** perp-over-OKX-spot gap z reversal on a 4h bar (idea 16 set 1 = 87:
+  z 42 bars, decay 6): sharpe 2.1, IR 0.11, IS 2.29 / semiOS 0.96, 2025/2026 IR pass, but sharpe×mrgn 5.27 (mrgn 2.5).
+  On a 1d bar (idea 17 set 0 = 92: gap z 7 d + basis Δ1d, decay 2): mrgn 5.6, sharpe×mrgn 8.5 passes, IR 0.08.
+  Adding the volume-surge leg hurts on 4h. Idea 20: gaps against several spot venues summed (OKX, WhiteBIT, LBank).
+- 22:27 round 5: the gap family plateaus — 4h decay 12|18 drops IR to 0.06–0.08; 1d sweep (idea 19) IR 0.06–0.08 with
+  mrgn 4.3–6; summing OKX + WhiteBIT + LBank gaps (idea 20) loses coins (33–41 a side) and IR (≤ 0.09).
+  On a 1d bar a load_data_resample of a _5m flow (volume, liquidations) reads only the last 5-minute value: use state
+  variables (price, OI, ratios, market cap) or daily datasets on 1d bars. Ideas 23–26: turnover, momentum skipping
+  the last day, top-vs-crowd and OI-vs-price, all on 1d.
+- 22:34 round 6: MarketCap is a *daily* dataset (interval 86400000, to 2026-04-30): read with intervalTime="86400000"
+  window="1"; with the 5m settings every set came back without rows (idea 23). Basis + volume-surge mix sweep
+  (idea 21): IR 0.10 at almost every cell (robust) but 2025 IR 0.02 and sharpe×mrgn 4.5–5.3. Momentum 7|28d
+  skipping the last day (24) ≈ 0; top-vs-crowd on 1d (25) negative both signs.
+- 22:38 round 7: turnover read correctly (idea 29) ≈ 0 either sign; OI-vs-price on 1d (26) ≈ 0; CMC volume surge leg
+  hurts the 1d gap+basis mix (30: IR 0.08 → 0.04–0.05). Best so far stays set 87 (4h gap: IR 0.11, sharpe×mrgn 5.3)
+  and set 92/151 (1d gap+basis: IR 0.08, sharpe×mrgn 8.6). After 31 jobs: price/volume/derivatives factors at
+  1h–1d give IR ≤ 0.11 with mrgn ≤ 3 (1h–4h) or IR ≤ 0.08 with mrgn ~5.6 (1d) — no set passes both yet.
+- 22:55 round 9–10: 8h and 12h bars do *not* sit between 4h and 1d: gap+basis IR 0.07–0.08 with mrgn 1.3–3.1 (worse
+  than both). The set-155 recipe on 4h drops to IR 0.06–0.07. The 1d margin (5.6) seems specific to daily
+  rebalancing of the gap+basis book. Trying bsc onchain datasets (IR bar 0.10): DEX net-buy share, receiver growth.
+- 23:01 round 11: news tone (idea 37) IR 0.03 with 21–32 coins a side; bsc DEX net-buy share (40) IR ≤ 0.05 with
+  16–19 coins; bsc receiver growth (41) ≈ 0. Pure alphas cannot use mnp steps (`hold threshold` would cut turnover):
+  the pure combo is a fixed `<Mnp moduleId="mnpSimple"/>`. Next: 1d gap variants (median, + Bybit spot gap).
+- 23:09 round 12: 1d gap+basis plateau — mean vs median gap, z 5|7, decay 2|3 all IR 0.07–0.08 (mrgn 4.7–6.2);
+  adding the Bybit-spot gap (from 2022) cuts IR to 0.03–0.04. Idea 46: 1h mix of the two IR≈0.10 families
+  (gap z168 + basis Δ + volume surge).
+- 23:16 round 13: **1h mix of gap z168 + basis Δ + volume surge** (idea 46) lifts IR to 0.13–0.14 (set 224: sharpe
+  2.67, IS 3.06 / semiOS 0.76, 49 coins a side) — the two families add up — but mrgn falls to 1.7 (sharpe×mrgn
+  4.0–5.0). Testing `resample_type="resample_mean"` window 288 on a 1d bar (idea 47) to average the day instead of
+  reading its last 5 minutes.
+- 23:21 round 14: `resample_type="resample_mean"` window 288 is accepted (the run worked) but makes the 1d gap+basis
+  book worse (IR 0.05–0.06, mrgn 2.3–3.3 vs 0.08 / 5.6 with resample_last_valid).
+- **Campaign pure #1 stopped: no progress for 5 rounds with results — 0 alphas, 46 jobs, 1.45 h.** The binding
+  constraint is sharpe×mrgn ≥ 8: market-data signals that reach IR ≥ 0.10 do so at 1h–4h with mrgn 1.7–2.7
+  (best sharpe×mrgn 5.5: set 155 basis Δ + volume surge, IR 0.11; set 87 4h gap, IR 0.11; set 224 1h
+  gap + basis + volume, IR 0.14 but mrgn 1.7); the only books with mrgn ≥ 5 are 1d gap+basis, capped at IR 0.08.
+  Dead ends: funding level/change, OI vs price (1h, 1d), top trader vs crowd (1h, 1d), taker share, realised vol,
+  momentum, turnover, news tone, bsc DEX net buy, bsc receivers, liquidations (too sparse), 8h/12h bars.
+  Next campaign ideas: pool corr was never measured (no set passed perf) — check it on the near misses first; then
+  look for slower state variables with real cross-sectional spread on 1d (e.g. OI / market cap, funding × basis
+  regimes, supply changes from MarketCap.circulating_supply, mint/burn datasets).
+
+## Campaign pure #2 (2026-11-29 23:30, delta datasets only: *_DeltaAggtrade price gaps)
+- Pool corr of the delta near misses (measured by hand before the start): set 224 (1h gap + basis + volume) 0.42,
+  set 87 (4h OKX gap) 0.52, set 155 (basis + volume, no gap) 0.63 — the gap family has room under the 0.66 bar.
+- Round 1: venue sweep of the set-87 recipe (7 venues), gap-statistic sweep on OKX (median, skew, std, mean_abs,
+  q25, q75; both signs), reversed gap (OKX trades vs Binance perp) and the OKX+Bybit spot vwap gap.
+- 23:30: **set 232** = rank z42(okx_spot_usdt_binance_usdm_usdt.delta_mean, i.e. the gap seen from OKX spot trades),
+  *not* flipped, decay 6, 4h bar: sharpe 2.67, IR 0.14, mrgn 3.32 → **sharpe×mrgn 8.86 passes** (first pure set to),
+  IS 3.06 / semiOS 1.15, 51 coins a side; fails only 2026 IR 0.02 (yearly IR 0.11 / 0.34 / 0.18 / 0.10 / 0.08 / 0.02
+  from 2021: a decaying edge). OKX+Bybit spot vwap gap (233, flipped): IR 0.10, s×m 3.3. Next: 232 + the set-87 leg
+  (strong in 2025–26), and the spot-over-perp gap on KuCoin / Crypto.com.
+- 23:37 round 2: venue sweep (idea 48): only OKX works for the Binance-side gap (IR 0.11); LBank/XT 0.07,
+  WhiteBIT 0.06, BigONE/BTCTurk thin (26–30 coins). Gap statistics (49): median / q25 / q75 ≈ mean (IR 0.10, flipped),
+  skew and std ≈ 0. Sweep of 232 (51): z 28–63 × decay 4–9 all IR 0.11–0.14 — robust — but only decay ≥ 6 gets
+  mrgn > 3 and those lose 2026 IR (0.01–0.02). **KuCoin spot over Binance perp** (53, set 267, from 2022-08):
+  sharpe 2.48, IR 0.13, 78 coins a side, yearly OK, sharpe×mrgn 6.08. Two-sided OKX mix (52): s×m ≤ 6.8.
+  Idea 56: OKX + KuCoin spot-over-perp legs, csznormalize + fillna 0 so a venue's missing coins stay neutral.
+- 23:45 round 3: **correction** — the worker fetches yearly rows only for sets that pass every other check, so a near
+  miss that fails sharpe×mrgn has *untested* 2025/2026 IR (I wrongly called sets 87/267 yearly-OK). Fetched by hand:
+  the whole gap family decays — 2025 IR 0.04–0.09 and 2026 IR −0.01–0.07 everywhere (KuCoin 267: 0.09 / −0.01; OKX
+  Binance-side 256: 0.04 / 0.06; Crypto.com 269: 0.04 / 0.07). OKX + KuCoin fillna mix (56): IR 0.14, mrgn 3.2,
+  s×m ≥ 8 in 4 of 6 sets, but 2026 IR 0.00–0.02. The only leg strong in both years is the **liquidation-imbalance
+  reversal** (set 36: 2025 0.16, 2026 0.11) — sparse alone, so idea 59 adds it as a fillna-0 leg to the gap.
+- 23:53 round 4: **gap + liquidation fillna mix works on the years**: set 291 (OKX-spot gap z42 + flipped
+  liquidation imbalance mean 18 bars, each csznormalize + fillna 0, decay 6, 4h): sharpe 1.91, IR 0.10, IS 2.1 /
+  semiOS 1.34, 82/75 coins, **2025 IR 0.06, 2026 IR 0.10** — only sharpe×mrgn 7.54 < 8. Liq window 6 keeps 2026 weak
+  (0.02); liq ×2 lowers Total IR to 0.07–0.08. Idea 62 sweeps liq window × decay around 291.
+- 00:00 round 5: sweep around 291 (idea 62): **303** (liq 18, decay 8) IR 0.10, mrgn 4.64, s×m 8.86, 2025 IR 0.05 —
+  one yearly point short; **307** (liq 27, decay 10) s×m 8.3, IR 0.09. Longer decay lifts mrgn (3.3 → 4.8) at a small
+  IR cost. Idea 64: add the KuCoin spot gap leg (fillna 0) for 2025.
+- Campaign 2 limits changed by the user (00:00): run the full 6 h, no job cap, no target cap (as many independent
+  alphas as possible), the 5-rounds-without-progress rule off (`campaign set` overrides; Claude decides to refine or
+  switch). Still market data only.
+- 00:06 round 6: **first pure candidate, set 317** (idea 64 set 0, `af-pure-delta-2`): 4h bar, csznormalize+fillna0 legs
+  OKX spot gap z42 + KuCoin spot gap z42 + flipped liquidation imbalance mean 18, decay 8: sharpe 2.1, IR 0.11,
+  mrgn 4.26 (s×m 8.95), IS 2.29 / semiOS 1.34, 2025/2026 IR 0.07 / 0.09, 77 coins a side, **pool corr 0.46**.
+  Neighbours: decay 10 → IR 0.09, liq ×2 → 0.09, liq 27 → 0.10 (robust). The liquidation leg is what holds 2025–26.
+  For independent alphas next: same liquidation stabiliser on other families (basis + volume; other venues' gaps).
+- 00:13 round 7: basis + volume + liquidation on 4h (idea 66) IR 0.06–0.07; Crypto.com + XT gaps + liquidation (67)
+  IR 0.06–0.07. pnl corr with 317: 303/307 0.84/0.75 (same family), KuCoin 267 0.65, OKX-spot 251 0.57,
+  Binance-side OKX 256 0.54, Crypto.com 269 0.21, basis+volume 155 0.13, liquidation 36 0.14. Ideas 70 (256 + liq,
+  longer decay) and 71 (155 + liq on 1h) aim at a second independent alpha.
+- 00:20 round 8: Binance-side OKX gap + liquidation (idea 70, 342) IR 0.09, s×m 7.1; basis + volume + liquidation on
+  **1h** (71, 346) IR 0.10, mrgn 3.5 (the liquidation leg + decay 12 lifts 1h mrgn from ~2.6), s×m 6.7, 2025 IR 0.03.
+  Idea 74: the 1h set-224 recipe (IR 0.14) + liquidation with decay 12–24.
+- 00:26 round 9: **1h gap + basis + volume + liquidation** (idea 74): sets 356/357 (liq 24, decay 12/18) sharpe
+  2.29/2.1, IR 0.12/0.11, mrgn 3.76/4.45 (s×m 8.6/9.3), IS 2.67 — pass everything but **2025 IR 0.04**. Liquidation +
+  long decay turned the IR-0.14 / mrgn-1.7 recipe into a margin-passing one. Idea 76: liq ×2, liq 12|24 for 2025.
+- 00:32 round 10: **second pure candidate, set 374** (idea 76 set 3, `af-pure-liq-3`): 1h bar, csznormalize+fillna0 legs
+  Binance-side OKX gap z168 (flipped) + basis Δ24 (flipped) + volume surge × return (flipped) + 2 × flipped
+  liquidation imbalance mean 12 h, decay 18: sharpe 2.1, IR 0.11, mrgn 4.32 (s×m 9.1), IS 2.48 / semiOS 1.34,
+  2025/2026 IR 0.06 / 0.08, 79/77 coins, **pool corr 0.54, pnl corr 0.32 with 317**. Siblings 377/378 pass too.
+  Liquidation ×2 over 12 h is what lifted 2025 from 0.04 to 0.06.
+- pnl corr map: 342 (4h Binance-side gap + liq) 0.84 with 317 — every 4h OKX gap leg is one family; 374 ≈ the
+  basis+volume family (0.87 with 155, 0.94 with 346/359). Still free: Crypto.com gap (0.21 / 0.10), liquidation
+  alone (0.14 / 0.15), KuCoin vs 374 (0.19). Ideas 77–78: Crypto.com gap + liquidation on 4h and 1h.
+- 00:39 round 11: **third pure candidate, set 390** (idea 78 set 5, `af-pure-cdc-1`): 1h bar, Crypto.com spot over
+  Binance perp z168 + 2 × flipped liquidation imbalance mean 12 h (csznormalize + fillna 0), decay 24: sharpe 1.91,
+  IR 0.10 (curve 0.138), mrgn 4.52 (s×m 8.6), IS 1.72 / semiOS 2.67, yearly IR 0.13 / 0.04 / 0.11 / 0.12 / 0.15 / 0.13,
+  ~75/67 coins, **pool corr 0.24**, pnl corr 0.25 / 0.10 with 317 / 374. Recipe: one gap leg + liquidation ×2 (12 h)
+  on 1h, decay 18–24. On 4h the same pair is weak (IR 0.05). Ideas 79–80: the recipe on KuCoin, XT, LBank.
+- 00:46 round 12: **fourth pure candidate, set 391** (idea 79 set 0): 1h, KuCoin spot over Binance perp z168 +
+  flipped liquidation mean 12 h ×1, decay 18: sharpe 2.48, IR 0.13, IS 2.67 / semiOS 2.67, yearly 0.12 / 0.13 / 0.25 /
+  0.15 / 0.16 / 0.07, pool corr 0.46, pnl corr 0.48 / 0.16 / 0.59 with 317 / 374 / 390. All 4 sets of idea 79 pass.
+  XT Binance-side gap + liq ×2 (396) passes but is 0.76 with 390 — the liquidation ×2 leg ties the 1h alphas;
+  LBank IR 0.08. Ideas 81–82: liquidation ×1 with heavier gap legs (XT/WhiteBIT/BigONE; OKX spot) on 1h.
+- 00:53 round 13: **fifth pure candidate, set 405** (idea 82 set 0, `af-pure-cdc-2`): 1h, OKX spot over Binance perp
+  z168 + flipped liquidation mean 12 h ×1, decay 18: sharpe 2.87, IR 0.15, mrgn 3.35 (s×m 9.6), IS 3.25 / semiOS 2.1,
+  yearly 0.13 / 0.36 / 0.20 / 0.10 / 0.14 / 0.06, pool corr 0.53, pnl corr 0.45–0.58 with the four others.
+  The 1h "one spot-over-perp gap + liquidation" recipe works on OKX, KuCoin and Crypto.com (the venues whose spot
+  leads). Binance-side gaps vs XT (IR 0.12, s×m 6.05), WhiteBIT (0.10, s×m ≤ 3.9), BigONE (0.04) with liq ×1 fail mrgn.
+- 01:01 round 14: **sixth pure candidate, set 411** (idea 83 set 2): 1h, XT Binance-side gap z168 (flipped) ×1 +
+  liquidation ×1 (12 h), **decay 36**: sharpe 2.29, IR 0.12, mrgn 4.04 (s×m 9.25), IS 2.1 / semiOS 3.25, yearly 0.08 /
+  0.20 / 0.13 / 0.08 / 0.16 / 0.19, pool corr 0.41, pnl corr ≤ 0.57 with the others. A longer decay (36) is what
+  lifted the XT leg's margin. OKX+Bybit spot vwap gap + liq (84): passes perf at s×m 7.4 but 0.75–0.76 with 390/405.
+- 01:08 round 15: LBank / WhiteBIT with the 411 recipe (idea 85): IR 0.10 at decay 48 but s×m 6.8–7.1. Binance perp vs
+  Bybit perp gap (86): ≈ 0 either sign (IR ≤ 0.05) — perp-vs-perp carries no edge. Idea 88: LBank + WhiteBIT summed, decay 48|72.
+- 01:15 round 16: buyer share of Binance perp trades + liquidation (idea 89) ≈ 0 either sign — the liquidation leg does
+  not carry IR alone at 1h; the gap legs do. LBank + WhiteBIT (88): s×m 5.6–7.9, no pass. Idea 91: venue activity
+  (delta_count on OKX / KuCoin spot) both signs + liquidation.
+- 01:21 round 17: **venue activity** (delta_count summed 24 h, z168) is a new family: KuCoin spot activity surge
+  *shorted* + liquidation, decay 36 (idea 91, set 454): sharpe 1.72, IR 0.09, mrgn 5.07 (s×m 8.7), 83/79 coins —
+  only IR short; OKX activity weaker (IR ≤ 0.07). Slow OKX spot gap z504|720 (92) loses 2026 (−0.02–0.01).
+  Idea 94: KuCoin + Crypto.com / OKX activity legs together.
+- 01:28 round 18: activity sweep around 454 (idea 93): IR 0.08–0.09 everywhere, semiOS fades with longer decay (0.0–0.96);
+  KuCoin + Crypto.com / OKX activity (94) IR ≤ 0.07. Plateau → idea 97 uses the activity leg as a third leg on the
+  391 (KuCoin gap) and 411 (XT gap) recipes.
+- 01:34 round 19: the activity leg added to the 391 / 411 recipes (idea 97) kills 2026 (IR −0.10 to 0.05) though Total
+  IR rises to 0.12 — activity family dropped. Ideas 99–100: change of the gap (24 h) and basis *level* z168, with liquidation.
+- 01:41 round 20: **seventh pure candidate, set 489** (idea 100 set 0, `af-pure-gap-3`): 1h, basis *level* (6 h mean,
+  z168 against its own week) flipped + liquidation ×1, decay 24: sharpe 2.48, IR 0.13, mrgn 3.91 (s×m 9.7),
+  IS 2.87 / semiOS 1.34, yearly 0.07 / 0.37 / 0.17 / 0.10 / 0.06 / 0.11, pool corr 0.54, pnl corr 0.35–0.61 with the six
+  others. Decay 36 (490) passes too. The 24 h change of the spot gap (99) IR 0.08 with 105 coins a side.
+  Ideas 102–103: the same own-week level recipe on funding and on the top-trader long-short ratio.
+- 01:47 round 21: gap *change* (KuCoin, 24 h, 6 h mean) + liq at decay 72 (set 495): **mrgn 8.03**, 93–99 coins a side, but
+  IR 0.08 — the slowest-trading pure book so far. Funding level z168 + liq (102) IR 0.06; top-trader ratio level (103)
+  negative both signs. Ideas 106–107: gap change summed over venues; basis volatility and OI level vs own week.
+- 01:54 round 22: KuCoin gap-change sweep (104): IR 0.08–0.09 everywhere, **mrgn 10.2–10.4 at decay 108** (90–97 coins) —
+  a very cheap book one IR point short. Summing OKX + KuCoin (+ Crypto.com) changes (106) does not add IR (0.07–0.09).
+  Basis volatility and OI level vs own week + liq (107) ≈ 0. Idea 110: gap change + 489's basis-level leg.
+- 02:01 round 23: gap-change sweeps (108, 109) stay at IR 0.08–0.09 with mrgn up to 11.2 at decay 162 — a plateau.
+  Gap change + basis level + liq (110, set 538) passes perf (IR 0.11, pool 0.64) but is not distinct (≥ 0.7 with 489).
+  Ideas 113–114: Binance spot share of spot+perp volume, and spot taker-buy share, each z168 both signs + liquidation.
+- 02:07 round 24: Binance spot share of spot+perp volume + liq (113) IR ≤ 0.07; spot taker-buy share (114) ≤ 0.04;
+  funding / OI own-week sweeps (111, 112) ≤ 0.08. Ideas 117–118: Coinbase / Bitfinex USD premium over the Binance perp,
+  and cross-venue funding differentials (OKX, Gate.io minus Binance), each + liquidation.
+- 02:14 round 25: **Coinbase USD premium** (coinbase close / Binance perp close, 6 h mean, z168, unflipped) + liq (idea 117,
+  set 580): sharpe 2.48, IR 0.13, IS 2.48 / semiOS 2.87, s×m 9.3 — fails only 2026 IR (−0.01 to −0.04). Bitfinex weaker
+  (IR ≤ 0.09). **Funding differential** OKX minus Binance, flipped, + liq (118, set 589): IR 0.10, mrgn 6.2, robustness
+  untested (auto probe queued). Gate.io differential IR 0.08. Spot-share sweep (116) ≤ 0.08.
+- 02:22 round 26: **eighth pure candidate, set 601** (idea 120 set 0, robust probe of 589, `af-pure-usd-1`): 1h, OKX-minus-
+  Binance funding differential (funding_rate_stats.mean, 16 h mean, z168) **flipped** + liquidation ×1, decay 16:
+  sharpe 2.1, IR 0.11, mrgn 4.78, IS 2.1 / semiOS 2.1, yearly 0.21 / 0.13 / 0.10 / 0.02 / 0.06 / 0.21, **pool corr 0.24**,
+  pnl corr −0.18…0.45 with the others (most independent so far). All 9 probe sets pass.
+- Coinbase premium + funding diff + liq (612) passes but 0.85 with 601; Coinbase + liq ×2 (610) 0.82 with 390; Bitfinex
+  premium sweep (594–600) passes but 0.78 with 390 — liquidation ×2 pulls 1h books toward 390. Ideas 124–125: Coinbase
+  premium + basis level; Gate.io funding differential with longer decay.
+- 02:29 round 27: Coinbase premium + basis level + liq (idea 124, set 628): sharpe 2.87, IR 0.15, mrgn 4.11 (s×m 11.8),
+  IS 3.25 — 2026 IR 0.05, one point short; without liq (626) 2026 0.02. Gate.io funding diff with longer decay
+  (125, 123) IR 0.07–0.08. Spot-share sweep (122) ≤ 0.08. Idea 128: 628 + a quarter-weight 2026 leg (601's funding
+  differential or 411's XT gap).
+- 02:35 round 28: 628 + quarter-weight 2026 leg (idea 128): all 4 sets pass (IR 0.14–0.15, IS 2.87–3.06, pool 0.43–0.54)
+  but pnl corr 0.80 / 0.91 with **489** — the basis-level leg dominates any mix it joins (also 538). Next: Coinbase
+  premium without the basis leg, using the funding differential or XT leg for 2026 instead. Gate.io funding-diff sweep
+  (127) IR ≤ 0.08.
+- 03:13 (resumed after a memory-pressure pause) round 29: sweep of 628 (idea 130): all 9 sets IR 0.14–0.15, IS 3.06–3.25,
+  but 2026 IR 0.02–0.05. Idea 133: Coinbase premium ×2 + liquidation + 601's funding leg or 411's XT leg, no basis leg.
+- 03:20 round 30: **ninth pure candidate, set 667** (idea 133 set 0, `af-pure-usd-2`): 1h, 2 × Coinbase USD premium
+  (coinbase close / Binance perp close, 6 h mean, z168) + liquidation ×1 + OKX-minus-Binance funding differential
+  (flipped), decay 24: sharpe 2.48, IR 0.13, mrgn 5.03, IS 2.48 / semiOS 2.87, yearly 0.18 / 0.26 / 0.10 / 0.06 / 0.16 /
+  0.12, pool corr 0.39, max pnl corr 0.66 (601). The XT leg instead of funding keeps 2026 negative. Bitfinex premium
+  smooth (666) passes but 0.73 with 390. HTX OI share (134) ≤ 0.06. Idea 137: premium on Bitvavo EUR, Bitso USD, Phemex.
+- 03:26 round 31: premium on Bitvavo EUR (IR ≤ 0.04), Bitso USD (0.08, 59–68 coins), Phemex (0.09, s×m ≤ 5.2) + liq
+  (idea 137) — none pass; HTX OI-share and funding/OI own-week sweeps ≤ 0.07. Ideas 139–140: the 601 funding leg (which
+  lifted 667's 2026) added to the KuCoin gap-change and the Phemex premium.
+- 03:33 round 32: **tenth pure candidate, set 709** (idea 139 set 1, `af-pure-usd-4`): 1h, 2 × KuCoin gap change (24 h Δ of
+  the 6 h-mean spot gap) + OKX-minus-Binance funding differential (flipped) + liquidation ×1, decay 72: sharpe 1.91,
+  IR 0.10 (curve 0.131), **mrgn 10.15**, IS 1.91 / semiOS 1.91, yearly 0.25 / 0.08 / 0.01 / 0.05 / 0.07 / 0.19, pool
+  corr 0.28, max pnl corr 0.64 (601). Decay 36 (708) passes but is 0.75 with 601. Phemex premium + funding + liq (140):
+  IR 0.13 but 2025 0.02. The funding leg now sits in 601/667/709 — new mixes should use other stabilisers.
+- 03:39 round 33: LBank gap + KuCoin gap change + liq (141) IR ≤ 0.08; Coinbase premium + gap change + liq IR 0.11–0.12
+  but 2026 IR −0.12/−0.15 (Coinbase premium is strongly negative in 2026; only the funding leg rescued it in 667);
+  spot share + gap change (142) IR ≤ 0.08. Idea 144: funding differential (± basis level) on a 1d bar.
+- 03:45 round 34: longer bars do not help these families — funding diff (± basis level) on 1d (144): IR 0.06–0.07, mrgn
+  6–7; 601 / 489 recipes on 4h + liq (145): IR 0.06–0.08. 1h is the sweet spot for the pure books. Spot-share sweep
+  (143) ≤ 0.08. pnl-corr map of the ten: gap+liq cluster (390/391/405/411/489, 0.35–0.61), funding cluster (601/667/709,
+  0.55–0.66), 374 and 317 apart. Ideas 148–149: average trade size and buyer vwap premium (microstructure) + liq.
+- 03:48 round 35: 1d funding-diff sweep (146) IR ≤ 0.07; 4h basis-level + liq smooth (147) IR 0.09 at decay 12–18, s×m ≤ 6.7.
+  Loop paused again by memory pressure (ideas 148–151 still running on BitMeta).
+- 2026-11-30 07:39 — Campaign #2 stopped by the user (36 rounds, 104 jobs, 537 sets; 10 distinct pure alphas: 317 374 390 391 405 411 489 601 667 709). Last ideas 148–151 all failed: average trade size and buyer-vwap premium on the Binance perp are dead (IR ≤ 0.03); the OI smooth (760/761) stalls at IR 0.06; the 1d basis+liq sweep (762–767) stalls at IR 0.09 with mrgn < 8.

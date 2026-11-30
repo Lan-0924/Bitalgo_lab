@@ -1,0 +1,60 @@
+# purealpha configuration: BitMeta *pure alpha* ideas (combiner "alpha": one formula on market data and
+# datasets, no wallets, no template). Separate from alphaflow: own DB, inbox, reports and metas.
+# Platform rules read from the BitMeta document (Results, corr and Submit), 2026-11-29.
+secrets_dir: "E:/Lam_viec/secrets"      # read at runtime only; never copied
+db_path: "data/purealpha.db"
+inbox_dir: "inbox_pure"
+reports_dir: "reports/pure"
+# Only metas whose name starts with this prefix are created or written to by purealpha.
+meta_prefix: "af-pure-"
+
+campaign:
+  target_candidates: 5
+  max_hours: 6
+  max_jobs: 100                 # 60 -> 100 on user request 2026-11-29 22:45 (same as alphaflow; read live by campaign step)
+  max_rounds_without_progress: 5
+  distinct_corr_max: 0.7        # a candidate counts as new only if its daily pnl corr with earlier pure candidates is below this
+  auto_mutations_per_round: 2
+  max_auto_per_lineage: 4
+  max_score_to_mutate: 1.5
+
+telegram:
+  secret_file: "telegram"       # same bot as alphaflow; skipped if the file is absent
+
+bitmeta:
+  secret_file: "ocmetaweb"
+  base_url: "https://ocmeta.bitalgolabs.com"
+  # The account limit is 5 BitMeta jobs. The count is account-wide (alphaflow's jobs included), so running
+  # alphaflow and purealpha together still leaves one slot free.
+  max_jobs: 4
+  max_sets_per_job: 20
+  poll_seconds: 30
+  corr_wait_seconds: 120
+  allowed_universes: [MinCap20MVol2M_NF10]
+  # A pure alpha that reads an ethereum onchain dataset is held to the ethereum IR bar (conservative: the
+  # document says "Total ir >= 0.19 when the idea reads ethereum"). Matched on the dataname prefix.
+  ethereum_dataset_prefixes: ["EthErc", "erc_ERCNoDot"]
+  criteria:
+    is_sharpe_min: 0.0
+    semios_sharpe_min: 0.0
+    total_ir_min: {default: 0.10, ethereum: 0.19}   # pure alpha: 0.10 since 27/11/2026 (0.075 before)
+    ir_margin: 0.0
+    sharpe_x_mrgn_min: 8.0
+    pool_corr_max: 0.66     # pure alpha is refused from a corr of 0.66 with the submitted pool (mnp ideas: 0.5)
+    min_nlong: 3
+    min_nshort: 3
+    max_maxdd: null
+    yearly_min:             # the user's own rule, kept for pure alphas too
+      "2025": {ir: 0.06}
+      "2026": {ir: 0.06}
+    sentence_min_chars: 20
+    allow_custom_start_date: true
+    robustness: {enabled: true, neighbor_ir_frac: 0.8}
+
+# not used by purealpha; present so alphaflow's Worker base class can be reused unchanged
+bitalgo:
+  secret_file: "bitalgo"
+  base_url: "https://103.154.62.157:8600"
+  cert_file: "certs/bitalgo.pem"
+  cert_sha256: "df1d743c194fce52bb2c7c69be30fb9ccba5fd4fca08e6391307009dbf4659fc"
+  max_jobs: 0

@@ -4,6 +4,8 @@ data/
 reports/*
 !reports/candidates.md
 !reports/final_alphas.md
+!reports/pure/candidates.md
+!reports/pure/final_pure_alphas.md
 inbox/processed/
 inbox/rejected/
 *.db
