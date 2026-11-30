@@ -1,0 +1,540 @@
+# Pure alpha thành phẩm — tổng hợp (2026-11-30 07:39)
+
+Campaign pure #2 đã dừng: stopped by user. Alpha mới trong campaign này: 317, 374, 390, 391, 405, 411, 489, 601, 667, 709.
+
+10 pure alpha khác biệt, đạt đủ tiêu chí trong `purealpha.yaml`. Đã nộp: 0.
+
+Tiêu chí: IS và semiOS sharpe ≥ 0.0 · Total IR ≥ 0.1 (≥ 0.19 khi đọc dataset onchain ethereum) · sharpe×mrgn ≥ 8.0 · corr pool < 0.66 · IR năm 2025 và 2026 ≥ 0.06 · ≥ 3 long và 3 short · các bộ lân cận đạt IR ≥ 80% ngưỡng · universe MinCap20MVol2M_NF10. Hai alpha được coi là khác biệt khi corr PnL theo ngày (từ 2025) < 0.7.
+
+**purealpha không bao giờ nộp.** Nộp trên web BitMeta, đúng meta/idea/set ghi dưới đây. Production chạy lại pure alpha trong simulator của họ: kiểm tra hiệu suất ở đó sau khi nộp.
+
+## Tổng quan
+
+| # | set_id | Alpha | Meta · idea · set | Sharpe | IR | IS / semiOS | IR 2025 / 2026 | maxDD | tvr | coin mỗi phía | corr pool | đã nộp |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 317 | 4h bar - sets 303 and 307 (OKX spot gap + liquidation reversal) + KuCoin spot gap (2025 IR… | `af-pure-delta-2` · idea6 · set 0 | 2.1 | 0.11 | 2.29 / 1.34 | 0.07 / 0.09 | 31.62 | 188.79 | 77/77 | 0.46 | chưa |
+| 2 | 374 | 1h bar - sets 356 and 357 (pass all but 2025 IR 0.04) with the liquidation leg x1|x2 over … | `af-pure-liq-3` · idea6 · set 3 | 2.1 | 0.11 | 2.48 / 1.34 | 0.06 / 0.08 | 22.13 | 271.8 | 79/77 | 0.54 | chưa |
+| 3 | 390 | 1h bar - Crypto.com spot gap z 1 week + liquidation reversal x1|x2 (12 h), csznormalize + … | `af-pure-cdc-1` · idea3 · set 5 | 1.91 | 0.1 | 1.72 / 2.67 | 0.15 / 0.13 | 30.19 | 303.15 | 77/69 | 0.24 | chưa |
+| 4 | 391 | 1h bar - set 390 recipe on KuCoin (spot over Binance perp z 1 week) + liquidation x1|x2 (1… | `af-pure-cdc-1` · idea4 · set 0 | 2.48 | 0.13 | 2.67 / 2.67 | 0.16 / 0.07 | 27.93 | 416.97 | 84/72 | 0.46 | chưa |
+| 5 | 405 | 1h bar - OKX spot over Binance perp (set 232 leg, z 1 week) x1|x2 + liquidation x1 (12 h),… | `af-pure-cdc-2` · idea3 · set 0 | 2.87 | 0.15 | 3.25 / 2.1 | 0.14 / 0.06 | 23.43 | 387.49 | 87/71 | 0.53 | chưa |
+| 6 | 411 | 1h bar - XT Binance-side gap (set 400, IR 0.12, s×m 6.05) x1|x2 + liquidation x1, longer d… | `af-pure-cdc-2` · idea4 · set 2 | 2.29 | 0.12 | 2.1 / 3.25 | 0.16 / 0.19 | 29.22 | 261.44 | 87/72 | 0.41 | chưa |
+| 7 | 489 | 1h bar - perp basis level against its own week (z 168 of the 6 h mean) both signs + liquid… | `af-pure-gap-3` · idea3 · set 0 | 2.48 | 0.13 | 2.87 / 1.34 | 0.06 / 0.11 | 22.67 | 249.36 | 77/80 | 0.54 | chưa |
+| 8 | 601 | robust_probe of idea 118 set 1 | `af-pure-usd-1` · idea5 · set 0 | 2.1 | 0.11 | 2.1 / 2.1 | 0.06 / 0.21 | 15.86 | 239.32 | 80/80 | 0.24 | chưa |
+| 9 | 667 | 1h bar - Coinbase USD premium x2 + liquidation x1 + a 2026 leg (601 funding differential o… | `af-pure-usd-2` · idea7 · set 0 | 2.48 | 0.13 | 2.48 / 2.87 | 0.16 / 0.12 | 10.63 | 221.53 | 85/78 | 0.39 | chưa |
+| 10 | 709 | 1h bar - KuCoin gap change (mrgn 10, IR 0.09) x2 + funding differential (601 leg) + liquid… | `af-pure-usd-4` · idea2 · set 1 | 1.91 | 0.1 | 1.91 / 1.91 | 0.07 / 0.19 | 15.15 | 124.98 | 84/85 | 0.28 | chưa |
+
+## Corr PnL theo ngày giữa các alpha (từ 2025-01-01)
+
+| set_id | 317 | 374 | 390 | 391 | 405 | 411 | 489 | 601 | 667 | 709 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **317** | 1.00 | 0.32 | 0.25 | 0.48 | 0.55 | 0.34 | 0.43 | -0.05 | 0.11 | 0.13 |
+| **374** | 0.32 | 1.00 | 0.10 | 0.16 | 0.45 | 0.13 | 0.43 | -0.18 | -0.03 | -0.09 |
+| **390** | 0.25 | 0.10 | 1.00 | 0.59 | 0.58 | 0.53 | 0.35 | 0.45 | 0.39 | 0.39 |
+| **391** | 0.48 | 0.16 | 0.59 | 1.00 | 0.55 | 0.57 | 0.61 | 0.19 | 0.40 | 0.28 |
+| **405** | 0.55 | 0.45 | 0.58 | 0.55 | 1.00 | 0.42 | 0.45 | 0.17 | 0.31 | 0.27 |
+| **411** | 0.34 | 0.13 | 0.53 | 0.57 | 0.42 | 1.00 | 0.60 | 0.29 | 0.39 | 0.27 |
+| **489** | 0.43 | 0.43 | 0.35 | 0.61 | 0.45 | 0.60 | 1.00 | 0.06 | 0.39 | 0.18 |
+| **601** | -0.05 | -0.18 | 0.45 | 0.19 | 0.17 | 0.29 | 0.06 | 1.00 | 0.66 | 0.64 |
+| **667** | 0.11 | -0.03 | 0.39 | 0.40 | 0.31 | 0.39 | 0.39 | 0.66 | 1.00 | 0.55 |
+| **709** | 0.13 | -0.09 | 0.39 | 0.28 | 0.27 | 0.27 | 0.18 | 0.64 | 0.55 | 1.00 |
+
+## 1. set_id 317 — 4h bar - sets 303 and 307 (OKX spot gap + liquidation reversal) + KuCoin spot gap (2025 IR…
+
+- **Nơi chạy:** BitMeta meta `af-pure-delta-2` (pure alpha), idea6 (select6), set 0
+- **Ngày bắt đầu:** mặc định (2021-01-01) · bar 4h
+- **Tham số của set:** `{"lm.window": "18", "s.in": "AK,Q", "sd.window": "8"}`
+- **Câu mô tả (idea sentence):** When spot buyers on OKX and KuCoin pay above Binance perpetuals, or a coin was just dumped by forced long liquidations, the price is set to recover; long those coins and short the ones where perps run rich.
+- **Corr pool:** 0.46
+
+| | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 2.29 | 0.12 | 36.7 | 179.25 | 31.62 | 5.48 | 51 | 52 |
+| semiOS | 1.34 | 0.07 | 14.07 | 207.81 | 6.06 | 1.84 | 131 | 127 |
+| Total | 2.1 | 0.11 | 29.12 | 188.79 | 31.62 | 4.26 | 77 | 77 |
+
+| năm | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| sharpe | 0.19 | 5.54 | 4.01 | 2.48 | 1.34 | 1.72 |
+| ir | 0.01 | 0.29 | 0.21 | 0.13 | 0.07 | 0.09 |
+
+XML của đúng set này (`<Nodes>` dán vào ô idea của meta pure alpha):
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="okx_spot_usdt_binance_usdm_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="ga"/>
+  <Node type="rolling_zscore" in="ga" window="42" out="za"/>
+  <Node type="universe" in="za" universeId="MinCap20MVol2M_NF10" out="zau"/>
+  <Node type="csznormalize" in="zau" out="Ca"/>
+  <Node type="fillna" in="Ca" value="0" out="A"/>
+  <Node type="load_data_resample" in="kucoin_spot_usdt_binance_usdm_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="gk"/>
+  <Node type="rolling_zscore" in="gk" window="42" out="zk"/>
+  <Node type="universe" in="zk" universeId="MinCap20MVol2M_NF10" out="zku"/>
+  <Node type="csznormalize" in="zku" out="Ck"/>
+  <Node type="fillna" in="Ck" value="0" out="K"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="18" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="Q,Q" out="Q2"/>
+  <Node type="add" in="A,K" out="AK"/>
+  <Node type="add" in="AK,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="8" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## 2. set_id 374 — 1h bar - sets 356 and 357 (pass all but 2025 IR 0.04) with the liquidation leg x1|x2 over …
+
+- **Nơi chạy:** BitMeta meta `af-pure-liq-3` (pure alpha), idea6 (select6), set 3
+- **Ngày bắt đầu:** mặc định (2021-01-01) · bar 1h
+- **Tham số của set:** `{"lm.window": "12", "s.in": "BVG,Q2", "sd.window": "18"}`
+- **Câu mô tả (idea sentence):** When Binance perpetuals trade rich against OKX spot, the premium widens and the coin rallies on a volume surge, late leveraged buyers have crowded in, while coins just hit by long liquidations were dumped too far; trade both reversals.
+- **Corr pool:** 0.54
+
+| | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 2.48 | 0.13 | 56.89 | 273.03 | 22.13 | 5.68 | 54 | 52 |
+| semiOS | 1.34 | 0.07 | 16.1 | 269.3 | 7.54 | 1.64 | 130 | 127 |
+| Total | 2.1 | 0.11 | 43.17 | 271.8 | 22.13 | 4.32 | 79 | 77 |
+
+| năm | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| sharpe | 2.48 | 6.5 | 3.44 | 0.57 | 1.15 | 1.53 |
+| ir | 0.13 | 0.34 | 0.18 | 0.03 | 0.06 | 0.08 |
+
+XML của đúng set này (`<Nodes>` dán vào ô idea của meta pure alpha):
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_DerivativeTicker_5m.basis_bps" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="b"/>
+  <Node type="rolling_mean" in="b" window="6" out="bm"/>
+  <Node type="rolling_delta" in="bm" window="24" out="db"/>
+  <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="dbu"/>
+  <Node type="csznormalize" in="dbu" out="Cb"/>
+  <Node type="flip" in="Cb" out="CbN"/>
+  <Node type="fillna" in="CbN" value="0" out="B"/>
+  <Node type="load_data_resample" in="quote_asset_volume_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="qv"/>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="rolling_sum" in="qv" window="24" out="qd"/>
+  <Node type="rolling_zscore" in="qd" window="720" out="zq"/>
+  <Node type="pct_change" in="px" window="24" out="ret"/>
+  <Node type="universe" in="zq" universeId="MinCap20MVol2M_NF10" out="zqu"/>
+  <Node type="universe" in="ret" universeId="MinCap20MVol2M_NF10" out="retu"/>
+  <Node type="csrank" in="zqu" out="Rq"/>
+  <Node type="csrank" in="retu" out="Rr"/>
+  <Node type="add" in="Rq,Rr" out="qr"/>
+  <Node type="universe" in="qr" universeId="MinCap20MVol2M_NF10" out="qru"/>
+  <Node type="csznormalize" in="qru" out="Cv"/>
+  <Node type="flip" in="Cv" out="CvN"/>
+  <Node type="fillna" in="CvN" value="0" out="V"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_okx_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="g"/>
+  <Node type="rolling_mean" in="g" window="6" out="gm"/>
+  <Node type="rolling_zscore" in="gm" window="168" out="zg"/>
+  <Node type="universe" in="zg" universeId="MinCap20MVol2M_NF10" out="zgu"/>
+  <Node type="csznormalize" in="zgu" out="Cg"/>
+  <Node type="flip" in="Cg" out="CgN"/>
+  <Node type="fillna" in="CgN" value="0" out="G"/>
+  <Node type="add" in="B,V" out="BV"/>
+  <Node type="add" in="BV,G" out="BVG"/>
+  <Node type="add" in="Q,Q" out="Q2"/>
+  <Node type="add" in="BVG,Q2" out="s"/>
+  <Node type="rolling_decay" in="s" window="18" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## 3. set_id 390 — 1h bar - Crypto.com spot gap z 1 week + liquidation reversal x1|x2 (12 h), csznormalize + …
+
+- **Nơi chạy:** BitMeta meta `af-pure-cdc-1` (pure alpha), idea3 (select3), set 5
+- **Ngày bắt đầu:** mặc định (2021-01-01) · bar 1h
+- **Tham số của set:** `{"s.in": "C,Q2", "sd.window": "24"}`
+- **Câu mô tả (idea sentence):** When spot buyers on Crypto.com pay above Binance perpetuals, or a coin was just dumped by forced long liquidations, the price is set to recover; long those coins and short the ones whose spot trades cheap against the perp.
+- **Corr pool:** 0.24
+
+| | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.72 | 0.09 | 43.64 | 296.94 | 30.19 | 4.17 | 49 | 47 |
+| semiOS | 2.67 | 0.14 | 60.84 | 315.5 | 22.05 | 5.27 | 132 | 112 |
+| Total | 1.91 | 0.1 | 49.14 | 303.15 | 30.19 | 4.52 | 77 | 69 |
+
+| năm | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| sharpe | 2.48 | 0.76 | 2.1 | 2.29 | 2.87 | 2.48 |
+| ir | 0.13 | 0.04 | 0.11 | 0.12 | 0.15 | 0.13 |
+
+XML của đúng set này (`<Nodes>` dán vào ô idea của meta pure alpha):
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="cryptocom_spot_usdt_binance_usdm_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="gc"/>
+  <Node type="rolling_zscore" in="gc" window="168" out="zc"/>
+  <Node type="universe" in="zc" universeId="MinCap20MVol2M_NF10" out="zcu"/>
+  <Node type="csznormalize" in="zcu" out="Cc"/>
+  <Node type="fillna" in="Cc" value="0" out="C"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="Q,Q" out="Q2"/>
+  <Node type="add" in="C,Q2" out="s"/>
+  <Node type="rolling_decay" in="s" window="24" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## 4. set_id 391 — 1h bar - set 390 recipe on KuCoin (spot over Binance perp z 1 week) + liquidation x1|x2 (1…
+
+- **Nơi chạy:** BitMeta meta `af-pure-cdc-1` (pure alpha), idea4 (select4), set 0
+- **Ngày bắt đầu:** mặc định (2021-01-01) · bar 1h
+- **Tham số của set:** `{"s.in": "C,Q", "sd.window": "18"}`
+- **Câu mô tả (idea sentence):** When spot buyers on KuCoin pay above Binance perpetuals, or a coin was just dumped by forced long liquidations, the price is set to recover; long those coins and short the ones whose spot trades cheap against the perp.
+- **Corr pool:** 0.46
+
+| | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 2.67 | 0.14 | 62.33 | 412.33 | 27.93 | 4.36 | 48 | 46 |
+| semiOS | 2.67 | 0.14 | 27.59 | 426.16 | 10.54 | 1.77 | 154 | 123 |
+| Total | 2.48 | 0.13 | 50.61 | 416.97 | 27.93 | 3.49 | 84 | 72 |
+
+| năm | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| sharpe | 2.29 | 2.48 | 4.78 | 2.87 | 3.06 | 1.34 |
+| ir | 0.12 | 0.13 | 0.25 | 0.15 | 0.16 | 0.07 |
+
+XML của đúng set này (`<Nodes>` dán vào ô idea của meta pure alpha):
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="kucoin_spot_usdt_binance_usdm_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="gc"/>
+  <Node type="rolling_zscore" in="gc" window="168" out="zc"/>
+  <Node type="universe" in="zc" universeId="MinCap20MVol2M_NF10" out="zcu"/>
+  <Node type="csznormalize" in="zcu" out="Cc"/>
+  <Node type="fillna" in="Cc" value="0" out="C"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="Q,Q" out="Q2"/>
+  <Node type="add" in="C,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="18" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## 5. set_id 405 — 1h bar - OKX spot over Binance perp (set 232 leg, z 1 week) x1|x2 + liquidation x1 (12 h),…
+
+- **Nơi chạy:** BitMeta meta `af-pure-cdc-2` (pure alpha), idea3 (select3), set 0
+- **Ngày bắt đầu:** mặc định (2021-01-01) · bar 1h
+- **Tham số của set:** `{"s.in": "A,Q", "sd.window": "18"}`
+- **Câu mô tả (idea sentence):** When spot buyers on OKX pay above Binance perpetuals, or a coin was just dumped by forced long liquidations, the price is set to recover; long those coins and short the ones whose spot trades cheap against the perp.
+- **Corr pool:** 0.53
+
+| | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.25 | 0.17 | 61.76 | 391.68 | 23.43 | 4.33 | 52 | 48 |
+| semiOS | 2.1 | 0.11 | 19.78 | 379.07 | 7.33 | 1.44 | 156 | 116 |
+| Total | 2.87 | 0.15 | 47.61 | 387.49 | 23.43 | 3.35 | 87 | 71 |
+
+| năm | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| sharpe | 2.48 | 6.88 | 3.82 | 1.91 | 2.67 | 1.15 |
+| ir | 0.13 | 0.36 | 0.2 | 0.1 | 0.14 | 0.06 |
+
+XML của đúng set này (`<Nodes>` dán vào ô idea của meta pure alpha):
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="okx_spot_usdt_binance_usdm_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="ga"/>
+  <Node type="rolling_zscore" in="ga" window="168" out="za"/>
+  <Node type="universe" in="za" universeId="MinCap20MVol2M_NF10" out="zau"/>
+  <Node type="csznormalize" in="zau" out="Ca"/>
+  <Node type="fillna" in="Ca" value="0" out="A"/>
+  <Node type="add" in="A,A" out="A2"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="A,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="18" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## 6. set_id 411 — 1h bar - XT Binance-side gap (set 400, IR 0.12, s×m 6.05) x1|x2 + liquidation x1, longer d…
+
+- **Nơi chạy:** BitMeta meta `af-pure-cdc-2` (pure alpha), idea4 (select4), set 2
+- **Ngày bắt đầu:** mặc định (2021-01-01) · bar 1h
+- **Tham số của set:** `{"s.in": "C,Q", "sd.window": "36"}`
+- **Câu mô tả (idea sentence):** When Binance perpetuals trade rich against a smaller venue's spot price compared with their usual gap, leveraged buyers are ahead of real demand; short the rich perps and long the coins trading cheap or just liquidated.
+- **Corr pool:** 0.41
+
+| | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 2.1 | 0.11 | 38.85 | 252.05 | 29.22 | 4.22 | 53 | 48 |
+| semiOS | 3.25 | 0.17 | 38.26 | 280.14 | 6.31 | 3.74 | 153 | 120 |
+| Total | 2.29 | 0.12 | 38.54 | 261.44 | 29.22 | 4.04 | 87 | 72 |
+
+| năm | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| sharpe | 1.53 | 3.82 | 2.48 | 1.53 | 3.06 | 3.63 |
+| ir | 0.08 | 0.2 | 0.13 | 0.08 | 0.16 | 0.19 |
+
+XML của đúng set này (`<Nodes>` dán vào ô idea của meta pure alpha):
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="binance_usdm_usdt_xt_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="gx"/>
+  <Node type="rolling_zscore" in="gx" window="168" out="zx"/>
+  <Node type="universe" in="zx" universeId="MinCap20MVol2M_NF10" out="zxu"/>
+  <Node type="csznormalize" in="zxu" out="Cx"/>
+  <Node type="flip" in="Cx" out="CxN"/>
+  <Node type="fillna" in="CxN" value="0" out="C"/>
+  <Node type="add" in="C,C" out="C2"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="C,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="36" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## 7. set_id 489 — 1h bar - perp basis level against its own week (z 168 of the 6 h mean) both signs + liquid…
+
+- **Nơi chạy:** BitMeta meta `af-pure-gap-3` (pure alpha), idea3 (select3), set 0
+- **Ngày bắt đầu:** mặc định (2021-01-01) · bar 1h
+- **Tham số của set:** `{"s.in": "Bn,Q", "sd.window": "24"}`
+- **Câu mô tả (idea sentence):** A coin whose perpetual premium over its index sits far above its usual level is crowded with leveraged longs, one far below with shorts; rank the basis level with recent liquidations and trade against the crowded side.
+- **Corr pool:** 0.54
+
+| | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 2.87 | 0.15 | 46.96 | 251.04 | 22.67 | 5.04 | 52 | 55 |
+| semiOS | 1.34 | 0.07 | 15.09 | 245.95 | 9.31 | 1.69 | 127 | 131 |
+| Total | 2.48 | 0.13 | 36.24 | 249.36 | 22.67 | 3.91 | 77 | 80 |
+
+| năm | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| sharpe | 1.34 | 7.07 | 3.25 | 1.91 | 1.15 | 2.1 |
+| ir | 0.07 | 0.37 | 0.17 | 0.1 | 0.06 | 0.11 |
+
+XML của đúng set này (`<Nodes>` dán vào ô idea của meta pure alpha):
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_DerivativeTicker_5m.basis_bps" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="b"/>
+  <Node type="rolling_mean" in="b" window="6" out="bm"/>
+  <Node type="rolling_zscore" in="bm" window="168" out="zb"/>
+  <Node type="universe" in="zb" universeId="MinCap20MVol2M_NF10" out="zbu"/>
+  <Node type="csznormalize" in="zbu" out="Cb"/>
+  <Node type="flip" in="Cb" out="CbN"/>
+  <Node type="fillna" in="Cb" value="0" out="Bp"/>
+  <Node type="fillna" in="CbN" value="0" out="Bn"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="Bn,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="24" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## 8. set_id 601 — robust_probe of idea 118 set 1
+
+- **Nơi chạy:** BitMeta meta `af-pure-usd-1` (pure alpha), idea5 (select5), set 0
+- **Ngày bắt đầu:** mặc định (2021-01-01) · bar 1h
+- **Tham số của set:** `{"fm.window": "16", "sd.window": "16"}`
+- **Câu mô tả (idea sentence):** When a coin's perpetual funding on OKX or Gate.io pulls away from Binance's, leveraged demand is concentrating on one venue; rank the funding differential with recent liquidations and trade against the crowded venue's side.
+- **Corr pool:** 0.24
+
+| | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 2.1 | 0.11 | 46.94 | 246.7 | 14.93 | 5.2 | 49 | 49 |
+| semiOS | 2.1 | 0.11 | 32.62 | 224.48 | 15.86 | 3.97 | 142 | 143 |
+| Total | 2.1 | 0.11 | 42.12 | 239.32 | 15.86 | 4.78 | 80 | 80 |
+
+| năm | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| sharpe | 4.01 | 2.48 | 1.91 | 0.38 | 1.15 | 4.01 |
+| ir | 0.21 | 0.13 | 0.1 | 0.02 | 0.06 | 0.21 |
+
+XML của đúng set này (`<Nodes>` dán vào ô idea của meta pure alpha):
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="okx_usdm_usdt.funding_rate_stats.mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="fo"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt.funding_rate_stats.mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="fb"/>
+  <Node type="flip" in="fb" out="fbN"/>
+  <Node type="add" in="fo,fbN" out="fd"/>
+  <Node type="rolling_mean" in="fd" window="16" out="fm"/>
+  <Node type="rolling_zscore" in="fm" window="168" out="zf"/>
+  <Node type="universe" in="zf" universeId="MinCap20MVol2M_NF10" out="zfu"/>
+  <Node type="csznormalize" in="zfu" out="Cf"/>
+  <Node type="flip" in="Cf" out="CfN"/>
+  <Node type="fillna" in="Cf" value="0" out="Fp"/>
+  <Node type="fillna" in="CfN" value="0" out="Fn"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="Fn,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="16" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## 9. set_id 667 — 1h bar - Coinbase USD premium x2 + liquidation x1 + a 2026 leg (601 funding differential o…
+
+- **Nơi chạy:** BitMeta meta `af-pure-usd-2` (pure alpha), idea7 (select7), set 0
+- **Ngày bắt đầu:** mặc định (2021-01-01) · bar 1h
+- **Tham số của set:** `{"s.in": "P2Q,F", "sd.window": "24"}`
+- **Câu mô tả (idea sentence):** When a coin trades at a premium on Coinbase against Binance perpetuals, US buyers are leading the move, more so when its longs were just liquidated or Binance funding runs below other venues; long those coins and short the opposite.
+- **Corr pool:** 0.39
+
+| | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 2.48 | 0.13 | 48.63 | 224.06 | 10.63 | 6.01 | 53 | 50 |
+| semiOS | 2.87 | 0.15 | 24.59 | 216.43 | 6.43 | 3.1 | 149 | 135 |
+| Total | 2.48 | 0.13 | 40.5 | 221.53 | 10.63 | 5.03 | 85 | 78 |
+
+| năm | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| sharpe | 3.44 | 4.97 | 1.91 | 1.15 | 3.06 | 2.29 |
+| ir | 0.18 | 0.26 | 0.1 | 0.06 | 0.16 | 0.12 |
+
+XML của đúng set này (`<Nodes>` dán vào ô idea của meta pure alpha):
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="coinbase_spot_usd_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="cu"/>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="div" in="cu,px" out="pr"/>
+  <Node type="rolling_mean" in="pr" window="6" out="pm"/>
+  <Node type="rolling_zscore" in="pm" window="168" out="zp"/>
+  <Node type="universe" in="zp" universeId="MinCap20MVol2M_NF10" out="zpu"/>
+  <Node type="csznormalize" in="zpu" out="Cp"/>
+  <Node type="fillna" in="Cp" value="0" out="P"/>
+  <Node type="load_data_resample" in="okx_usdm_usdt.funding_rate_stats.mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="fo"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt.funding_rate_stats.mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="fb"/>
+  <Node type="flip" in="fb" out="fbN"/>
+  <Node type="add" in="fo,fbN" out="fd"/>
+  <Node type="rolling_mean" in="fd" window="24" out="fm"/>
+  <Node type="rolling_zscore" in="fm" window="168" out="zf"/>
+  <Node type="universe" in="zf" universeId="MinCap20MVol2M_NF10" out="zfu"/>
+  <Node type="csznormalize" in="zfu" out="Cf"/>
+  <Node type="flip" in="Cf" out="CfN"/>
+  <Node type="fillna" in="CfN" value="0" out="F"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_DerivativeTicker_5m.basis_bps" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="b"/>
+  <Node type="rolling_mean" in="b" window="6" out="bm"/>
+  <Node type="rolling_zscore" in="bm" window="168" out="zb"/>
+  <Node type="universe" in="zb" universeId="MinCap20MVol2M_NF10" out="zbu"/>
+  <Node type="csznormalize" in="zbu" out="cb"/>
+  <Node type="flip" in="cb" out="fb2"/>
+  <Node type="fillna" in="fb2" value="0" out="B"/>
+  <Node type="add" in="Q,Q" out="Q2"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_xt_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="gx"/>
+  <Node type="rolling_zscore" in="gx" window="168" out="zx"/>
+  <Node type="universe" in="zx" universeId="MinCap20MVol2M_NF10" out="ux"/>
+  <Node type="csznormalize" in="ux" out="cx"/>
+  <Node type="flip" in="cx" out="fx"/>
+  <Node type="fillna" in="fx" value="0" out="X"/>
+  <Node type="add" in="B,Q" out="BQ"/>
+  <Node type="add" in="P,P" out="P2"/>
+  <Node type="add" in="P2,Q" out="P2Q"/>
+  <Node type="add" in="F,Q" out="FQ"/>
+  <Node type="add" in="P2Q,F" out="s"/>
+  <Node type="rolling_decay" in="s" window="24" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## 10. set_id 709 — 1h bar - KuCoin gap change (mrgn 10, IR 0.09) x2 + funding differential (601 leg) + liquid…
+
+- **Nơi chạy:** BitMeta meta `af-pure-usd-4` (pure alpha), idea2 (select2), set 1
+- **Ngày bắt đầu:** mặc định (2021-01-01) · bar 1h
+- **Tham số của set:** `{"sd.window": "72"}`
+- **Câu mô tả (idea sentence):** A coin whose spot premium over Binance perpetuals just widened while Binance funding runs below other venues is being bought by spot holders, not leverage; long it, and short the coins where Binance leverage is stretched.
+- **Corr pool:** 0.28
+
+| | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.91 | 0.1 | 52.38 | 125.6 | 15.15 | 12.6 | 55 | 56 |
+| semiOS | 1.91 | 0.1 | 23.73 | 123.72 | 6.42 | 5.26 | 141 | 144 |
+| Total | 1.91 | 0.1 | 42.85 | 124.98 | 15.15 | 10.15 | 84 | 85 |
+
+| năm | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| sharpe | 4.78 | 1.53 | 0.19 | 0.96 | 1.34 | 3.63 |
+| ir | 0.25 | 0.08 | 0.01 | 0.05 | 0.07 | 0.19 |
+
+XML của đúng set này (`<Nodes>` dán vào ô idea của meta pure alpha):
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="kucoin_spot_usdt_binance_usdm_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="g"/>
+  <Node type="rolling_mean" in="g" window="6" out="gm"/>
+  <Node type="rolling_delta" in="gm" window="24" out="dg"/>
+  <Node type="universe" in="dg" universeId="MinCap20MVol2M_NF10" out="dgu"/>
+  <Node type="csznormalize" in="dgu" out="cd"/>
+  <Node type="fillna" in="cd" value="0" out="D"/>
+  <Node type="add" in="D,D" out="D2"/>
+  <Node type="load_data_resample" in="okx_usdm_usdt.funding_rate_stats.mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="fo"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt.funding_rate_stats.mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="fb"/>
+  <Node type="flip" in="fb" out="fbN"/>
+  <Node type="add" in="fo,fbN" out="fd"/>
+  <Node type="rolling_mean" in="fd" window="16" out="fm"/>
+  <Node type="rolling_zscore" in="fm" window="168" out="zf"/>
+  <Node type="universe" in="zf" universeId="MinCap20MVol2M_NF10" out="zfu"/>
+  <Node type="csznormalize" in="zfu" out="Cf"/>
+  <Node type="flip" in="Cf" out="CfN"/>
+  <Node type="fillna" in="CfN" value="0" out="F"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="F,Q" out="FQ"/>
+  <Node type="add" in="D2,FQ" out="s"/>
+  <Node type="rolling_decay" in="s" window="72" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
