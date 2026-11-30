@@ -299,3 +299,65 @@
   New families that worked: Gate.io perp premium over Binance perp (flipped), Hyperliquid-vs-Binance perp gap (flipped,
   2025–26 only), whale concentration as a semiOS stabiliser. Dead: funding intra-interval range, spot-minus-perp taker
   share, change of the Binance spot premium, Gate + Gate funding together. Note: pnl corr 953–1004 is 0.70 (on the line).
+
+## Campaign pure #4 (2026-11-30 15:26, news focus: NewsSentimentLean_5m, read with delay 12 as the platform document asks)
+- Round 1: per-coin **title tone momentum** (news_coin_net_title_1h, fillna 0, mean 18 bars on 4h, decay 8) is a
+  high-margin, recent-regime leg: semiOS 2.48, mrgn 6.4, but IS 0.38 → IR 0.05 (book 33 long / 125 short, the zero-
+  tone coins sit short). Flipped tone is negative everywhere. `news_coin_count_z_5m` is very sparse (3–4 coins a side)
+  and tone z vs own week the same; attention × return (mul) and tone − return divergence ≈ 0 (IR ≤ 0.03).
+  Next: slower tone (7–14 d), other tone fields, and tone as a stabiliser next to IS-strong legs (basis Δ, OKX gap).
+- Round 2–3: **gap + title tone** (4h OKX spot gap z42 + title tone 2–3 d, 1133/1141; 1h perp-over-OKX gap z168
+  flipped + title tone 3 d, 1181) reaches IR 0.09–0.11, IS ~2 / semiOS 2.1–2.5, but **2026 IR ≈ 0** (title tone
+  alone 2026 −0.08) and mrgn 3.2–4.7. Slow tone (7–14 d) has mrgn 14–21 but IR ≤ 0.04. **Body tone**
+  (news_coin_net_body, mean 42 on 4h) is the only news field with 2026 IR +0.06 (2025 0.13). Gap + KuCoin gap + title
+  (1171) IR 0.11 but 2026 0.00. Tone + volume surge / basis without a gap ≈ IR 0.05.
+- Round 4 (15:50): **1h OKX gap z168 reversal + body tone 7 d + liquidation reversal mean 12, decay 12** (set 1230):
+  sharpe 2.1, IR 0.11, IS 2.1 / semiOS 2.67, yearly 0.10/0.20/0.08/0.08/0.16/**0.07** — only sharpe×mrgn 7.48 fails.
+  Body tone instead of title tone is what holds 2026. News-only title + body + liquidation on 4h (1207) has
+  mrgn 11.5 and 2026 IR 0.14 but Total IR 0.06 (IS 0.57): a high-margin recent-regime block. 4h OKX gap + body tone
+  stays at IR ≤ 0.09. Body tone 14 d is worse than 7 d.
+- Round 5 (15:58): **first campaign-4 candidate, set 1294** (idea 223 set 2, `af-pure-news-8`): 1h, Binance perp over
+  OKX spot gap z168 flipped + **news body tone 7 d** + liquidation reversal ×2, decay 20: sharpe 2.1, IR 0.11, mrgn
+  4.8, IS 1.91 / semiOS 2.87, pool corr 0.52, distinct. Decay 14–18 and body 120–216 all pass too (same alpha, corr
+  ≥ 0.7). Adding the KuCoin gap (1289–1291) lifts IR to 0.14 / IS 2.67 but 2026 falls to 0.03–0.04.
+- Round 6 (16:07): body tone + liquidation ×2 is the core of 1294 — swapping the gap leg for basis Δ (1342, decay 72,
+  pool 0.60) or KuCoin gap (1338, pool 0.51) still passes but pnl corr with 1294 is 0.83 → not distinct. Gate premium
+  + liq + title + body (1336) mrgn 9.3 but IR 0.08 (IS 1.34). Next: lower the news+liq weight (basis ×2), title tone.
+- Round 7 (16:18): basis Δ ×1|×2 + tone + liquidation ×1 (233) reaches IR 0.11 / mrgn 8.9 at decay 72 but **2026 IR
+  0.01–0.03**: liquidation ×1 is not enough for 2026; ×2 makes it a copy of 1294. **Gate premium + liq + title + body +
+  basis** (1352/1353) passes (IR 0.10, s×m 9.3–14.5 at decay 48) with pool 0.61–0.65 but pnl corr 0.73 with 1294;
+  + OKX gap instead of basis 0.81. Re-weighting (Gate ×2 / basis ×2 / title ×2) in idea 237.
+- Round 8 (16:25): **second campaign-4 candidate, set 1390** (idea 237 set 3, `af-pure-news-11`): 1h, Gate.io premium
+  flipped ×2 + liquidation ×1 + title tone 3 d + body tone 7 d + basis Δ reversal, decay 36: sharpe 1.91, IR 0.10, mrgn
+  5.78, IS 1.91 / semiOS 2.1, yearly 0.16/0.13/0.07/0.06/0.11/0.11, pool 0.57, pnl corr 1294 0.62 / 953 0.55.
+  Doubling the Gate leg is what pulled it under 0.7 with 1294. Without body tone (1399, pool 0.41) it is the same alpha
+  (0.95). Doubling title tone pushes pool corr to 0.67–0.69 (refused). Attention surge (count vs 30-d mean) ≈ 0, 6–7
+  coins a side — count fields are sparse; dropped.
+- Round 9 (16:40): news + liquidation (NQ) ties any mix to 1294 (pnl corr 0.77–0.79 for KuCoin gap change + basis
+  level z + NQ, 1402; Coinbase + basis level + NQ, 1406). **Without liquidation**, basis level z (flipped) + whale
+  concentration (flipped) + title + body tone (1420) is new: IR 0.09, IS 1.53 / semiOS 3.25, yearly 2026 0.19, pnl corr
+  0.55 / 0.59 with 1294 / 1390 — needs IS. Funding diff (OKX − Binance) + news ≈ 0; KuCoin gap change + Coinbase IR 0.08.
+- Round 10 (16:55): **third campaign-4 candidate, set 1440** (idea 242 set 0, `af-pure-news-13`): 1h, basis level z168
+  flipped + whale concentration flipped + title tone 3 d + body tone 7 d + Coinbase USD premium, **no liquidation**,
+  decay 24: sharpe 2.1, IR 0.11, mrgn 5.32, IS 1.91 / semiOS 3.25, yearly 0.01/0.26/0.06/0.11/0.18/0.15, pool 0.51,
+  pnl corr ≤ 0.6 with every earlier alpha. Same core + basis level ×2 or + basis Δ also pass (pool 0.45–0.47) but
+  corr 0.94–0.96 with 1440. Whale + news without basis level stays at IR 0.08 (IS ≤ 1.34).
+- Round 11 (17:12): news-led venue mixes without liquidation reach IR 0.10 (XT gap flipped + Coinbase + title + body,
+  1472/1497: semiOS 3.06, 2026 0.05–0.06, s×m 7.9) but the news leg now ties every news-heavy mix to the three
+  candidates (1497: 0.67 / 0.68 / 0.77; Crypto.com + Hyperliquid + news 1478: 0.71 / 0.74 / 0.69). Crypto.com +
+  Coinbase + news 2026 −0.09. Volume surge + news + venue ≤ 0.08. Next: news as one leg next to three venue legs; 4h.
+- Round 12 (17:18): **fourth campaign-4 candidate, set 1511** (idea 251 set 0, `af-pure-news-7`): **4h**, OKX spot gap
+  z42 + KuCoin spot gap z42 + Hyperliquid-vs-Binance perp gap flipped (2 bars mean, z42) + **title tone 2 d** ×1, no
+  liquidation, decay 6: sharpe 2.48, IR 0.13, mrgn 3.56 (s×m 8.8), IS 2.48 / semiOS 2.67, yearly
+  −0.01/0.22/0.14/0.20/0.16/0.08, **pool corr 0.33**. Decay 8 / 12 pass too (robust). Body tone instead of title: s×m 7.6;
+  both: IR 0.09. On 1h, news as one leg next to three venue legs (XT + Coinbase + Hyperliquid + N, 1522) passes but is
+  not distinct. Moving to a 4h bar is what decorrelates from the 1h news candidates.
+- Round 13 (17:22): **fifth candidate, set 1546** (idea 252 set 5, `af-pure-news-18`): 4h, XT Binance-side gap flipped
+  z42 + Coinbase USD premium z42 + Hyperliquid flipped + title tone 2 d, no liquidation, decay 12: sharpe 1.91, IR 0.10,
+  mrgn 4.71, IS 1.72 / semiOS 3.06, yearly −0.03/0.17/0.04/0.16/0.18/0.11, pool 0.38. 4h basis level + whale + venue
+  + title (253) IR 0.09–0.10, s×m ≤ 7.3.
+- **Campaign pure #4 stopped: target reached — 5 distinct news alphas (1294, 1390, 1440, 1511, 1546), 59 jobs, 1.95 h.**
+  What made news work: read it with delay 12; per-coin **body tone** (7 d) holds 2026, **title tone** (2–3 d) is a
+  high-margin semiOS leg; news never stands alone (IR ≤ 0.05) — it is the recent-years stabiliser next to IS-strong
+  venue / basis legs. Count / attention fields are too sparse. Once two news alphas exist, every news-heavy 1h mix
+  correlates ≥ 0.7 with them: keep news to one leg, drop the liquidation leg, or move to a 4h bar.
