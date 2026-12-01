@@ -1,4 +1,4 @@
-# Alpha candidates (2026-11-29 21:30)
+# Alpha candidates (2026-12-01 01:31)
 
 Every set below passed the criteria in config.yaml. Nothing has been submitted. Submit one with `alphaflow approve <set_id>`.
 
@@ -13129,6 +13129,2718 @@ Every set below passed the criteria in config.yaml. Nothing has been submitted. 
       <Node type="add" in="B1,RHh2" out="B1H2"/>
       <Node type="add" in="KP,B1H" out="KPB"/>
       <Node type="add" in="KPS,B1H|KPS,B1H2" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1543 · bitmeta · af-bsc-flow-holding-c7 select2 · set 0
+- Title: bsc 137 flow legs (hot breadth day and 6h, crossvenue) plus the fast Binance deposits leg of set 1516 (decay 6|12, weight 1|2), with or without the 137 holding mix
+- Sentence: Bsc coins whose deposits spread over many hot wallets and venues while a burst of fresh coins lands on Binance within hours are being prepared for sale; short them and long the coins that leave exchanges quietly.
+- Params: `{"db.window": "6", "s.in": "sf,Ib", "A.in": "FS,M"}`
+- Pool corr: 0.30970587986455445  ·  mine: 0.2884774668811023
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.72 | 0.09 | 32.0 | 323.97 | 13.03 | 2.78 | 17.0 | 17.0 |
+| semiOS | 4.2 | 0.22 | 57.6 | 317.21 | 8.08 | 4.96 | 31.0 | 32.0 |
+| Total | 2.29 | 0.12 | 40.5 | 321.7 | 13.03 | 3.5 | 21.0 | 22.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 3.06 | 0.16 | 82.27 | 305.93 | 11.97 | 7.37 |
+| 2022 | 1.34 | 0.07 | 19.46 | 338.51 | 13.03 | 1.57 |
+| 2023 | 2.67 | 0.14 | 25.96 | 334.61 | 8.33 | 2.13 |
+| 2024 | 0.0 | 0.0 | 0.14 | 316.7 | 11.23 | 0.01 |
+| 2025 | 4.78 | 0.25 | 65.21 | 332.68 | 5.71 | 5.37 |
+| 2026 | 3.25 | 0.17 | 49.96 | 301.75 | 8.08 | 4.54 |
+| IS | 1.72 | 0.09 | 32.0 | 323.97 | 13.03 | 2.78 |
+| semiOS | 4.2 | 0.22 | 57.6 | 317.21 | 8.08 | 4.96 |
+| Total | 2.29 | 0.12 | 40.5 | 321.7 | 13.03 | 3.5 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="bsc.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="24" out="rg"/>
+      <Node type="load_template_data" name="bsc.cex.wallets" side="in" exchange="all" class="hot" out="Hi"/>
+      <Node type="load_template_data" name="bsc.cex.wallets" side="out" exchange="all" class="hot" out="Ho"/>
+      <Node type="flip" in="Ho" out="Hn"/>
+      <Node type="add" in="Hi,Hn" out="Hd"/>
+      <Node type="add" in="Hi,Ho" out="Ht"/>
+      <Node type="rolling_sum" in="Hd" window="24" out="Hsd"/>
+      <Node type="rolling_sum" in="Ht" window="24" out="Hst"/>
+      <Node type="div" in="Hsd,Hst" out="Hr"/>
+      <Node type="rolling_decay" in="Hr" window="72" out="Hy"/>
+      <Node type="universe" in="Hy" universeId="MinCap20MVol2M_NF10" out="Hu"/>
+      <Node type="csrank" in="Hu" out="Hk"/>
+      <Node type="load_template_data" name="bsc.cex.crossvenue" unit="shares" exchange="all" class="all" out="Xx"/>
+      <Node type="rolling_sum" in="Xx" window="24" out="Xsx"/>
+      <Node type="div" in="Xsx,rg" out="Xr"/>
+      <Node type="rolling_decay" in="Xr" window="72" out="Xy"/>
+      <Node type="universe" in="Xy" universeId="MinCap20MVol2M_NF10" out="Xu"/>
+      <Node type="csrank" in="Xu" out="Xk"/>
+      <Node type="rolling_sum" in="Hd" window="6" out="Phsd"/>
+      <Node type="rolling_sum" in="Ht" window="6" out="Phst"/>
+      <Node type="div" in="Phsd,Phst" out="Phr"/>
+      <Node type="rolling_decay" in="Phr" window="24" out="Phy"/>
+      <Node type="universe" in="Phy" universeId="MinCap20MVol2M_NF10" out="Phu"/>
+      <Node type="csrank" in="Phu" out="Phk"/>
+      <Node type="add" in="Hk,Xk" out="s1"/>
+      <Node type="add" in="s1,Phk" out="s2"/>
+      <Node type="add" in="s2,Phk" out="sf"/>
+      <Node type="load_template_data" name="bsc.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="2" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="6|12" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="I2"/>
+      <Node type="add" in="sf,Ib|sf,I2" out="s"/>
+      <Node type="flip" in="s" out="FS"/>
+      <Node type="load_template_data" name="bsc.cex.holding" unit="shares" exchange="all" class="all" out="H"/>
+      <Node type="load_template_data" name="bsc.cex.concentration" exchange="all" class="all" out="C"/>
+      <Node type="load_template_data" name="bsc.cex.top_share" exchange="all" class="all" out="T"/>
+      <Node type="rolling_zscore" in="H" window="480" out="ZH"/>
+      <Node type="rolling_zscore" in="C" window="168" out="ZC"/>
+      <Node type="rolling_zscore" in="T" window="168" out="ZT"/>
+      <Node type="universe" in="ZH" universeId="MinCap20MVol2M_NF10" out="UH"/>
+      <Node type="universe" in="ZC" universeId="MinCap20MVol2M_NF10" out="UC"/>
+      <Node type="universe" in="ZT" universeId="MinCap20MVol2M_NF10" out="UT"/>
+      <Node type="csrank" in="UH" out="RH"/>
+      <Node type="csrank" in="UC" out="RC"/>
+      <Node type="csrank" in="UT" out="RT"/>
+      <Node type="flip" in="RH" out="FH"/>
+      <Node type="add" in="FH,RC" out="M1"/>
+      <Node type="add" in="M1,RT" out="M0"/>
+      <Node type="rolling_decay" in="M0" window="168" out="M"/>
+      <Node type="add" in="FS,M|FS,FS" out="A"/>
+      <Node type="universe" in="A" universeId="MinCap20MVol2M_NF10" out="Au"/>
+      <Node type="csznormalize" in="Au" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1547 · bitmeta · af-bsc-flow-holding-c7 select2 · set 4
+- Title: bsc 137 flow legs (hot breadth day and 6h, crossvenue) plus the fast Binance deposits leg of set 1516 (decay 6|12, weight 1|2), with or without the 137 holding mix
+- Sentence: Bsc coins whose deposits spread over many hot wallets and venues while a burst of fresh coins lands on Binance within hours are being prepared for sale; short them and long the coins that leave exchanges quietly.
+- Params: `{"db.window": "12", "s.in": "sf,Ib", "A.in": "FS,M"}`
+- Pool corr: 0.3145297731889291  ·  mine: 0.26155832995581474
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.53 | 0.08 | 30.16 | 273.56 | 14.32 | 3.11 | 17.0 | 17.0 |
+| semiOS | 4.39 | 0.23 | 58.42 | 271.12 | 7.97 | 5.88 | 30.0 | 32.0 |
+| Total | 2.29 | 0.12 | 39.54 | 272.72 | 14.32 | 4.03 | 21.0 | 22.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 3.06 | 0.16 | 80.03 | 257.42 | 12.45 | 8.52 |
+| 2022 | 1.15 | 0.06 | 15.49 | 289.55 | 14.32 | 1.47 |
+| 2023 | 2.48 | 0.13 | 24.31 | 281.69 | 9.68 | 2.36 |
+| 2024 | 0.0 | 0.0 | 0.62 | 265.41 | 11.49 | 0.06 |
+| 2025 | 4.97 | 0.26 | 67.38 | 283.63 | 5.47 | 6.51 |
+| 2026 | 3.25 | 0.17 | 49.43 | 258.64 | 7.97 | 5.24 |
+| IS | 1.53 | 0.08 | 30.16 | 273.56 | 14.32 | 3.11 |
+| semiOS | 4.39 | 0.23 | 58.42 | 271.12 | 7.97 | 5.88 |
+| Total | 2.29 | 0.12 | 39.54 | 272.72 | 14.32 | 4.03 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="bsc.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="24" out="rg"/>
+      <Node type="load_template_data" name="bsc.cex.wallets" side="in" exchange="all" class="hot" out="Hi"/>
+      <Node type="load_template_data" name="bsc.cex.wallets" side="out" exchange="all" class="hot" out="Ho"/>
+      <Node type="flip" in="Ho" out="Hn"/>
+      <Node type="add" in="Hi,Hn" out="Hd"/>
+      <Node type="add" in="Hi,Ho" out="Ht"/>
+      <Node type="rolling_sum" in="Hd" window="24" out="Hsd"/>
+      <Node type="rolling_sum" in="Ht" window="24" out="Hst"/>
+      <Node type="div" in="Hsd,Hst" out="Hr"/>
+      <Node type="rolling_decay" in="Hr" window="72" out="Hy"/>
+      <Node type="universe" in="Hy" universeId="MinCap20MVol2M_NF10" out="Hu"/>
+      <Node type="csrank" in="Hu" out="Hk"/>
+      <Node type="load_template_data" name="bsc.cex.crossvenue" unit="shares" exchange="all" class="all" out="Xx"/>
+      <Node type="rolling_sum" in="Xx" window="24" out="Xsx"/>
+      <Node type="div" in="Xsx,rg" out="Xr"/>
+      <Node type="rolling_decay" in="Xr" window="72" out="Xy"/>
+      <Node type="universe" in="Xy" universeId="MinCap20MVol2M_NF10" out="Xu"/>
+      <Node type="csrank" in="Xu" out="Xk"/>
+      <Node type="rolling_sum" in="Hd" window="6" out="Phsd"/>
+      <Node type="rolling_sum" in="Ht" window="6" out="Phst"/>
+      <Node type="div" in="Phsd,Phst" out="Phr"/>
+      <Node type="rolling_decay" in="Phr" window="24" out="Phy"/>
+      <Node type="universe" in="Phy" universeId="MinCap20MVol2M_NF10" out="Phu"/>
+      <Node type="csrank" in="Phu" out="Phk"/>
+      <Node type="add" in="Hk,Xk" out="s1"/>
+      <Node type="add" in="s1,Phk" out="s2"/>
+      <Node type="add" in="s2,Phk" out="sf"/>
+      <Node type="load_template_data" name="bsc.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="2" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="6|12" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="I2"/>
+      <Node type="add" in="sf,Ib|sf,I2" out="s"/>
+      <Node type="flip" in="s" out="FS"/>
+      <Node type="load_template_data" name="bsc.cex.holding" unit="shares" exchange="all" class="all" out="H"/>
+      <Node type="load_template_data" name="bsc.cex.concentration" exchange="all" class="all" out="C"/>
+      <Node type="load_template_data" name="bsc.cex.top_share" exchange="all" class="all" out="T"/>
+      <Node type="rolling_zscore" in="H" window="480" out="ZH"/>
+      <Node type="rolling_zscore" in="C" window="168" out="ZC"/>
+      <Node type="rolling_zscore" in="T" window="168" out="ZT"/>
+      <Node type="universe" in="ZH" universeId="MinCap20MVol2M_NF10" out="UH"/>
+      <Node type="universe" in="ZC" universeId="MinCap20MVol2M_NF10" out="UC"/>
+      <Node type="universe" in="ZT" universeId="MinCap20MVol2M_NF10" out="UT"/>
+      <Node type="csrank" in="UH" out="RH"/>
+      <Node type="csrank" in="UC" out="RC"/>
+      <Node type="csrank" in="UT" out="RT"/>
+      <Node type="flip" in="RH" out="FH"/>
+      <Node type="add" in="FH,RC" out="M1"/>
+      <Node type="add" in="M1,RT" out="M0"/>
+      <Node type="rolling_decay" in="M0" window="168" out="M"/>
+      <Node type="add" in="FS,M|FS,FS" out="A"/>
+      <Node type="universe" in="A" universeId="MinCap20MVol2M_NF10" out="Au"/>
+      <Node type="csznormalize" in="Au" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1548 · bitmeta · af-bsc-flow-holding-c7 select2 · set 5
+- Title: bsc 137 flow legs (hot breadth day and 6h, crossvenue) plus the fast Binance deposits leg of set 1516 (decay 6|12, weight 1|2), with or without the 137 holding mix
+- Sentence: Bsc coins whose deposits spread over many hot wallets and venues while a burst of fresh coins lands on Binance within hours are being prepared for sale; short them and long the coins that leave exchanges quietly.
+- Params: `{"db.window": "12", "s.in": "sf,Ib", "A.in": "FS,FS"}`
+- Pool corr: 0.421369789347834  ·  mine: 0.2811695900850556
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.91 | 0.1 | 36.74 | 300.47 | 12.93 | 3.52 | 18.0 | 18.0 |
+| semiOS | 3.25 | 0.17 | 46.11 | 299.26 | 8.98 | 4.21 | 33.0 | 36.0 |
+| Total | 2.29 | 0.12 | 39.86 | 300.05 | 12.93 | 3.75 | 23.0 | 24.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 3.82 | 0.2 | 103.26 | 277.73 | 12.24 | 10.19 |
+| 2022 | 0.57 | 0.03 | 7.52 | 317.35 | 12.93 | 0.65 |
+| 2023 | 2.1 | 0.11 | 21.36 | 308.42 | 6.85 | 1.9 |
+| 2024 | 1.15 | 0.06 | 14.87 | 298.27 | 9.25 | 1.37 |
+| 2025 | 3.44 | 0.18 | 51.87 | 309.69 | 8.98 | 4.59 |
+| 2026 | 2.87 | 0.15 | 40.28 | 288.86 | 5.53 | 3.82 |
+| IS | 1.91 | 0.1 | 36.74 | 300.47 | 12.93 | 3.52 |
+| semiOS | 3.25 | 0.17 | 46.11 | 299.26 | 8.98 | 4.21 |
+| Total | 2.29 | 0.12 | 39.86 | 300.05 | 12.93 | 3.75 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="bsc.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="24" out="rg"/>
+      <Node type="load_template_data" name="bsc.cex.wallets" side="in" exchange="all" class="hot" out="Hi"/>
+      <Node type="load_template_data" name="bsc.cex.wallets" side="out" exchange="all" class="hot" out="Ho"/>
+      <Node type="flip" in="Ho" out="Hn"/>
+      <Node type="add" in="Hi,Hn" out="Hd"/>
+      <Node type="add" in="Hi,Ho" out="Ht"/>
+      <Node type="rolling_sum" in="Hd" window="24" out="Hsd"/>
+      <Node type="rolling_sum" in="Ht" window="24" out="Hst"/>
+      <Node type="div" in="Hsd,Hst" out="Hr"/>
+      <Node type="rolling_decay" in="Hr" window="72" out="Hy"/>
+      <Node type="universe" in="Hy" universeId="MinCap20MVol2M_NF10" out="Hu"/>
+      <Node type="csrank" in="Hu" out="Hk"/>
+      <Node type="load_template_data" name="bsc.cex.crossvenue" unit="shares" exchange="all" class="all" out="Xx"/>
+      <Node type="rolling_sum" in="Xx" window="24" out="Xsx"/>
+      <Node type="div" in="Xsx,rg" out="Xr"/>
+      <Node type="rolling_decay" in="Xr" window="72" out="Xy"/>
+      <Node type="universe" in="Xy" universeId="MinCap20MVol2M_NF10" out="Xu"/>
+      <Node type="csrank" in="Xu" out="Xk"/>
+      <Node type="rolling_sum" in="Hd" window="6" out="Phsd"/>
+      <Node type="rolling_sum" in="Ht" window="6" out="Phst"/>
+      <Node type="div" in="Phsd,Phst" out="Phr"/>
+      <Node type="rolling_decay" in="Phr" window="24" out="Phy"/>
+      <Node type="universe" in="Phy" universeId="MinCap20MVol2M_NF10" out="Phu"/>
+      <Node type="csrank" in="Phu" out="Phk"/>
+      <Node type="add" in="Hk,Xk" out="s1"/>
+      <Node type="add" in="s1,Phk" out="s2"/>
+      <Node type="add" in="s2,Phk" out="sf"/>
+      <Node type="load_template_data" name="bsc.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="2" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="6|12" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="I2"/>
+      <Node type="add" in="sf,Ib|sf,I2" out="s"/>
+      <Node type="flip" in="s" out="FS"/>
+      <Node type="load_template_data" name="bsc.cex.holding" unit="shares" exchange="all" class="all" out="H"/>
+      <Node type="load_template_data" name="bsc.cex.concentration" exchange="all" class="all" out="C"/>
+      <Node type="load_template_data" name="bsc.cex.top_share" exchange="all" class="all" out="T"/>
+      <Node type="rolling_zscore" in="H" window="480" out="ZH"/>
+      <Node type="rolling_zscore" in="C" window="168" out="ZC"/>
+      <Node type="rolling_zscore" in="T" window="168" out="ZT"/>
+      <Node type="universe" in="ZH" universeId="MinCap20MVol2M_NF10" out="UH"/>
+      <Node type="universe" in="ZC" universeId="MinCap20MVol2M_NF10" out="UC"/>
+      <Node type="universe" in="ZT" universeId="MinCap20MVol2M_NF10" out="UT"/>
+      <Node type="csrank" in="UH" out="RH"/>
+      <Node type="csrank" in="UC" out="RC"/>
+      <Node type="csrank" in="UT" out="RT"/>
+      <Node type="flip" in="RH" out="FH"/>
+      <Node type="add" in="FH,RC" out="M1"/>
+      <Node type="add" in="M1,RT" out="M0"/>
+      <Node type="rolling_decay" in="M0" window="168" out="M"/>
+      <Node type="add" in="FS,M|FS,FS" out="A"/>
+      <Node type="universe" in="A" universeId="MinCap20MVol2M_NF10" out="Au"/>
+      <Node type="csznormalize" in="Au" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1549 · bitmeta · af-bsc-flow-holding-c7 select2 · set 6
+- Title: bsc 137 flow legs (hot breadth day and 6h, crossvenue) plus the fast Binance deposits leg of set 1516 (decay 6|12, weight 1|2), with or without the 137 holding mix
+- Sentence: Bsc coins whose deposits spread over many hot wallets and venues while a burst of fresh coins lands on Binance within hours are being prepared for sale; short them and long the coins that leave exchanges quietly.
+- Params: `{"db.window": "12", "s.in": "sf,I2", "A.in": "FS,M"}`
+- Pool corr: 0.26975115669433475  ·  mine: 0.34123108926230383
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.72 | 0.09 | 30.74 | 363.53 | 15.34 | 2.38 | 17.0 | 18.0 |
+| semiOS | 4.78 | 0.25 | 67.44 | 348.39 | 6.56 | 5.31 | 31.0 | 32.0 |
+| Total | 2.48 | 0.13 | 42.94 | 358.46 | 15.34 | 3.36 | 21.0 | 22.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 3.06 | 0.16 | 79.2 | 341.86 | 11.92 | 6.35 |
+| 2022 | 1.15 | 0.06 | 15.91 | 382.21 | 15.34 | 1.14 |
+| 2023 | 2.29 | 0.12 | 24.01 | 375.49 | 9.85 | 1.75 |
+| 2024 | 0.38 | 0.02 | 3.68 | 354.39 | 11.29 | 0.28 |
+| 2025 | 4.97 | 0.26 | 70.28 | 369.18 | 5.61 | 5.22 |
+| 2026 | 4.01 | 0.21 | 64.57 | 327.63 | 6.56 | 5.4 |
+| IS | 1.72 | 0.09 | 30.74 | 363.53 | 15.34 | 2.38 |
+| semiOS | 4.78 | 0.25 | 67.44 | 348.39 | 6.56 | 5.31 |
+| Total | 2.48 | 0.13 | 42.94 | 358.46 | 15.34 | 3.36 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="bsc.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="24" out="rg"/>
+      <Node type="load_template_data" name="bsc.cex.wallets" side="in" exchange="all" class="hot" out="Hi"/>
+      <Node type="load_template_data" name="bsc.cex.wallets" side="out" exchange="all" class="hot" out="Ho"/>
+      <Node type="flip" in="Ho" out="Hn"/>
+      <Node type="add" in="Hi,Hn" out="Hd"/>
+      <Node type="add" in="Hi,Ho" out="Ht"/>
+      <Node type="rolling_sum" in="Hd" window="24" out="Hsd"/>
+      <Node type="rolling_sum" in="Ht" window="24" out="Hst"/>
+      <Node type="div" in="Hsd,Hst" out="Hr"/>
+      <Node type="rolling_decay" in="Hr" window="72" out="Hy"/>
+      <Node type="universe" in="Hy" universeId="MinCap20MVol2M_NF10" out="Hu"/>
+      <Node type="csrank" in="Hu" out="Hk"/>
+      <Node type="load_template_data" name="bsc.cex.crossvenue" unit="shares" exchange="all" class="all" out="Xx"/>
+      <Node type="rolling_sum" in="Xx" window="24" out="Xsx"/>
+      <Node type="div" in="Xsx,rg" out="Xr"/>
+      <Node type="rolling_decay" in="Xr" window="72" out="Xy"/>
+      <Node type="universe" in="Xy" universeId="MinCap20MVol2M_NF10" out="Xu"/>
+      <Node type="csrank" in="Xu" out="Xk"/>
+      <Node type="rolling_sum" in="Hd" window="6" out="Phsd"/>
+      <Node type="rolling_sum" in="Ht" window="6" out="Phst"/>
+      <Node type="div" in="Phsd,Phst" out="Phr"/>
+      <Node type="rolling_decay" in="Phr" window="24" out="Phy"/>
+      <Node type="universe" in="Phy" universeId="MinCap20MVol2M_NF10" out="Phu"/>
+      <Node type="csrank" in="Phu" out="Phk"/>
+      <Node type="add" in="Hk,Xk" out="s1"/>
+      <Node type="add" in="s1,Phk" out="s2"/>
+      <Node type="add" in="s2,Phk" out="sf"/>
+      <Node type="load_template_data" name="bsc.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="2" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="6|12" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="I2"/>
+      <Node type="add" in="sf,Ib|sf,I2" out="s"/>
+      <Node type="flip" in="s" out="FS"/>
+      <Node type="load_template_data" name="bsc.cex.holding" unit="shares" exchange="all" class="all" out="H"/>
+      <Node type="load_template_data" name="bsc.cex.concentration" exchange="all" class="all" out="C"/>
+      <Node type="load_template_data" name="bsc.cex.top_share" exchange="all" class="all" out="T"/>
+      <Node type="rolling_zscore" in="H" window="480" out="ZH"/>
+      <Node type="rolling_zscore" in="C" window="168" out="ZC"/>
+      <Node type="rolling_zscore" in="T" window="168" out="ZT"/>
+      <Node type="universe" in="ZH" universeId="MinCap20MVol2M_NF10" out="UH"/>
+      <Node type="universe" in="ZC" universeId="MinCap20MVol2M_NF10" out="UC"/>
+      <Node type="universe" in="ZT" universeId="MinCap20MVol2M_NF10" out="UT"/>
+      <Node type="csrank" in="UH" out="RH"/>
+      <Node type="csrank" in="UC" out="RC"/>
+      <Node type="csrank" in="UT" out="RT"/>
+      <Node type="flip" in="RH" out="FH"/>
+      <Node type="add" in="FH,RC" out="M1"/>
+      <Node type="add" in="M1,RT" out="M0"/>
+      <Node type="rolling_decay" in="M0" window="168" out="M"/>
+      <Node type="add" in="FS,M|FS,FS" out="A"/>
+      <Node type="universe" in="A" universeId="MinCap20MVol2M_NF10" out="Au"/>
+      <Node type="csznormalize" in="Au" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1559 · bitmeta · af-bsc-flow-holding-c7 select3 · set 0
+- Title: set 1549 (137 flow legs + fast Binance deposits x2 + holding mix, pnl corr 0.71 with 137) with Binance leg x2|x3, decay 8|12 and the holding-mix inventory on all|binance|offshore venues to move it away from 137
+- Sentence: Bsc coins whose deposits spread over many hot wallets and venues while a burst of fresh coins lands on Binance within hours are being prepared for sale; short them and long the coins that leave exchanges quietly.
+- Params: `{"db.window": "8", "s.in": "sf,I2", "H.exchange": "all"}`
+- Pool corr: 0.2826865645549097  ·  mine: 0.960766207175455
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.91 | 0.1 | 35.3 | 419.97 | 12.8 | 2.37 | 17.0 | 18.0 |
+| semiOS | 4.59 | 0.24 | 67.53 | 400.98 | 6.68 | 4.62 | 31.0 | 32.0 |
+| Total | 2.67 | 0.14 | 46.03 | 413.62 | 12.8 | 3.12 | 21.0 | 23.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 3.63 | 0.19 | 89.65 | 393.73 | 10.54 | 6.24 |
+| 2022 | 1.53 | 0.08 | 21.17 | 438.16 | 12.8 | 1.32 |
+| 2023 | 2.67 | 0.14 | 27.89 | 435.53 | 8.95 | 1.75 |
+| 2024 | 0.19 | 0.01 | 2.41 | 412.3 | 11.31 | 0.16 |
+| 2025 | 4.78 | 0.25 | 68.78 | 425.32 | 6.25 | 4.43 |
+| 2026 | 4.2 | 0.22 | 66.26 | 376.66 | 6.68 | 4.82 |
+| IS | 1.91 | 0.1 | 35.3 | 419.97 | 12.8 | 2.37 |
+| semiOS | 4.59 | 0.24 | 67.53 | 400.98 | 6.68 | 4.62 |
+| Total | 2.67 | 0.14 | 46.03 | 413.62 | 12.8 | 3.12 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="bsc.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="24" out="rg"/>
+      <Node type="load_template_data" name="bsc.cex.wallets" side="in" exchange="all" class="hot" out="Hi"/>
+      <Node type="load_template_data" name="bsc.cex.wallets" side="out" exchange="all" class="hot" out="Ho"/>
+      <Node type="flip" in="Ho" out="Hn"/>
+      <Node type="add" in="Hi,Hn" out="Hd"/>
+      <Node type="add" in="Hi,Ho" out="Ht"/>
+      <Node type="rolling_sum" in="Hd" window="24" out="Hsd"/>
+      <Node type="rolling_sum" in="Ht" window="24" out="Hst"/>
+      <Node type="div" in="Hsd,Hst" out="Hr"/>
+      <Node type="rolling_decay" in="Hr" window="72" out="Hy"/>
+      <Node type="universe" in="Hy" universeId="MinCap20MVol2M_NF10" out="Hu"/>
+      <Node type="csrank" in="Hu" out="Hk"/>
+      <Node type="load_template_data" name="bsc.cex.crossvenue" unit="shares" exchange="all" class="all" out="Xx"/>
+      <Node type="rolling_sum" in="Xx" window="24" out="Xsx"/>
+      <Node type="div" in="Xsx,rg" out="Xr"/>
+      <Node type="rolling_decay" in="Xr" window="72" out="Xy"/>
+      <Node type="universe" in="Xy" universeId="MinCap20MVol2M_NF10" out="Xu"/>
+      <Node type="csrank" in="Xu" out="Xk"/>
+      <Node type="rolling_sum" in="Hd" window="6" out="Phsd"/>
+      <Node type="rolling_sum" in="Ht" window="6" out="Phst"/>
+      <Node type="div" in="Phsd,Phst" out="Phr"/>
+      <Node type="rolling_decay" in="Phr" window="24" out="Phy"/>
+      <Node type="universe" in="Phy" universeId="MinCap20MVol2M_NF10" out="Phu"/>
+      <Node type="csrank" in="Phu" out="Phk"/>
+      <Node type="add" in="Hk,Xk" out="s1"/>
+      <Node type="add" in="s1,Phk" out="s2"/>
+      <Node type="add" in="s2,Phk" out="sf"/>
+      <Node type="load_template_data" name="bsc.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="2" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="8|12" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="I2"/>
+      <Node type="add" in="I2,Ib" out="I3"/>
+      <Node type="add" in="sf,I2|sf,I3" out="s"/>
+      <Node type="flip" in="s" out="FS"/>
+      <Node type="load_template_data" name="bsc.cex.holding" unit="shares" exchange="all|binance|offshore" class="all" out="H"/>
+      <Node type="load_template_data" name="bsc.cex.concentration" exchange="all" class="all" out="C"/>
+      <Node type="load_template_data" name="bsc.cex.top_share" exchange="all" class="all" out="T"/>
+      <Node type="rolling_zscore" in="H" window="480" out="ZH"/>
+      <Node type="rolling_zscore" in="C" window="168" out="ZC"/>
+      <Node type="rolling_zscore" in="T" window="168" out="ZT"/>
+      <Node type="universe" in="ZH" universeId="MinCap20MVol2M_NF10" out="UH"/>
+      <Node type="universe" in="ZC" universeId="MinCap20MVol2M_NF10" out="UC"/>
+      <Node type="universe" in="ZT" universeId="MinCap20MVol2M_NF10" out="UT"/>
+      <Node type="csrank" in="UH" out="RH"/>
+      <Node type="csrank" in="UC" out="RC"/>
+      <Node type="csrank" in="UT" out="RT"/>
+      <Node type="flip" in="RH" out="FH"/>
+      <Node type="add" in="FH,RC" out="M1"/>
+      <Node type="add" in="M1,RT" out="M0"/>
+      <Node type="rolling_decay" in="M0" window="168" out="M"/>
+      <Node type="add" in="FS,M" out="A"/>
+      <Node type="universe" in="A" universeId="MinCap20MVol2M_NF10" out="Au"/>
+      <Node type="csznormalize" in="Au" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1561 · bitmeta · af-bsc-flow-holding-c7 select3 · set 2
+- Title: set 1549 (137 flow legs + fast Binance deposits x2 + holding mix, pnl corr 0.71 with 137) with Binance leg x2|x3, decay 8|12 and the holding-mix inventory on all|binance|offshore venues to move it away from 137
+- Sentence: Bsc coins whose deposits spread over many hot wallets and venues while a burst of fresh coins lands on Binance within hours are being prepared for sale; short them and long the coins that leave exchanges quietly.
+- Params: `{"db.window": "8", "s.in": "sf,I2", "H.exchange": "offshore"}`
+- Pool corr: 0.27939684028535205  ·  mine: 0.9570300306347305
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.91 | 0.1 | 35.58 | 422.46 | 13.14 | 2.38 | 17.0 | 18.0 |
+| semiOS | 4.78 | 0.25 | 68.51 | 405.5 | 6.65 | 4.64 | 31.0 | 32.0 |
+| Total | 2.67 | 0.14 | 46.54 | 416.8 | 13.14 | 3.13 | 21.0 | 23.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 3.63 | 0.19 | 89.74 | 394.05 | 10.56 | 6.24 |
+| 2022 | 1.34 | 0.07 | 19.24 | 439.5 | 13.14 | 1.2 |
+| 2023 | 2.87 | 0.15 | 28.63 | 440.1 | 8.2 | 1.78 |
+| 2024 | 0.38 | 0.02 | 4.66 | 416.09 | 11.2 | 0.31 |
+| 2025 | 4.97 | 0.26 | 71.05 | 431.44 | 5.74 | 4.51 |
+| 2026 | 4.2 | 0.22 | 65.93 | 379.59 | 6.65 | 4.76 |
+| IS | 1.91 | 0.1 | 35.58 | 422.46 | 13.14 | 2.38 |
+| semiOS | 4.78 | 0.25 | 68.51 | 405.5 | 6.65 | 4.64 |
+| Total | 2.67 | 0.14 | 46.54 | 416.8 | 13.14 | 3.13 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="bsc.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="24" out="rg"/>
+      <Node type="load_template_data" name="bsc.cex.wallets" side="in" exchange="all" class="hot" out="Hi"/>
+      <Node type="load_template_data" name="bsc.cex.wallets" side="out" exchange="all" class="hot" out="Ho"/>
+      <Node type="flip" in="Ho" out="Hn"/>
+      <Node type="add" in="Hi,Hn" out="Hd"/>
+      <Node type="add" in="Hi,Ho" out="Ht"/>
+      <Node type="rolling_sum" in="Hd" window="24" out="Hsd"/>
+      <Node type="rolling_sum" in="Ht" window="24" out="Hst"/>
+      <Node type="div" in="Hsd,Hst" out="Hr"/>
+      <Node type="rolling_decay" in="Hr" window="72" out="Hy"/>
+      <Node type="universe" in="Hy" universeId="MinCap20MVol2M_NF10" out="Hu"/>
+      <Node type="csrank" in="Hu" out="Hk"/>
+      <Node type="load_template_data" name="bsc.cex.crossvenue" unit="shares" exchange="all" class="all" out="Xx"/>
+      <Node type="rolling_sum" in="Xx" window="24" out="Xsx"/>
+      <Node type="div" in="Xsx,rg" out="Xr"/>
+      <Node type="rolling_decay" in="Xr" window="72" out="Xy"/>
+      <Node type="universe" in="Xy" universeId="MinCap20MVol2M_NF10" out="Xu"/>
+      <Node type="csrank" in="Xu" out="Xk"/>
+      <Node type="rolling_sum" in="Hd" window="6" out="Phsd"/>
+      <Node type="rolling_sum" in="Ht" window="6" out="Phst"/>
+      <Node type="div" in="Phsd,Phst" out="Phr"/>
+      <Node type="rolling_decay" in="Phr" window="24" out="Phy"/>
+      <Node type="universe" in="Phy" universeId="MinCap20MVol2M_NF10" out="Phu"/>
+      <Node type="csrank" in="Phu" out="Phk"/>
+      <Node type="add" in="Hk,Xk" out="s1"/>
+      <Node type="add" in="s1,Phk" out="s2"/>
+      <Node type="add" in="s2,Phk" out="sf"/>
+      <Node type="load_template_data" name="bsc.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="2" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="8|12" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="I2"/>
+      <Node type="add" in="I2,Ib" out="I3"/>
+      <Node type="add" in="sf,I2|sf,I3" out="s"/>
+      <Node type="flip" in="s" out="FS"/>
+      <Node type="load_template_data" name="bsc.cex.holding" unit="shares" exchange="all|binance|offshore" class="all" out="H"/>
+      <Node type="load_template_data" name="bsc.cex.concentration" exchange="all" class="all" out="C"/>
+      <Node type="load_template_data" name="bsc.cex.top_share" exchange="all" class="all" out="T"/>
+      <Node type="rolling_zscore" in="H" window="480" out="ZH"/>
+      <Node type="rolling_zscore" in="C" window="168" out="ZC"/>
+      <Node type="rolling_zscore" in="T" window="168" out="ZT"/>
+      <Node type="universe" in="ZH" universeId="MinCap20MVol2M_NF10" out="UH"/>
+      <Node type="universe" in="ZC" universeId="MinCap20MVol2M_NF10" out="UC"/>
+      <Node type="universe" in="ZT" universeId="MinCap20MVol2M_NF10" out="UT"/>
+      <Node type="csrank" in="UH" out="RH"/>
+      <Node type="csrank" in="UC" out="RC"/>
+      <Node type="csrank" in="UT" out="RT"/>
+      <Node type="flip" in="RH" out="FH"/>
+      <Node type="add" in="FH,RC" out="M1"/>
+      <Node type="add" in="M1,RT" out="M0"/>
+      <Node type="rolling_decay" in="M0" window="168" out="M"/>
+      <Node type="add" in="FS,M" out="A"/>
+      <Node type="universe" in="A" universeId="MinCap20MVol2M_NF10" out="Au"/>
+      <Node type="csznormalize" in="Au" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1565 · bitmeta · af-bsc-flow-holding-c7 select3 · set 6
+- Title: set 1549 (137 flow legs + fast Binance deposits x2 + holding mix, pnl corr 0.71 with 137) with Binance leg x2|x3, decay 8|12 and the holding-mix inventory on all|binance|offshore venues to move it away from 137
+- Sentence: Bsc coins whose deposits spread over many hot wallets and venues while a burst of fresh coins lands on Binance within hours are being prepared for sale; short them and long the coins that leave exchanges quietly.
+- Params: `{"db.window": "12", "s.in": "sf,I2", "H.exchange": "all"}`
+- Pool corr: 0.26975115669433475  ·  mine: 0.9513814528743219
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.72 | 0.09 | 30.74 | 363.53 | 15.34 | 2.38 | 17.0 | 18.0 |
+| semiOS | 4.78 | 0.25 | 67.44 | 348.39 | 6.56 | 5.31 | 31.0 | 32.0 |
+| Total | 2.48 | 0.13 | 42.94 | 358.46 | 15.34 | 3.36 | 21.0 | 22.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 3.06 | 0.16 | 79.2 | 341.86 | 11.92 | 6.35 |
+| 2022 | 1.15 | 0.06 | 15.91 | 382.21 | 15.34 | 1.14 |
+| 2023 | 2.29 | 0.12 | 24.01 | 375.49 | 9.85 | 1.75 |
+| 2024 | 0.38 | 0.02 | 3.68 | 354.39 | 11.29 | 0.28 |
+| 2025 | 4.97 | 0.26 | 70.28 | 369.18 | 5.61 | 5.22 |
+| 2026 | 4.01 | 0.21 | 64.57 | 327.63 | 6.56 | 5.4 |
+| IS | 1.72 | 0.09 | 30.74 | 363.53 | 15.34 | 2.38 |
+| semiOS | 4.78 | 0.25 | 67.44 | 348.39 | 6.56 | 5.31 |
+| Total | 2.48 | 0.13 | 42.94 | 358.46 | 15.34 | 3.36 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="bsc.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="24" out="rg"/>
+      <Node type="load_template_data" name="bsc.cex.wallets" side="in" exchange="all" class="hot" out="Hi"/>
+      <Node type="load_template_data" name="bsc.cex.wallets" side="out" exchange="all" class="hot" out="Ho"/>
+      <Node type="flip" in="Ho" out="Hn"/>
+      <Node type="add" in="Hi,Hn" out="Hd"/>
+      <Node type="add" in="Hi,Ho" out="Ht"/>
+      <Node type="rolling_sum" in="Hd" window="24" out="Hsd"/>
+      <Node type="rolling_sum" in="Ht" window="24" out="Hst"/>
+      <Node type="div" in="Hsd,Hst" out="Hr"/>
+      <Node type="rolling_decay" in="Hr" window="72" out="Hy"/>
+      <Node type="universe" in="Hy" universeId="MinCap20MVol2M_NF10" out="Hu"/>
+      <Node type="csrank" in="Hu" out="Hk"/>
+      <Node type="load_template_data" name="bsc.cex.crossvenue" unit="shares" exchange="all" class="all" out="Xx"/>
+      <Node type="rolling_sum" in="Xx" window="24" out="Xsx"/>
+      <Node type="div" in="Xsx,rg" out="Xr"/>
+      <Node type="rolling_decay" in="Xr" window="72" out="Xy"/>
+      <Node type="universe" in="Xy" universeId="MinCap20MVol2M_NF10" out="Xu"/>
+      <Node type="csrank" in="Xu" out="Xk"/>
+      <Node type="rolling_sum" in="Hd" window="6" out="Phsd"/>
+      <Node type="rolling_sum" in="Ht" window="6" out="Phst"/>
+      <Node type="div" in="Phsd,Phst" out="Phr"/>
+      <Node type="rolling_decay" in="Phr" window="24" out="Phy"/>
+      <Node type="universe" in="Phy" universeId="MinCap20MVol2M_NF10" out="Phu"/>
+      <Node type="csrank" in="Phu" out="Phk"/>
+      <Node type="add" in="Hk,Xk" out="s1"/>
+      <Node type="add" in="s1,Phk" out="s2"/>
+      <Node type="add" in="s2,Phk" out="sf"/>
+      <Node type="load_template_data" name="bsc.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="2" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="8|12" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="I2"/>
+      <Node type="add" in="I2,Ib" out="I3"/>
+      <Node type="add" in="sf,I2|sf,I3" out="s"/>
+      <Node type="flip" in="s" out="FS"/>
+      <Node type="load_template_data" name="bsc.cex.holding" unit="shares" exchange="all|binance|offshore" class="all" out="H"/>
+      <Node type="load_template_data" name="bsc.cex.concentration" exchange="all" class="all" out="C"/>
+      <Node type="load_template_data" name="bsc.cex.top_share" exchange="all" class="all" out="T"/>
+      <Node type="rolling_zscore" in="H" window="480" out="ZH"/>
+      <Node type="rolling_zscore" in="C" window="168" out="ZC"/>
+      <Node type="rolling_zscore" in="T" window="168" out="ZT"/>
+      <Node type="universe" in="ZH" universeId="MinCap20MVol2M_NF10" out="UH"/>
+      <Node type="universe" in="ZC" universeId="MinCap20MVol2M_NF10" out="UC"/>
+      <Node type="universe" in="ZT" universeId="MinCap20MVol2M_NF10" out="UT"/>
+      <Node type="csrank" in="UH" out="RH"/>
+      <Node type="csrank" in="UC" out="RC"/>
+      <Node type="csrank" in="UT" out="RT"/>
+      <Node type="flip" in="RH" out="FH"/>
+      <Node type="add" in="FH,RC" out="M1"/>
+      <Node type="add" in="M1,RT" out="M0"/>
+      <Node type="rolling_decay" in="M0" window="168" out="M"/>
+      <Node type="add" in="FS,M" out="A"/>
+      <Node type="universe" in="A" universeId="MinCap20MVol2M_NF10" out="Au"/>
+      <Node type="csznormalize" in="Au" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1567 · bitmeta · af-bsc-flow-holding-c7 select3 · set 8
+- Title: set 1549 (137 flow legs + fast Binance deposits x2 + holding mix, pnl corr 0.71 with 137) with Binance leg x2|x3, decay 8|12 and the holding-mix inventory on all|binance|offshore venues to move it away from 137
+- Sentence: Bsc coins whose deposits spread over many hot wallets and venues while a burst of fresh coins lands on Binance within hours are being prepared for sale; short them and long the coins that leave exchanges quietly.
+- Params: `{"db.window": "12", "s.in": "sf,I2", "H.exchange": "offshore"}`
+- Pool corr: 0.27006357498640465  ·  mine: 0.9466277280360486
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.72 | 0.09 | 30.98 | 365.6 | 15.63 | 2.4 | 17.0 | 18.0 |
+| semiOS | 4.78 | 0.25 | 68.47 | 352.28 | 6.55 | 5.32 | 31.0 | 32.0 |
+| Total | 2.48 | 0.13 | 43.44 | 361.14 | 15.63 | 3.37 | 21.0 | 22.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 3.06 | 0.16 | 79.27 | 342.13 | 11.95 | 6.35 |
+| 2022 | 0.96 | 0.05 | 14.0 | 383.24 | 15.63 | 1.0 |
+| 2023 | 2.48 | 0.13 | 24.6 | 379.43 | 9.23 | 1.78 |
+| 2024 | 0.38 | 0.02 | 5.9 | 357.45 | 11.1 | 0.45 |
+| 2025 | 5.16 | 0.27 | 72.56 | 374.43 | 5.07 | 5.31 |
+| 2026 | 4.01 | 0.21 | 64.34 | 330.16 | 6.55 | 5.34 |
+| IS | 1.72 | 0.09 | 30.98 | 365.6 | 15.63 | 2.4 |
+| semiOS | 4.78 | 0.25 | 68.47 | 352.28 | 6.55 | 5.32 |
+| Total | 2.48 | 0.13 | 43.44 | 361.14 | 15.63 | 3.37 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="bsc.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="24" out="rg"/>
+      <Node type="load_template_data" name="bsc.cex.wallets" side="in" exchange="all" class="hot" out="Hi"/>
+      <Node type="load_template_data" name="bsc.cex.wallets" side="out" exchange="all" class="hot" out="Ho"/>
+      <Node type="flip" in="Ho" out="Hn"/>
+      <Node type="add" in="Hi,Hn" out="Hd"/>
+      <Node type="add" in="Hi,Ho" out="Ht"/>
+      <Node type="rolling_sum" in="Hd" window="24" out="Hsd"/>
+      <Node type="rolling_sum" in="Ht" window="24" out="Hst"/>
+      <Node type="div" in="Hsd,Hst" out="Hr"/>
+      <Node type="rolling_decay" in="Hr" window="72" out="Hy"/>
+      <Node type="universe" in="Hy" universeId="MinCap20MVol2M_NF10" out="Hu"/>
+      <Node type="csrank" in="Hu" out="Hk"/>
+      <Node type="load_template_data" name="bsc.cex.crossvenue" unit="shares" exchange="all" class="all" out="Xx"/>
+      <Node type="rolling_sum" in="Xx" window="24" out="Xsx"/>
+      <Node type="div" in="Xsx,rg" out="Xr"/>
+      <Node type="rolling_decay" in="Xr" window="72" out="Xy"/>
+      <Node type="universe" in="Xy" universeId="MinCap20MVol2M_NF10" out="Xu"/>
+      <Node type="csrank" in="Xu" out="Xk"/>
+      <Node type="rolling_sum" in="Hd" window="6" out="Phsd"/>
+      <Node type="rolling_sum" in="Ht" window="6" out="Phst"/>
+      <Node type="div" in="Phsd,Phst" out="Phr"/>
+      <Node type="rolling_decay" in="Phr" window="24" out="Phy"/>
+      <Node type="universe" in="Phy" universeId="MinCap20MVol2M_NF10" out="Phu"/>
+      <Node type="csrank" in="Phu" out="Phk"/>
+      <Node type="add" in="Hk,Xk" out="s1"/>
+      <Node type="add" in="s1,Phk" out="s2"/>
+      <Node type="add" in="s2,Phk" out="sf"/>
+      <Node type="load_template_data" name="bsc.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="2" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="8|12" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="I2"/>
+      <Node type="add" in="I2,Ib" out="I3"/>
+      <Node type="add" in="sf,I2|sf,I3" out="s"/>
+      <Node type="flip" in="s" out="FS"/>
+      <Node type="load_template_data" name="bsc.cex.holding" unit="shares" exchange="all|binance|offshore" class="all" out="H"/>
+      <Node type="load_template_data" name="bsc.cex.concentration" exchange="all" class="all" out="C"/>
+      <Node type="load_template_data" name="bsc.cex.top_share" exchange="all" class="all" out="T"/>
+      <Node type="rolling_zscore" in="H" window="480" out="ZH"/>
+      <Node type="rolling_zscore" in="C" window="168" out="ZC"/>
+      <Node type="rolling_zscore" in="T" window="168" out="ZT"/>
+      <Node type="universe" in="ZH" universeId="MinCap20MVol2M_NF10" out="UH"/>
+      <Node type="universe" in="ZC" universeId="MinCap20MVol2M_NF10" out="UC"/>
+      <Node type="universe" in="ZT" universeId="MinCap20MVol2M_NF10" out="UT"/>
+      <Node type="csrank" in="UH" out="RH"/>
+      <Node type="csrank" in="UC" out="RC"/>
+      <Node type="csrank" in="UT" out="RT"/>
+      <Node type="flip" in="RH" out="FH"/>
+      <Node type="add" in="FH,RC" out="M1"/>
+      <Node type="add" in="M1,RT" out="M0"/>
+      <Node type="rolling_decay" in="M0" window="168" out="M"/>
+      <Node type="add" in="FS,M" out="A"/>
+      <Node type="universe" in="A" universeId="MinCap20MVol2M_NF10" out="Au"/>
+      <Node type="csznormalize" in="Au" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1577 · bitmeta · af-eth-flow-holding-c7 select3 · set 0
+- Title: robust_probe of idea 261 set 2
+- Sentence: Ethereum tokens flowing into custodians and onto Binance within hours, while custodian stock of the token sits high against its month, are being staged for block sales; short them and long the tokens custodians are drawing down.
+- Params: `{"rg.window": "16", "db.window": "4"}`
+- Pool corr: 0.38361185527898134  ·  mine: 0.9808824314240345
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.25 | 0.17 | 68.95 | 861.77 | 11.69 | 2.16 | 30.0 | 30.0 |
+| semiOS | 9.55 | 0.5 | 78.78 | 717.97 | 1.65 | 3.0 | 62.0 | 63.0 |
+| Total | 4.01 | 0.21 | 72.26 | 813.8 | 11.69 | 2.44 | 40.0 | 41.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.87 | 0.15 | 109.09 | 999.75 | 11.69 | 2.99 |
+| 2022 | 4.01 | 0.21 | 58.08 | 840.7 | 3.89 | 1.89 |
+| 2023 | 4.39 | 0.23 | 42.49 | 839.19 | 6.8 | 1.39 |
+| 2024 | 4.2 | 0.22 | 66.34 | 767.17 | 7.18 | 2.37 |
+| 2025 | 9.36 | 0.49 | 72.46 | 696.01 | 1.65 | 2.85 |
+| 2026 | 10.13 | 0.53 | 85.07 | 739.99 | 1.01 | 3.15 |
+| IS | 3.25 | 0.17 | 68.95 | 861.77 | 11.69 | 2.16 |
+| semiOS | 9.55 | 0.5 | 78.78 | 717.97 | 1.65 | 3.0 |
+| Total | 4.01 | 0.21 | 72.26 | 813.8 | 11.69 | 2.44 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="16|24|36" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="1" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="4|6|9" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="Ib2"/>
+      <Node type="add" in="Ib2,Ib" out="Ib3"/>
+      <Node type="add" in="Ic2,Ib2" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="custody" class="all" out="Hc"/>
+      <Node type="rolling_zscore" in="Hc" window="720" out="ZHc"/>
+      <Node type="universe" in="ZHc" universeId="MinCap20MVol2M_NF10" out="UHc"/>
+      <Node type="csrank" in="UHc" out="RHc"/>
+      <Node type="add" in="RHc,RHc" out="RHc2"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1578 · bitmeta · af-eth-flow-holding-c7 select3 · set 1
+- Title: robust_probe of idea 261 set 2
+- Sentence: Ethereum tokens flowing into custodians and onto Binance within hours, while custodian stock of the token sits high against its month, are being staged for block sales; short them and long the tokens custodians are drawing down.
+- Params: `{"rg.window": "16", "db.window": "6"}`
+- Pool corr: 0.37704052046008546  ·  mine: 0.956965447616003
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.25 | 0.17 | 69.03 | 708.2 | 11.92 | 2.66 | 29.0 | 31.0 |
+| semiOS | 9.36 | 0.49 | 77.17 | 577.91 | 1.71 | 3.66 | 61.0 | 63.0 |
+| Total | 3.82 | 0.2 | 71.78 | 664.75 | 11.92 | 2.99 | 40.0 | 41.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.67 | 0.14 | 100.36 | 828.17 | 11.92 | 3.32 |
+| 2022 | 4.01 | 0.21 | 57.15 | 690.39 | 4.22 | 2.27 |
+| 2023 | 4.59 | 0.24 | 44.49 | 695.3 | 6.09 | 1.75 |
+| 2024 | 4.2 | 0.22 | 74.36 | 618.76 | 6.57 | 3.29 |
+| 2025 | 9.17 | 0.48 | 72.84 | 562.96 | 1.71 | 3.54 |
+| 2026 | 9.55 | 0.5 | 81.46 | 592.92 | 1.03 | 3.76 |
+| IS | 3.25 | 0.17 | 69.03 | 708.2 | 11.92 | 2.66 |
+| semiOS | 9.36 | 0.49 | 77.17 | 577.91 | 1.71 | 3.66 |
+| Total | 3.82 | 0.2 | 71.78 | 664.75 | 11.92 | 2.99 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="16|24|36" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="1" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="4|6|9" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="Ib2"/>
+      <Node type="add" in="Ib2,Ib" out="Ib3"/>
+      <Node type="add" in="Ic2,Ib2" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="custody" class="all" out="Hc"/>
+      <Node type="rolling_zscore" in="Hc" window="720" out="ZHc"/>
+      <Node type="universe" in="ZHc" universeId="MinCap20MVol2M_NF10" out="UHc"/>
+      <Node type="csrank" in="UHc" out="RHc"/>
+      <Node type="add" in="RHc,RHc" out="RHc2"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1579 · bitmeta · af-eth-flow-holding-c7 select3 · set 2
+- Title: robust_probe of idea 261 set 2
+- Sentence: Ethereum tokens flowing into custodians and onto Binance within hours, while custodian stock of the token sits high against its month, are being staged for block sales; short them and long the tokens custodians are drawing down.
+- Params: `{"rg.window": "16", "db.window": "9"}`
+- Pool corr: 0.34552460610695623  ·  mine: 0.9154793201396796
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.44 | 0.18 | 70.74 | 589.17 | 9.25 | 3.28 | 28.0 | 31.0 |
+| semiOS | 8.79 | 0.46 | 71.38 | 473.8 | 1.63 | 4.12 | 60.0 | 64.0 |
+| Total | 3.82 | 0.2 | 70.97 | 550.69 | 9.25 | 3.56 | 39.0 | 42.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.67 | 0.14 | 102.62 | 686.32 | 9.25 | 4.1 |
+| 2022 | 4.01 | 0.21 | 57.43 | 582.64 | 4.0 | 2.7 |
+| 2023 | 4.78 | 0.25 | 46.72 | 580.88 | 5.73 | 2.2 |
+| 2024 | 4.39 | 0.23 | 76.36 | 506.66 | 5.74 | 4.13 |
+| 2025 | 8.98 | 0.47 | 70.09 | 463.89 | 1.63 | 4.14 |
+| 2026 | 8.22 | 0.43 | 72.61 | 483.74 | 1.19 | 4.11 |
+| IS | 3.44 | 0.18 | 70.74 | 589.17 | 9.25 | 3.28 |
+| semiOS | 8.79 | 0.46 | 71.38 | 473.8 | 1.63 | 4.12 |
+| Total | 3.82 | 0.2 | 70.97 | 550.69 | 9.25 | 3.56 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="16|24|36" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="1" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="4|6|9" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="Ib2"/>
+      <Node type="add" in="Ib2,Ib" out="Ib3"/>
+      <Node type="add" in="Ic2,Ib2" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="custody" class="all" out="Hc"/>
+      <Node type="rolling_zscore" in="Hc" window="720" out="ZHc"/>
+      <Node type="universe" in="ZHc" universeId="MinCap20MVol2M_NF10" out="UHc"/>
+      <Node type="csrank" in="UHc" out="RHc"/>
+      <Node type="add" in="RHc,RHc" out="RHc2"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1580 · bitmeta · af-eth-flow-holding-c7 select3 · set 3
+- Title: robust_probe of idea 261 set 2
+- Sentence: Ethereum tokens flowing into custodians and onto Binance within hours, while custodian stock of the token sits high against its month, are being staged for block sales; short them and long the tokens custodians are drawing down.
+- Params: `{"rg.window": "24", "db.window": "4"}`
+- Pool corr: 0.39523474389830343  ·  mine: 0.9627860950854393
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.44 | 0.18 | 69.38 | 837.34 | 10.7 | 2.24 | 30.0 | 30.0 |
+| semiOS | 9.36 | 0.49 | 76.78 | 691.82 | 1.7 | 3.04 | 63.0 | 64.0 |
+| Total | 4.01 | 0.21 | 71.88 | 788.79 | 10.7 | 2.51 | 41.0 | 41.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.87 | 0.15 | 107.01 | 981.22 | 10.7 | 2.99 |
+| 2022 | 4.01 | 0.21 | 56.72 | 809.73 | 4.87 | 1.92 |
+| 2023 | 4.39 | 0.23 | 43.52 | 815.86 | 6.31 | 1.46 |
+| 2024 | 4.39 | 0.23 | 70.48 | 742.24 | 7.18 | 2.6 |
+| 2025 | 8.98 | 0.47 | 70.41 | 669.44 | 1.7 | 2.88 |
+| 2026 | 10.13 | 0.53 | 83.11 | 714.26 | 0.95 | 3.19 |
+| IS | 3.44 | 0.18 | 69.38 | 837.34 | 10.7 | 2.24 |
+| semiOS | 9.36 | 0.49 | 76.78 | 691.82 | 1.7 | 3.04 |
+| Total | 4.01 | 0.21 | 71.88 | 788.79 | 10.7 | 2.51 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="16|24|36" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="1" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="4|6|9" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="Ib2"/>
+      <Node type="add" in="Ib2,Ib" out="Ib3"/>
+      <Node type="add" in="Ic2,Ib2" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="custody" class="all" out="Hc"/>
+      <Node type="rolling_zscore" in="Hc" window="720" out="ZHc"/>
+      <Node type="universe" in="ZHc" universeId="MinCap20MVol2M_NF10" out="UHc"/>
+      <Node type="csrank" in="UHc" out="RHc"/>
+      <Node type="add" in="RHc,RHc" out="RHc2"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1581 · bitmeta · af-eth-flow-holding-c7 select3 · set 4
+- Title: robust_probe of idea 261 set 2
+- Sentence: Ethereum tokens flowing into custodians and onto Binance within hours, while custodian stock of the token sits high against its month, are being staged for block sales; short them and long the tokens custodians are drawing down.
+- Params: `{"rg.window": "24", "db.window": "6"}`
+- Pool corr: 0.38902628866387035  ·  mine: 0.9350803458976872
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.25 | 0.17 | 68.29 | 680.96 | 13.35 | 2.73 | 30.0 | 31.0 |
+| semiOS | 9.17 | 0.48 | 74.87 | 551.3 | 1.76 | 3.72 | 62.0 | 64.0 |
+| Total | 3.82 | 0.2 | 70.52 | 637.71 | 13.35 | 3.06 | 40.0 | 42.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.48 | 0.13 | 98.61 | 803.04 | 13.35 | 3.36 |
+| 2022 | 3.82 | 0.2 | 55.09 | 657.25 | 6.05 | 2.3 |
+| 2023 | 4.78 | 0.25 | 45.32 | 669.69 | 5.59 | 1.85 |
+| 2024 | 4.39 | 0.23 | 74.42 | 593.61 | 6.57 | 3.43 |
+| 2025 | 8.98 | 0.47 | 70.23 | 535.87 | 1.76 | 3.59 |
+| 2026 | 9.55 | 0.5 | 79.47 | 566.79 | 1.0 | 3.84 |
+| IS | 3.25 | 0.17 | 68.29 | 680.96 | 13.35 | 2.73 |
+| semiOS | 9.17 | 0.48 | 74.87 | 551.3 | 1.76 | 3.72 |
+| Total | 3.82 | 0.2 | 70.52 | 637.71 | 13.35 | 3.06 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="16|24|36" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="1" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="4|6|9" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="Ib2"/>
+      <Node type="add" in="Ib2,Ib" out="Ib3"/>
+      <Node type="add" in="Ic2,Ib2" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="custody" class="all" out="Hc"/>
+      <Node type="rolling_zscore" in="Hc" window="720" out="ZHc"/>
+      <Node type="universe" in="ZHc" universeId="MinCap20MVol2M_NF10" out="UHc"/>
+      <Node type="csrank" in="UHc" out="RHc"/>
+      <Node type="add" in="RHc,RHc" out="RHc2"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1582 · bitmeta · af-eth-flow-holding-c7 select3 · set 5
+- Title: robust_probe of idea 261 set 2
+- Sentence: Ethereum tokens flowing into custodians and onto Binance within hours, while custodian stock of the token sits high against its month, are being staged for block sales; short them and long the tokens custodians are drawing down.
+- Params: `{"rg.window": "24", "db.window": "9"}`
+- Pool corr: 0.3623913068203309  ·  mine: 0.8940018784100641
+- IR estimated from pnl curve: 0.3105
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.06 | 0.16 | 64.28 | 560.71 | 8.56 | 3.18 | 29.0 | 31.0 |
+| semiOS | 8.6 | 0.45 | 69.08 | 445.97 | 1.73 | 4.24 | 62.0 | 65.0 |
+| Total | 3.63 | 0.19 | 65.9 | 522.44 | 8.56 | 3.53 | 40.0 | 42.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 1.91 | 0.1 | 78.3 | 660.99 | 8.56 | 3.25 |
+| 2022 | 4.01 | 0.21 | 55.81 | 547.43 | 5.77 | 2.79 |
+| 2023 | 4.97 | 0.26 | 47.08 | 553.5 | 4.91 | 2.33 |
+| 2024 | 4.59 | 0.24 | 76.12 | 480.71 | 5.93 | 4.34 |
+| 2025 | 8.79 | 0.46 | 67.17 | 435.47 | 1.73 | 4.23 |
+| 2026 | 8.02 | 0.42 | 70.93 | 456.51 | 1.1 | 4.26 |
+| IS | 3.06 | 0.16 | 64.28 | 560.71 | 8.56 | 3.18 |
+| semiOS | 8.6 | 0.45 | 69.08 | 445.97 | 1.73 | 4.24 |
+| Total | 3.63 | 0.19 | 65.9 | 522.44 | 8.56 | 3.53 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="16|24|36" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="1" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="4|6|9" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="Ib2"/>
+      <Node type="add" in="Ib2,Ib" out="Ib3"/>
+      <Node type="add" in="Ic2,Ib2" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="custody" class="all" out="Hc"/>
+      <Node type="rolling_zscore" in="Hc" window="720" out="ZHc"/>
+      <Node type="universe" in="ZHc" universeId="MinCap20MVol2M_NF10" out="UHc"/>
+      <Node type="csrank" in="UHc" out="RHc"/>
+      <Node type="add" in="RHc,RHc" out="RHc2"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1583 · bitmeta · af-eth-flow-holding-c7 select3 · set 6
+- Title: robust_probe of idea 261 set 2
+- Sentence: Ethereum tokens flowing into custodians and onto Binance within hours, while custodian stock of the token sits high against its month, are being staged for block sales; short them and long the tokens custodians are drawing down.
+- Params: `{"rg.window": "36", "db.window": "4"}`
+- Pool corr: 0.4034366364871444  ·  mine: 0.9511488506155389
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.25 | 0.17 | 70.32 | 818.43 | 13.17 | 2.31 | 31.0 | 31.0 |
+| semiOS | 9.17 | 0.48 | 74.56 | 674.04 | 1.85 | 3.02 | 64.0 | 64.0 |
+| Total | 3.82 | 0.2 | 71.76 | 770.26 | 13.17 | 2.55 | 42.0 | 42.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.87 | 0.15 | 115.46 | 957.39 | 13.17 | 3.3 |
+| 2022 | 3.82 | 0.2 | 53.61 | 789.89 | 5.08 | 1.86 |
+| 2023 | 4.39 | 0.23 | 42.44 | 799.44 | 6.33 | 1.45 |
+| 2024 | 4.39 | 0.23 | 69.99 | 726.72 | 7.18 | 2.64 |
+| 2025 | 8.79 | 0.46 | 68.23 | 654.06 | 1.85 | 2.86 |
+| 2026 | 9.93 | 0.52 | 80.86 | 694.09 | 0.9 | 3.19 |
+| IS | 3.25 | 0.17 | 70.32 | 818.43 | 13.17 | 2.31 |
+| semiOS | 9.17 | 0.48 | 74.56 | 674.04 | 1.85 | 3.02 |
+| Total | 3.82 | 0.2 | 71.76 | 770.26 | 13.17 | 2.55 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="16|24|36" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="1" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="4|6|9" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="Ib2"/>
+      <Node type="add" in="Ib2,Ib" out="Ib3"/>
+      <Node type="add" in="Ic2,Ib2" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="custody" class="all" out="Hc"/>
+      <Node type="rolling_zscore" in="Hc" window="720" out="ZHc"/>
+      <Node type="universe" in="ZHc" universeId="MinCap20MVol2M_NF10" out="UHc"/>
+      <Node type="csrank" in="UHc" out="RHc"/>
+      <Node type="add" in="RHc,RHc" out="RHc2"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1584 · bitmeta · af-eth-flow-holding-c7 select3 · set 7
+- Title: robust_probe of idea 261 set 2
+- Sentence: Ethereum tokens flowing into custodians and onto Binance within hours, while custodian stock of the token sits high against its month, are being staged for block sales; short them and long the tokens custodians are drawing down.
+- Params: `{"rg.window": "36", "db.window": "6"}`
+- Pool corr: 0.4017606581162929  ·  mine: 0.9233716041990215
+- IR estimated from pnl curve: 0.3094
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.06 | 0.16 | 64.89 | 661.9 | 15.84 | 2.67 | 30.0 | 31.0 |
+| semiOS | 8.79 | 0.46 | 71.94 | 533.78 | 1.92 | 3.69 | 63.0 | 65.0 |
+| Total | 3.63 | 0.19 | 67.28 | 619.16 | 15.84 | 3.01 | 41.0 | 42.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.29 | 0.12 | 95.07 | 779.3 | 15.84 | 3.34 |
+| 2022 | 3.63 | 0.19 | 51.59 | 636.82 | 7.32 | 2.22 |
+| 2023 | 4.59 | 0.24 | 43.77 | 652.58 | 5.27 | 1.84 |
+| 2024 | 4.01 | 0.21 | 69.39 | 578.68 | 6.57 | 3.29 |
+| 2025 | 8.6 | 0.45 | 67.34 | 520.22 | 1.92 | 3.55 |
+| 2026 | 9.17 | 0.48 | 76.52 | 547.39 | 0.97 | 3.83 |
+| IS | 3.06 | 0.16 | 64.89 | 661.9 | 15.84 | 2.67 |
+| semiOS | 8.79 | 0.46 | 71.94 | 533.78 | 1.92 | 3.69 |
+| Total | 3.63 | 0.19 | 67.28 | 619.16 | 15.84 | 3.01 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="16|24|36" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="1" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="4|6|9" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="Ib2"/>
+      <Node type="add" in="Ib2,Ib" out="Ib3"/>
+      <Node type="add" in="Ic2,Ib2" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="custody" class="all" out="Hc"/>
+      <Node type="rolling_zscore" in="Hc" window="720" out="ZHc"/>
+      <Node type="universe" in="ZHc" universeId="MinCap20MVol2M_NF10" out="UHc"/>
+      <Node type="csrank" in="UHc" out="RHc"/>
+      <Node type="add" in="RHc,RHc" out="RHc2"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1586 · bitmeta · af-eth-flow-holding-c7 select4 · set 0
+- Title: robust_probe of idea 261 set 5
+- Sentence: Ethereum tokens flowing into custodians and onto Binance within hours, while custodian stock of the token sits high against its month, are being staged for block sales; short them and long the tokens custodians are drawing down.
+- Params: `{"rg.window": "16", "db.window": "4"}`
+- Pool corr: 0.39421765836831074  ·  mine: 0.9808824314240345
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.25 | 0.17 | 64.9 | 971.85 | 10.67 | 1.82 | 29.0 | 30.0 |
+| semiOS | 10.32 | 0.54 | 82.57 | 811.16 | 1.73 | 2.78 | 61.0 | 64.0 |
+| Total | 4.2 | 0.22 | 70.82 | 918.26 | 10.67 | 2.14 | 40.0 | 41.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.48 | 0.13 | 87.04 | 1129.83 | 10.67 | 2.11 |
+| 2022 | 4.39 | 0.23 | 62.01 | 946.38 | 3.36 | 1.8 |
+| 2023 | 4.78 | 0.25 | 44.51 | 944.71 | 6.15 | 1.29 |
+| 2024 | 4.2 | 0.22 | 66.26 | 866.22 | 7.18 | 2.1 |
+| 2025 | 10.13 | 0.53 | 78.35 | 791.09 | 1.73 | 2.71 |
+| 2026 | 10.51 | 0.55 | 86.77 | 831.3 | 1.31 | 2.86 |
+| IS | 3.25 | 0.17 | 64.9 | 971.85 | 10.67 | 1.82 |
+| semiOS | 10.32 | 0.54 | 82.57 | 811.16 | 1.73 | 2.78 |
+| Total | 4.2 | 0.22 | 70.82 | 918.26 | 10.67 | 2.14 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="16|24|36" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="1" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="4|6|9" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="Ib2"/>
+      <Node type="add" in="Ib2,Ib" out="Ib3"/>
+      <Node type="add" in="Ic2,Ib3" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="custody" class="all" out="Hc"/>
+      <Node type="rolling_zscore" in="Hc" window="720" out="ZHc"/>
+      <Node type="universe" in="ZHc" universeId="MinCap20MVol2M_NF10" out="UHc"/>
+      <Node type="csrank" in="UHc" out="RHc"/>
+      <Node type="add" in="RHc,RHc" out="RHc2"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1587 · bitmeta · af-eth-flow-holding-c7 select4 · set 1
+- Title: robust_probe of idea 261 set 5
+- Sentence: Ethereum tokens flowing into custodians and onto Binance within hours, while custodian stock of the token sits high against its month, are being staged for block sales; short them and long the tokens custodians are drawing down.
+- Params: `{"rg.window": "16", "db.window": "6"}`
+- Pool corr: 0.3746697943215574  ·  mine: 0.9487046994530977
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.44 | 0.18 | 65.21 | 791.89 | 9.27 | 2.27 | 28.0 | 31.0 |
+| semiOS | 9.93 | 0.52 | 80.72 | 649.17 | 1.75 | 3.4 | 60.0 | 65.0 |
+| Total | 4.2 | 0.22 | 70.42 | 744.3 | 9.27 | 2.65 | 39.0 | 42.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.29 | 0.12 | 78.45 | 923.71 | 9.27 | 2.33 |
+| 2022 | 4.39 | 0.23 | 60.79 | 771.57 | 3.46 | 2.16 |
+| 2023 | 4.97 | 0.26 | 46.86 | 779.03 | 5.48 | 1.65 |
+| 2024 | 4.39 | 0.23 | 75.0 | 693.07 | 6.57 | 2.96 |
+| 2025 | 10.13 | 0.53 | 78.7 | 635.8 | 1.75 | 3.39 |
+| 2026 | 9.74 | 0.51 | 82.69 | 662.61 | 1.33 | 3.42 |
+| IS | 3.44 | 0.18 | 65.21 | 791.89 | 9.27 | 2.27 |
+| semiOS | 9.93 | 0.52 | 80.72 | 649.17 | 1.75 | 3.4 |
+| Total | 4.2 | 0.22 | 70.42 | 744.3 | 9.27 | 2.65 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="16|24|36" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="1" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="4|6|9" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="Ib2"/>
+      <Node type="add" in="Ib2,Ib" out="Ib3"/>
+      <Node type="add" in="Ic2,Ib3" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="custody" class="all" out="Hc"/>
+      <Node type="rolling_zscore" in="Hc" window="720" out="ZHc"/>
+      <Node type="universe" in="ZHc" universeId="MinCap20MVol2M_NF10" out="UHc"/>
+      <Node type="csrank" in="UHc" out="RHc"/>
+      <Node type="add" in="RHc,RHc" out="RHc2"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1588 · bitmeta · af-eth-flow-holding-c7 select4 · set 2
+- Title: robust_probe of idea 261 set 5
+- Sentence: Ethereum tokens flowing into custodians and onto Binance within hours, while custodian stock of the token sits high against its month, are being staged for block sales; short them and long the tokens custodians are drawing down.
+- Params: `{"rg.window": "16", "db.window": "9"}`
+- Pool corr: 0.35191965033469563  ·  mine: 0.9043469982142925
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.25 | 0.17 | 65.44 | 653.01 | 7.99 | 2.77 | 28.0 | 31.0 |
+| semiOS | 9.17 | 0.48 | 73.74 | 527.6 | 1.67 | 3.83 | 59.0 | 65.0 |
+| Total | 4.01 | 0.21 | 68.22 | 611.18 | 7.99 | 3.13 | 38.0 | 42.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.1 | 0.11 | 76.22 | 755.75 | 7.99 | 2.76 |
+| 2022 | 4.39 | 0.23 | 61.23 | 646.51 | 3.36 | 2.59 |
+| 2023 | 5.35 | 0.28 | 49.26 | 646.64 | 5.37 | 2.09 |
+| 2024 | 4.59 | 0.24 | 75.22 | 562.96 | 6.09 | 3.66 |
+| 2025 | 9.74 | 0.51 | 75.26 | 519.25 | 1.67 | 3.97 |
+| 2026 | 8.02 | 0.42 | 72.16 | 535.99 | 1.39 | 3.69 |
+| IS | 3.25 | 0.17 | 65.44 | 653.01 | 7.99 | 2.77 |
+| semiOS | 9.17 | 0.48 | 73.74 | 527.6 | 1.67 | 3.83 |
+| Total | 4.01 | 0.21 | 68.22 | 611.18 | 7.99 | 3.13 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="16|24|36" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="1" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="4|6|9" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="Ib2"/>
+      <Node type="add" in="Ib2,Ib" out="Ib3"/>
+      <Node type="add" in="Ic2,Ib3" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="custody" class="all" out="Hc"/>
+      <Node type="rolling_zscore" in="Hc" window="720" out="ZHc"/>
+      <Node type="universe" in="ZHc" universeId="MinCap20MVol2M_NF10" out="UHc"/>
+      <Node type="csrank" in="UHc" out="RHc"/>
+      <Node type="add" in="RHc,RHc" out="RHc2"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1589 · bitmeta · af-eth-flow-holding-c7 select4 · set 3
+- Title: robust_probe of idea 261 set 5
+- Sentence: Ethereum tokens flowing into custodians and onto Binance within hours, while custodian stock of the token sits high against its month, are being staged for block sales; short them and long the tokens custodians are drawing down.
+- Params: `{"rg.window": "24", "db.window": "4"}`
+- Pool corr: 0.39594318001385387  ·  mine: 0.9623154846827598
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.44 | 0.18 | 65.24 | 943.78 | 9.88 | 1.89 | 30.0 | 31.0 |
+| semiOS | 10.13 | 0.53 | 80.26 | 781.24 | 1.96 | 2.81 | 63.0 | 65.0 |
+| Total | 4.2 | 0.22 | 70.28 | 889.56 | 9.88 | 2.2 | 41.0 | 42.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.48 | 0.13 | 85.8 | 1106.18 | 9.88 | 2.13 |
+| 2022 | 4.59 | 0.24 | 60.32 | 911.04 | 3.64 | 1.81 |
+| 2023 | 4.78 | 0.25 | 45.45 | 917.39 | 5.62 | 1.36 |
+| 2024 | 4.39 | 0.23 | 69.63 | 840.2 | 7.18 | 2.27 |
+| 2025 | 9.93 | 0.52 | 76.16 | 760.76 | 1.96 | 2.74 |
+| 2026 | 10.51 | 0.55 | 84.32 | 801.78 | 1.04 | 2.88 |
+| IS | 3.44 | 0.18 | 65.24 | 943.78 | 9.88 | 1.89 |
+| semiOS | 10.13 | 0.53 | 80.26 | 781.24 | 1.96 | 2.81 |
+| Total | 4.2 | 0.22 | 70.28 | 889.56 | 9.88 | 2.2 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="16|24|36" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="1" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="4|6|9" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="Ib2"/>
+      <Node type="add" in="Ib2,Ib" out="Ib3"/>
+      <Node type="add" in="Ic2,Ib3" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="custody" class="all" out="Hc"/>
+      <Node type="rolling_zscore" in="Hc" window="720" out="ZHc"/>
+      <Node type="universe" in="ZHc" universeId="MinCap20MVol2M_NF10" out="UHc"/>
+      <Node type="csrank" in="UHc" out="RHc"/>
+      <Node type="add" in="RHc,RHc" out="RHc2"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1590 · bitmeta · af-eth-flow-holding-c7 select4 · set 4
+- Title: robust_probe of idea 261 set 5
+- Sentence: Ethereum tokens flowing into custodians and onto Binance within hours, while custodian stock of the token sits high against its month, are being staged for block sales; short them and long the tokens custodians are drawing down.
+- Params: `{"rg.window": "24", "db.window": "6"}`
+- Pool corr: 0.37858308136246244  ·  mine: 0.9264652263196805
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.25 | 0.17 | 64.5 | 761.5 | 9.71 | 2.34 | 29.0 | 31.0 |
+| semiOS | 9.74 | 0.51 | 78.08 | 618.64 | 1.93 | 3.46 | 61.0 | 66.0 |
+| Total | 4.01 | 0.21 | 69.06 | 713.86 | 9.71 | 2.72 | 40.0 | 42.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.1 | 0.11 | 76.74 | 895.93 | 9.71 | 2.35 |
+| 2022 | 4.2 | 0.22 | 58.62 | 733.84 | 5.51 | 2.19 |
+| 2023 | 5.16 | 0.27 | 47.51 | 749.64 | 5.0 | 1.74 |
+| 2024 | 4.39 | 0.23 | 75.4 | 666.39 | 6.57 | 3.1 |
+| 2025 | 9.74 | 0.51 | 75.86 | 604.85 | 1.93 | 3.44 |
+| 2026 | 9.74 | 0.51 | 80.25 | 632.49 | 1.06 | 3.48 |
+| IS | 3.25 | 0.17 | 64.5 | 761.5 | 9.71 | 2.34 |
+| semiOS | 9.74 | 0.51 | 78.08 | 618.64 | 1.93 | 3.46 |
+| Total | 4.01 | 0.21 | 69.06 | 713.86 | 9.71 | 2.72 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="16|24|36" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="1" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="4|6|9" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="Ib2"/>
+      <Node type="add" in="Ib2,Ib" out="Ib3"/>
+      <Node type="add" in="Ic2,Ib3" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="custody" class="all" out="Hc"/>
+      <Node type="rolling_zscore" in="Hc" window="720" out="ZHc"/>
+      <Node type="universe" in="ZHc" universeId="MinCap20MVol2M_NF10" out="UHc"/>
+      <Node type="csrank" in="UHc" out="RHc"/>
+      <Node type="add" in="RHc,RHc" out="RHc2"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1591 · bitmeta · af-eth-flow-holding-c7 select4 · set 5
+- Title: robust_probe of idea 261 set 5
+- Sentence: Ethereum tokens flowing into custodians and onto Binance within hours, while custodian stock of the token sits high against its month, are being staged for block sales; short them and long the tokens custodians are drawing down.
+- Params: `{"rg.window": "24", "db.window": "9"}`
+- Pool corr: 0.3474537884936492  ·  mine: 0.8833241174107441
+- IR estimated from pnl curve: 0.3131
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.06 | 0.16 | 58.93 | 621.24 | 9.31 | 2.67 | 28.0 | 31.0 |
+| semiOS | 8.98 | 0.47 | 71.12 | 496.1 | 1.78 | 3.93 | 60.0 | 66.0 |
+| Total | 3.63 | 0.19 | 63.01 | 579.5 | 9.31 | 3.09 | 39.0 | 43.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 1.34 | 0.07 | 51.54 | 727.31 | 9.31 | 1.94 |
+| 2022 | 4.39 | 0.23 | 59.3 | 606.7 | 5.02 | 2.68 |
+| 2023 | 5.35 | 0.28 | 49.48 | 615.43 | 4.51 | 2.2 |
+| 2024 | 4.59 | 0.24 | 75.58 | 535.32 | 6.47 | 3.87 |
+| 2025 | 9.55 | 0.5 | 72.14 | 487.17 | 1.78 | 4.06 |
+| 2026 | 8.02 | 0.42 | 70.03 | 505.07 | 1.12 | 3.8 |
+| IS | 3.06 | 0.16 | 58.93 | 621.24 | 9.31 | 2.67 |
+| semiOS | 8.98 | 0.47 | 71.12 | 496.1 | 1.78 | 3.93 |
+| Total | 3.63 | 0.19 | 63.01 | 579.5 | 9.31 | 3.09 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="16|24|36" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="1" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="4|6|9" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="Ib2"/>
+      <Node type="add" in="Ib2,Ib" out="Ib3"/>
+      <Node type="add" in="Ic2,Ib3" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="custody" class="all" out="Hc"/>
+      <Node type="rolling_zscore" in="Hc" window="720" out="ZHc"/>
+      <Node type="universe" in="ZHc" universeId="MinCap20MVol2M_NF10" out="UHc"/>
+      <Node type="csrank" in="UHc" out="RHc"/>
+      <Node type="add" in="RHc,RHc" out="RHc2"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1592 · bitmeta · af-eth-flow-holding-c7 select4 · set 6
+- Title: robust_probe of idea 261 set 5
+- Sentence: Ethereum tokens flowing into custodians and onto Binance within hours, while custodian stock of the token sits high against its month, are being staged for block sales; short them and long the tokens custodians are drawing down.
+- Params: `{"rg.window": "36", "db.window": "4"}`
+- Pool corr: 0.4157453473970677  ·  mine: 0.944724496513694
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.44 | 0.18 | 67.5 | 921.98 | 9.6 | 1.98 | 30.0 | 31.0 |
+| semiOS | 9.74 | 0.51 | 77.91 | 760.71 | 2.19 | 2.8 | 64.0 | 65.0 |
+| Total | 4.2 | 0.22 | 71.0 | 868.19 | 9.6 | 2.26 | 41.0 | 42.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.87 | 0.15 | 99.61 | 1079.58 | 9.6 | 2.53 |
+| 2022 | 4.2 | 0.22 | 57.05 | 888.4 | 4.26 | 1.76 |
+| 2023 | 4.78 | 0.25 | 44.33 | 898.2 | 5.67 | 1.35 |
+| 2024 | 4.39 | 0.23 | 69.22 | 821.45 | 7.18 | 2.31 |
+| 2025 | 9.55 | 0.5 | 73.79 | 743.04 | 2.19 | 2.72 |
+| 2026 | 10.32 | 0.54 | 82.02 | 778.45 | 1.29 | 2.89 |
+| IS | 3.44 | 0.18 | 67.5 | 921.98 | 9.6 | 1.98 |
+| semiOS | 9.74 | 0.51 | 77.91 | 760.71 | 2.19 | 2.8 |
+| Total | 4.2 | 0.22 | 71.0 | 868.19 | 9.6 | 2.26 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="16|24|36" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="1" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="4|6|9" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="Ib2"/>
+      <Node type="add" in="Ib2,Ib" out="Ib3"/>
+      <Node type="add" in="Ic2,Ib3" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="custody" class="all" out="Hc"/>
+      <Node type="rolling_zscore" in="Hc" window="720" out="ZHc"/>
+      <Node type="universe" in="ZHc" universeId="MinCap20MVol2M_NF10" out="UHc"/>
+      <Node type="csrank" in="UHc" out="RHc"/>
+      <Node type="add" in="RHc,RHc" out="RHc2"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1593 · bitmeta · af-eth-flow-holding-c7 select4 · set 7
+- Title: robust_probe of idea 261 set 5
+- Sentence: Ethereum tokens flowing into custodians and onto Binance within hours, while custodian stock of the token sits high against its month, are being staged for block sales; short them and long the tokens custodians are drawing down.
+- Params: `{"rg.window": "36", "db.window": "6"}`
+- Pool corr: 0.4020644334653986  ·  mine: 0.9082962792067789
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.25 | 0.17 | 63.07 | 739.74 | 10.78 | 2.34 | 29.0 | 31.0 |
+| semiOS | 9.36 | 0.49 | 74.94 | 598.53 | 2.26 | 3.42 | 62.0 | 66.0 |
+| Total | 3.82 | 0.2 | 67.07 | 692.64 | 10.78 | 2.7 | 40.0 | 43.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.29 | 0.12 | 81.63 | 868.29 | 10.78 | 2.58 |
+| 2022 | 3.82 | 0.2 | 54.55 | 710.83 | 6.86 | 2.1 |
+| 2023 | 4.97 | 0.26 | 45.89 | 729.52 | 4.89 | 1.72 |
+| 2024 | 4.2 | 0.22 | 70.48 | 650.09 | 6.57 | 2.97 |
+| 2025 | 9.36 | 0.49 | 72.67 | 586.78 | 2.26 | 3.39 |
+| 2026 | 9.36 | 0.49 | 77.18 | 610.34 | 1.36 | 3.46 |
+| IS | 3.25 | 0.17 | 63.07 | 739.74 | 10.78 | 2.34 |
+| semiOS | 9.36 | 0.49 | 74.94 | 598.53 | 2.26 | 3.42 |
+| Total | 3.82 | 0.2 | 67.07 | 692.64 | 10.78 | 2.7 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="16|24|36" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="1" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="4|6|9" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="Ib2"/>
+      <Node type="add" in="Ib2,Ib" out="Ib3"/>
+      <Node type="add" in="Ic2,Ib3" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="custody" class="all" out="Hc"/>
+      <Node type="rolling_zscore" in="Hc" window="720" out="ZHc"/>
+      <Node type="universe" in="ZHc" universeId="MinCap20MVol2M_NF10" out="UHc"/>
+      <Node type="csrank" in="UHc" out="RHc"/>
+      <Node type="add" in="RHc,RHc" out="RHc2"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1594 · bitmeta · af-eth-flow-holding-c7 select4 · set 8
+- Title: robust_probe of idea 261 set 5
+- Sentence: Ethereum tokens flowing into custodians and onto Binance within hours, while custodian stock of the token sits high against its month, are being staged for block sales; short them and long the tokens custodians are drawing down.
+- Params: `{"rg.window": "36", "db.window": "9"}`
+- Pool corr: 0.3590130850062832  ·  mine: 0.8685893360289483
+- IR estimated from pnl curve: 0.3156
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.06 | 0.16 | 60.94 | 600.21 | 9.15 | 2.82 | 29.0 | 32.0 |
+| semiOS | 8.6 | 0.45 | 67.24 | 475.94 | 1.86 | 3.88 | 61.0 | 67.0 |
+| Total | 3.63 | 0.19 | 63.06 | 558.76 | 9.15 | 3.17 | 39.0 | 43.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 1.72 | 0.09 | 66.99 | 703.57 | 9.15 | 2.61 |
+| 2022 | 4.01 | 0.21 | 57.44 | 581.82 | 6.02 | 2.7 |
+| 2023 | 5.16 | 0.27 | 46.82 | 594.22 | 4.76 | 2.16 |
+| 2024 | 4.39 | 0.23 | 72.66 | 521.02 | 6.91 | 3.82 |
+| 2025 | 8.98 | 0.47 | 68.54 | 468.9 | 1.86 | 4.0 |
+| 2026 | 7.64 | 0.4 | 65.9 | 483.02 | 1.41 | 3.74 |
+| IS | 3.06 | 0.16 | 60.94 | 600.21 | 9.15 | 2.82 |
+| semiOS | 8.6 | 0.45 | 67.24 | 475.94 | 1.86 | 3.88 |
+| Total | 3.63 | 0.19 | 63.06 | 558.76 | 9.15 | 3.17 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="16|24|36" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="1" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="4|6|9" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="Ib2"/>
+      <Node type="add" in="Ib2,Ib" out="Ib3"/>
+      <Node type="add" in="Ic2,Ib3" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="custody" class="all" out="Hc"/>
+      <Node type="rolling_zscore" in="Hc" window="720" out="ZHc"/>
+      <Node type="universe" in="ZHc" universeId="MinCap20MVol2M_NF10" out="UHc"/>
+      <Node type="csrank" in="UHc" out="RHc"/>
+      <Node type="add" in="RHc,RHc" out="RHc2"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1595 · bitmeta · af-bsc-flow-holding-c7 select4 · set 0
+- Title: set 1559 (pnl corr 0.70-0.71 with 137) with holding z 480|1620, holding-mix decay 168|336 and the 6h breadth leg x2|x1, to loosen the tie to 137
+- Sentence: Bsc coins whose deposits spread over many hot wallets and venues while a burst of fresh coins lands on Binance within hours are being prepared for sale; short them and long the coins that leave exchanges quietly.
+- Params: `{"sf.in": "s2,Phk", "ZH.window": "480", "M.window": "168"}`
+- Pool corr: 0.2826865645549097  ·  mine: 1.0
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.91 | 0.1 | 35.3 | 419.97 | 12.8 | 2.37 | 17.0 | 18.0 |
+| semiOS | 4.59 | 0.24 | 67.53 | 400.98 | 6.68 | 4.62 | 31.0 | 32.0 |
+| Total | 2.67 | 0.14 | 46.03 | 413.62 | 12.8 | 3.12 | 21.0 | 23.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 3.63 | 0.19 | 89.65 | 393.73 | 10.54 | 6.24 |
+| 2022 | 1.53 | 0.08 | 21.17 | 438.16 | 12.8 | 1.32 |
+| 2023 | 2.67 | 0.14 | 27.89 | 435.53 | 8.95 | 1.75 |
+| 2024 | 0.19 | 0.01 | 2.41 | 412.3 | 11.31 | 0.16 |
+| 2025 | 4.78 | 0.25 | 68.78 | 425.32 | 6.25 | 4.43 |
+| 2026 | 4.2 | 0.22 | 66.26 | 376.66 | 6.68 | 4.82 |
+| IS | 1.91 | 0.1 | 35.3 | 419.97 | 12.8 | 2.37 |
+| semiOS | 4.59 | 0.24 | 67.53 | 400.98 | 6.68 | 4.62 |
+| Total | 2.67 | 0.14 | 46.03 | 413.62 | 12.8 | 3.12 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="bsc.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="24" out="rg"/>
+      <Node type="load_template_data" name="bsc.cex.wallets" side="in" exchange="all" class="hot" out="Hi"/>
+      <Node type="load_template_data" name="bsc.cex.wallets" side="out" exchange="all" class="hot" out="Ho"/>
+      <Node type="flip" in="Ho" out="Hn"/>
+      <Node type="add" in="Hi,Hn" out="Hd"/>
+      <Node type="add" in="Hi,Ho" out="Ht"/>
+      <Node type="rolling_sum" in="Hd" window="24" out="Hsd"/>
+      <Node type="rolling_sum" in="Ht" window="24" out="Hst"/>
+      <Node type="div" in="Hsd,Hst" out="Hr"/>
+      <Node type="rolling_decay" in="Hr" window="72" out="Hy"/>
+      <Node type="universe" in="Hy" universeId="MinCap20MVol2M_NF10" out="Hu"/>
+      <Node type="csrank" in="Hu" out="Hk"/>
+      <Node type="load_template_data" name="bsc.cex.crossvenue" unit="shares" exchange="all" class="all" out="Xx"/>
+      <Node type="rolling_sum" in="Xx" window="24" out="Xsx"/>
+      <Node type="div" in="Xsx,rg" out="Xr"/>
+      <Node type="rolling_decay" in="Xr" window="72" out="Xy"/>
+      <Node type="universe" in="Xy" universeId="MinCap20MVol2M_NF10" out="Xu"/>
+      <Node type="csrank" in="Xu" out="Xk"/>
+      <Node type="rolling_sum" in="Hd" window="6" out="Phsd"/>
+      <Node type="rolling_sum" in="Ht" window="6" out="Phst"/>
+      <Node type="div" in="Phsd,Phst" out="Phr"/>
+      <Node type="rolling_decay" in="Phr" window="24" out="Phy"/>
+      <Node type="universe" in="Phy" universeId="MinCap20MVol2M_NF10" out="Phu"/>
+      <Node type="csrank" in="Phu" out="Phk"/>
+      <Node type="add" in="Hk,Xk" out="s1"/>
+      <Node type="add" in="s1,Phk" out="s2"/>
+      <Node type="add" in="s2,Phk|s1,Phk" out="sf"/>
+      <Node type="load_template_data" name="bsc.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="2" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="8" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="I2"/>
+      <Node type="add" in="I2,Ib" out="I3"/>
+      <Node type="add" in="sf,I2" out="s"/>
+      <Node type="flip" in="s" out="FS"/>
+      <Node type="load_template_data" name="bsc.cex.holding" unit="shares" exchange="all" class="all" out="H"/>
+      <Node type="load_template_data" name="bsc.cex.concentration" exchange="all" class="all" out="C"/>
+      <Node type="load_template_data" name="bsc.cex.top_share" exchange="all" class="all" out="T"/>
+      <Node type="rolling_zscore" in="H" window="480|1620" out="ZH"/>
+      <Node type="rolling_zscore" in="C" window="168" out="ZC"/>
+      <Node type="rolling_zscore" in="T" window="168" out="ZT"/>
+      <Node type="universe" in="ZH" universeId="MinCap20MVol2M_NF10" out="UH"/>
+      <Node type="universe" in="ZC" universeId="MinCap20MVol2M_NF10" out="UC"/>
+      <Node type="universe" in="ZT" universeId="MinCap20MVol2M_NF10" out="UT"/>
+      <Node type="csrank" in="UH" out="RH"/>
+      <Node type="csrank" in="UC" out="RC"/>
+      <Node type="csrank" in="UT" out="RT"/>
+      <Node type="flip" in="RH" out="FH"/>
+      <Node type="add" in="FH,RC" out="M1"/>
+      <Node type="add" in="M1,RT" out="M0"/>
+      <Node type="rolling_decay" in="M0" window="168|336" out="M"/>
+      <Node type="add" in="FS,M" out="A"/>
+      <Node type="universe" in="A" universeId="MinCap20MVol2M_NF10" out="Au"/>
+      <Node type="csznormalize" in="Au" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1605 · bitmeta · af-eth-flow-holding-c7 select5 · set 2
+- Title: sweep of idea 261 set 3
+- Sentence: Ethereum tokens flowing into custodians and onto Binance within hours, while custodian stock of the token sits high against its month, are being staged for block sales; short them and long the tokens custodians are drawing down.
+- Params: `{"rg.window": "16", "db.window": "9"}`
+- Pool corr: 0.27799695686867704  ·  mine: 0.9396594837103137
+- IR estimated from pnl curve: 0.2600
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.06 | 0.16 | 63.13 | 695.76 | 8.49 | 2.48 | 22.0 | 24.0 |
+| semiOS | 7.64 | 0.4 | 66.28 | 576.6 | 2.2 | 3.16 | 50.0 | 56.0 |
+| Total | 3.63 | 0.19 | 64.18 | 656.03 | 8.49 | 2.7 | 31.0 | 35.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.67 | 0.14 | 88.37 | 795.56 | 8.49 | 3.04 |
+| 2022 | 3.06 | 0.16 | 50.4 | 688.59 | 7.11 | 2.01 |
+| 2023 | 4.2 | 0.22 | 47.73 | 683.76 | 5.31 | 1.91 |
+| 2024 | 3.63 | 0.19 | 66.12 | 615.0 | 8.22 | 2.95 |
+| 2025 | 8.41 | 0.44 | 73.33 | 563.45 | 1.83 | 3.57 |
+| 2026 | 5.92 | 0.31 | 59.16 | 589.8 | 2.2 | 2.75 |
+| IS | 3.06 | 0.16 | 63.13 | 695.76 | 8.49 | 2.48 |
+| semiOS | 7.64 | 0.4 | 66.28 | 576.6 | 2.2 | 3.16 |
+| Total | 3.63 | 0.19 | 64.18 | 656.03 | 8.49 | 2.7 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="16|24|36" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="1" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="4|6|9" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="Ib2"/>
+      <Node type="add" in="Ib2,Ib" out="Ib3"/>
+      <Node type="add" in="Ic2,Ib3" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="custody" class="all" out="Hc"/>
+      <Node type="rolling_zscore" in="Hc" window="720" out="ZHc"/>
+      <Node type="universe" in="ZHc" universeId="MinCap20MVol2M_NF10" out="UHc"/>
+      <Node type="csrank" in="UHc" out="RHc"/>
+      <Node type="add" in="RHc,RHc" out="RHc2"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHc" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1620 · bitmeta · af-eth-flow-holding-c7 select6 · set 0
+- Title: eth custody deposits x2 + inventory z720 (from 1577) with a different fast leg in place of Binance deposits, Binance top share falling 3h | Binance share-of-inventory rising 2h | korea net deposits long, custody 24|48h
+- Sentence: Ethereum tokens flowing into custodians while the largest Binance wallet hands coins to trading wallets or Binance gathers more of the exchange stock are being staged for sale; short them, long the tokens custodians release.
+- Params: `{"rfc.window": "24", "s1.in": "Ic2,X1"}`
+- Pool corr: 0.4760907039972293  ·  mine: 0.6165105206952715
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.44 | 0.18 | 76.61 | 638.32 | 19.85 | 3.24 | 30.0 | 29.0 |
+| semiOS | 10.13 | 0.53 | 79.64 | 584.77 | 2.11 | 3.75 | 63.0 | 59.0 |
+| Total | 4.01 | 0.21 | 77.59 | 620.45 | 19.85 | 3.41 | 41.0 | 39.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 3.06 | 0.16 | 123.48 | 693.62 | 17.99 | 4.88 |
+| 2022 | 4.2 | 0.22 | 61.3 | 654.83 | 7.58 | 2.56 |
+| 2023 | 5.92 | 0.31 | 66.16 | 619.03 | 4.96 | 2.93 |
+| 2024 | 3.06 | 0.16 | 55.33 | 585.63 | 19.85 | 2.59 |
+| 2025 | 11.65 | 0.61 | 96.65 | 573.38 | 1.39 | 4.62 |
+| 2026 | 6.69 | 0.35 | 62.62 | 596.2 | 2.11 | 2.88 |
+| IS | 3.44 | 0.18 | 76.61 | 638.32 | 19.85 | 3.24 |
+| semiOS | 10.13 | 0.53 | 79.64 | 584.77 | 2.11 | 3.75 |
+| Total | 4.01 | 0.21 | 77.59 | 620.45 | 19.85 | 3.41 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="24" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24|48" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.top_share" exchange="binance" class="all" out="To"/>
+      <Node type="rolling_delta" in="To" window="3" out="dTo"/>
+      <Node type="rolling_decay" in="dTo" window="8" out="do"/>
+      <Node type="universe" in="do" universeId="MinCap20MVol2M_NF10" out="dou"/>
+      <Node type="csrank" in="dou" out="Ro"/>
+      <Node type="flip" in="Ro" out="RoN"/>
+      <Node type="add" in="RoN,RoN" out="X1"/>
+      <Node type="load_template_data" name="eth.cex.share" exchange="binance" class="all" out="Sb"/>
+      <Node type="rolling_delta" in="Sb" window="2" out="dSb"/>
+      <Node type="rolling_decay" in="dSb" window="12" out="dSd"/>
+      <Node type="universe" in="dSd" universeId="MinCap20MVol2M_NF10" out="dSu"/>
+      <Node type="csrank" in="dSu" out="RS"/>
+      <Node type="add" in="RS,RS" out="X2"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="net" unit="shares" scope="exchange" exchange="korea" class="all" out="Kn"/>
+      <Node type="rolling_sum" in="Kn" window="2" out="rkn"/>
+      <Node type="div" in="rkn,rg" out="kr"/>
+      <Node type="rolling_decay" in="kr" window="48" out="kd"/>
+      <Node type="universe" in="kd" universeId="MinCap20MVol2M_NF10" out="ku"/>
+      <Node type="csrank" in="ku" out="Kk"/>
+      <Node type="flip" in="Kk" out="Kf"/>
+      <Node type="add" in="Kf,Kf" out="X3"/>
+      <Node type="add" in="Ic2,X1|Ic2,X2|Ic2,X3" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1621 · bitmeta · af-eth-flow-holding-c7 select6 · set 1
+- Title: eth custody deposits x2 + inventory z720 (from 1577) with a different fast leg in place of Binance deposits, Binance top share falling 3h | Binance share-of-inventory rising 2h | korea net deposits long, custody 24|48h
+- Sentence: Ethereum tokens flowing into custodians while the largest Binance wallet hands coins to trading wallets or Binance gathers more of the exchange stock are being staged for sale; short them, long the tokens custodians release.
+- Params: `{"rfc.window": "24", "s1.in": "Ic2,X2"}`
+- Pool corr: 0.4634987454852661  ·  mine: 0.6061694135741282
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.25 | 0.17 | 69.28 | 631.92 | 12.2 | 2.97 | 30.0 | 30.0 |
+| semiOS | 8.98 | 0.47 | 67.16 | 609.14 | 2.18 | 3.07 | 64.0 | 63.0 |
+| Total | 4.01 | 0.21 | 68.6 | 624.32 | 12.2 | 3.01 | 41.0 | 41.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.67 | 0.14 | 101.35 | 706.64 | 12.2 | 3.93 |
+| 2022 | 4.2 | 0.22 | 56.54 | 634.71 | 5.01 | 2.44 |
+| 2023 | 5.54 | 0.29 | 57.64 | 606.48 | 6.86 | 2.6 |
+| 2024 | 3.44 | 0.18 | 61.72 | 579.76 | 10.41 | 2.92 |
+| 2025 | 10.51 | 0.55 | 86.09 | 579.43 | 1.67 | 4.07 |
+| 2026 | 5.54 | 0.29 | 48.25 | 638.89 | 2.18 | 2.07 |
+| IS | 3.25 | 0.17 | 69.28 | 631.92 | 12.2 | 2.97 |
+| semiOS | 8.98 | 0.47 | 67.16 | 609.14 | 2.18 | 3.07 |
+| Total | 4.01 | 0.21 | 68.6 | 624.32 | 12.2 | 3.01 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="24" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24|48" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.top_share" exchange="binance" class="all" out="To"/>
+      <Node type="rolling_delta" in="To" window="3" out="dTo"/>
+      <Node type="rolling_decay" in="dTo" window="8" out="do"/>
+      <Node type="universe" in="do" universeId="MinCap20MVol2M_NF10" out="dou"/>
+      <Node type="csrank" in="dou" out="Ro"/>
+      <Node type="flip" in="Ro" out="RoN"/>
+      <Node type="add" in="RoN,RoN" out="X1"/>
+      <Node type="load_template_data" name="eth.cex.share" exchange="binance" class="all" out="Sb"/>
+      <Node type="rolling_delta" in="Sb" window="2" out="dSb"/>
+      <Node type="rolling_decay" in="dSb" window="12" out="dSd"/>
+      <Node type="universe" in="dSd" universeId="MinCap20MVol2M_NF10" out="dSu"/>
+      <Node type="csrank" in="dSu" out="RS"/>
+      <Node type="add" in="RS,RS" out="X2"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="net" unit="shares" scope="exchange" exchange="korea" class="all" out="Kn"/>
+      <Node type="rolling_sum" in="Kn" window="2" out="rkn"/>
+      <Node type="div" in="rkn,rg" out="kr"/>
+      <Node type="rolling_decay" in="kr" window="48" out="kd"/>
+      <Node type="universe" in="kd" universeId="MinCap20MVol2M_NF10" out="ku"/>
+      <Node type="csrank" in="ku" out="Kk"/>
+      <Node type="flip" in="Kk" out="Kf"/>
+      <Node type="add" in="Kf,Kf" out="X3"/>
+      <Node type="add" in="Ic2,X1|Ic2,X2|Ic2,X3" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1623 · bitmeta · af-eth-flow-holding-c7 select6 · set 3
+- Title: eth custody deposits x2 + inventory z720 (from 1577) with a different fast leg in place of Binance deposits, Binance top share falling 3h | Binance share-of-inventory rising 2h | korea net deposits long, custody 24|48h
+- Sentence: Ethereum tokens flowing into custodians while the largest Binance wallet hands coins to trading wallets or Binance gathers more of the exchange stock are being staged for sale; short them, long the tokens custodians release.
+- Params: `{"rfc.window": "48", "s1.in": "Ic2,X1"}`
+- Pool corr: 0.450431754948676  ·  mine: 0.603606232584234
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.25 | 0.17 | 74.38 | 620.42 | 21.32 | 3.23 | 30.0 | 29.0 |
+| semiOS | 9.55 | 0.5 | 76.71 | 565.08 | 2.46 | 3.74 | 64.0 | 59.0 |
+| Total | 4.01 | 0.21 | 75.16 | 601.96 | 21.32 | 3.4 | 41.0 | 39.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 3.06 | 0.16 | 122.15 | 680.25 | 14.82 | 4.92 |
+| 2022 | 4.01 | 0.21 | 58.63 | 637.41 | 7.5 | 2.52 |
+| 2023 | 5.73 | 0.3 | 65.56 | 600.32 | 4.64 | 2.99 |
+| 2024 | 2.67 | 0.14 | 51.19 | 563.54 | 21.32 | 2.49 |
+| 2025 | 11.27 | 0.59 | 93.25 | 551.13 | 1.85 | 4.64 |
+| 2026 | 6.3 | 0.33 | 60.16 | 579.08 | 2.46 | 2.85 |
+| IS | 3.25 | 0.17 | 74.38 | 620.42 | 21.32 | 3.23 |
+| semiOS | 9.55 | 0.5 | 76.71 | 565.08 | 2.46 | 3.74 |
+| Total | 4.01 | 0.21 | 75.16 | 601.96 | 21.32 | 3.4 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="24" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24|48" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.top_share" exchange="binance" class="all" out="To"/>
+      <Node type="rolling_delta" in="To" window="3" out="dTo"/>
+      <Node type="rolling_decay" in="dTo" window="8" out="do"/>
+      <Node type="universe" in="do" universeId="MinCap20MVol2M_NF10" out="dou"/>
+      <Node type="csrank" in="dou" out="Ro"/>
+      <Node type="flip" in="Ro" out="RoN"/>
+      <Node type="add" in="RoN,RoN" out="X1"/>
+      <Node type="load_template_data" name="eth.cex.share" exchange="binance" class="all" out="Sb"/>
+      <Node type="rolling_delta" in="Sb" window="2" out="dSb"/>
+      <Node type="rolling_decay" in="dSb" window="12" out="dSd"/>
+      <Node type="universe" in="dSd" universeId="MinCap20MVol2M_NF10" out="dSu"/>
+      <Node type="csrank" in="dSu" out="RS"/>
+      <Node type="add" in="RS,RS" out="X2"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="net" unit="shares" scope="exchange" exchange="korea" class="all" out="Kn"/>
+      <Node type="rolling_sum" in="Kn" window="2" out="rkn"/>
+      <Node type="div" in="rkn,rg" out="kr"/>
+      <Node type="rolling_decay" in="kr" window="48" out="kd"/>
+      <Node type="universe" in="kd" universeId="MinCap20MVol2M_NF10" out="ku"/>
+      <Node type="csrank" in="ku" out="Kk"/>
+      <Node type="flip" in="Kk" out="Kf"/>
+      <Node type="add" in="Kf,Kf" out="X3"/>
+      <Node type="add" in="Ic2,X1|Ic2,X2|Ic2,X3" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1624 · bitmeta · af-eth-flow-holding-c7 select6 · set 4
+- Title: eth custody deposits x2 + inventory z720 (from 1577) with a different fast leg in place of Binance deposits, Binance top share falling 3h | Binance share-of-inventory rising 2h | korea net deposits long, custody 24|48h
+- Sentence: Ethereum tokens flowing into custodians while the largest Binance wallet hands coins to trading wallets or Binance gathers more of the exchange stock are being staged for sale; short them, long the tokens custodians release.
+- Params: `{"rfc.window": "48", "s1.in": "Ic2,X2"}`
+- Pool corr: 0.43103902850091347  ·  mine: 0.5934309850229862
+- IR estimated from pnl curve: 0.2849
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.06 | 0.16 | 60.25 | 613.38 | 13.79 | 2.68 | 30.0 | 30.0 |
+| semiOS | 8.6 | 0.45 | 65.48 | 590.43 | 2.54 | 3.09 | 65.0 | 62.0 |
+| Total | 3.63 | 0.19 | 62.05 | 605.72 | 13.79 | 2.82 | 42.0 | 40.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.1 | 0.11 | 73.24 | 686.06 | 13.79 | 2.92 |
+| 2022 | 4.01 | 0.21 | 54.41 | 619.08 | 5.05 | 2.41 |
+| 2023 | 5.35 | 0.28 | 56.8 | 589.54 | 6.59 | 2.64 |
+| 2024 | 3.25 | 0.17 | 56.86 | 558.75 | 10.41 | 2.79 |
+| 2025 | 10.13 | 0.53 | 82.54 | 558.61 | 2.01 | 4.05 |
+| 2026 | 5.16 | 0.27 | 48.44 | 622.29 | 2.54 | 2.13 |
+| IS | 3.06 | 0.16 | 60.25 | 613.38 | 13.79 | 2.68 |
+| semiOS | 8.6 | 0.45 | 65.48 | 590.43 | 2.54 | 3.09 |
+| Total | 3.63 | 0.19 | 62.05 | 605.72 | 13.79 | 2.82 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="24" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24|48" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.top_share" exchange="binance" class="all" out="To"/>
+      <Node type="rolling_delta" in="To" window="3" out="dTo"/>
+      <Node type="rolling_decay" in="dTo" window="8" out="do"/>
+      <Node type="universe" in="do" universeId="MinCap20MVol2M_NF10" out="dou"/>
+      <Node type="csrank" in="dou" out="Ro"/>
+      <Node type="flip" in="Ro" out="RoN"/>
+      <Node type="add" in="RoN,RoN" out="X1"/>
+      <Node type="load_template_data" name="eth.cex.share" exchange="binance" class="all" out="Sb"/>
+      <Node type="rolling_delta" in="Sb" window="2" out="dSb"/>
+      <Node type="rolling_decay" in="dSb" window="12" out="dSd"/>
+      <Node type="universe" in="dSd" universeId="MinCap20MVol2M_NF10" out="dSu"/>
+      <Node type="csrank" in="dSu" out="RS"/>
+      <Node type="add" in="RS,RS" out="X2"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="net" unit="shares" scope="exchange" exchange="korea" class="all" out="Kn"/>
+      <Node type="rolling_sum" in="Kn" window="2" out="rkn"/>
+      <Node type="div" in="rkn,rg" out="kr"/>
+      <Node type="rolling_decay" in="kr" window="48" out="kd"/>
+      <Node type="universe" in="kd" universeId="MinCap20MVol2M_NF10" out="ku"/>
+      <Node type="csrank" in="ku" out="Kk"/>
+      <Node type="flip" in="Kk" out="Kf"/>
+      <Node type="add" in="Kf,Kf" out="X3"/>
+      <Node type="add" in="Ic2,X1|Ic2,X2|Ic2,X3" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1627 · bitmeta · af-bsc-flow-holding-c7 select6 · set 1
+- Title: set 1559 (bsc 137 flow legs + fast Binance deposits x2 + holding mix, 0.70-0.71 with 137) plus a bsc custody deposits leg (48h, decay 12) x1|x2 to pull it off 137, breadth leg x2|x1, Binance decay 8|12
+- Sentence: Bsc coins whose deposits spread over many hot wallets and venues while a burst of fresh coins lands on Binance within hours are being prepared for sale; short them and long the coins that leave exchanges quietly.
+- Params: `{"sf.in": "s2,Phk", "db.window": "8", "s.in": "s0,Ic2"}`
+- Pool corr: 0.25350250048731926  ·  mine: 0.8866711627346014
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.53 | 0.08 | 32.11 | 387.67 | 16.4 | 2.28 | 17.0 | 17.0 |
+| semiOS | 4.78 | 0.25 | 72.94 | 389.17 | 6.53 | 5.2 | 30.0 | 33.0 |
+| Total | 2.48 | 0.13 | 45.63 | 388.16 | 16.4 | 3.25 | 21.0 | 23.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 3.63 | 0.19 | 96.11 | 382.08 | 9.53 | 6.89 |
+| 2022 | 0.96 | 0.05 | 14.17 | 400.46 | 12.34 | 0.97 |
+| 2023 | 1.91 | 0.1 | 19.36 | 386.86 | 8.07 | 1.37 |
+| 2024 | -0.19 | -0.01 | -1.78 | 381.16 | 16.4 | -0.13 |
+| 2025 | 4.59 | 0.24 | 60.62 | 410.8 | 6.53 | 4.04 |
+| 2026 | 5.54 | 0.29 | 85.28 | 367.57 | 4.92 | 6.36 |
+| IS | 1.53 | 0.08 | 32.11 | 387.67 | 16.4 | 2.28 |
+| semiOS | 4.78 | 0.25 | 72.94 | 389.17 | 6.53 | 5.2 |
+| Total | 2.48 | 0.13 | 45.63 | 388.16 | 16.4 | 3.25 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="bsc.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="24" out="rg"/>
+      <Node type="load_template_data" name="bsc.cex.wallets" side="in" exchange="all" class="hot" out="Hi"/>
+      <Node type="load_template_data" name="bsc.cex.wallets" side="out" exchange="all" class="hot" out="Ho"/>
+      <Node type="flip" in="Ho" out="Hn"/>
+      <Node type="add" in="Hi,Hn" out="Hd"/>
+      <Node type="add" in="Hi,Ho" out="Ht"/>
+      <Node type="rolling_sum" in="Hd" window="24" out="Hsd"/>
+      <Node type="rolling_sum" in="Ht" window="24" out="Hst"/>
+      <Node type="div" in="Hsd,Hst" out="Hr"/>
+      <Node type="rolling_decay" in="Hr" window="72" out="Hy"/>
+      <Node type="universe" in="Hy" universeId="MinCap20MVol2M_NF10" out="Hu"/>
+      <Node type="csrank" in="Hu" out="Hk"/>
+      <Node type="load_template_data" name="bsc.cex.crossvenue" unit="shares" exchange="all" class="all" out="Xx"/>
+      <Node type="rolling_sum" in="Xx" window="24" out="Xsx"/>
+      <Node type="div" in="Xsx,rg" out="Xr"/>
+      <Node type="rolling_decay" in="Xr" window="72" out="Xy"/>
+      <Node type="universe" in="Xy" universeId="MinCap20MVol2M_NF10" out="Xu"/>
+      <Node type="csrank" in="Xu" out="Xk"/>
+      <Node type="rolling_sum" in="Hd" window="6" out="Phsd"/>
+      <Node type="rolling_sum" in="Ht" window="6" out="Phst"/>
+      <Node type="div" in="Phsd,Phst" out="Phr"/>
+      <Node type="rolling_decay" in="Phr" window="24" out="Phy"/>
+      <Node type="universe" in="Phy" universeId="MinCap20MVol2M_NF10" out="Phu"/>
+      <Node type="csrank" in="Phu" out="Phk"/>
+      <Node type="add" in="Hk,Xk" out="s1"/>
+      <Node type="add" in="s1,Phk" out="s2"/>
+      <Node type="add" in="s2,Phk|s1,Phk" out="sf"/>
+      <Node type="load_template_data" name="bsc.cex.flow" side="in" unit="shares" scope="exchange" exchange="binance" class="all" out="Fb"/>
+      <Node type="rolling_sum" in="Fb" window="2" out="rfb"/>
+      <Node type="div" in="rfb,rg" out="rb"/>
+      <Node type="rolling_decay" in="rb" window="8|12" out="db"/>
+      <Node type="universe" in="db" universeId="MinCap20MVol2M_NF10" out="ub"/>
+      <Node type="csrank" in="ub" out="Ib"/>
+      <Node type="add" in="Ib,Ib" out="I2"/>
+      <Node type="add" in="I2,Ib" out="I3"/>
+      <Node type="load_template_data" name="bsc.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="48" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dcu"/>
+      <Node type="universe" in="dcu" universeId="MinCap20MVol2M_NF10" out="ucu"/>
+      <Node type="csrank" in="ucu" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="add" in="sf,I2" out="s0"/>
+      <Node type="add" in="s0,Ic|s0,Ic2" out="s"/>
+      <Node type="flip" in="s" out="FS"/>
+      <Node type="load_template_data" name="bsc.cex.holding" unit="shares" exchange="all" class="all" out="H"/>
+      <Node type="load_template_data" name="bsc.cex.concentration" exchange="all" class="all" out="C"/>
+      <Node type="load_template_data" name="bsc.cex.top_share" exchange="all" class="all" out="T"/>
+      <Node type="rolling_zscore" in="H" window="480" out="ZH"/>
+      <Node type="rolling_zscore" in="C" window="168" out="ZC"/>
+      <Node type="rolling_zscore" in="T" window="168" out="ZT"/>
+      <Node type="universe" in="ZH" universeId="MinCap20MVol2M_NF10" out="UH"/>
+      <Node type="universe" in="ZC" universeId="MinCap20MVol2M_NF10" out="UC"/>
+      <Node type="universe" in="ZT" universeId="MinCap20MVol2M_NF10" out="UT"/>
+      <Node type="csrank" in="UH" out="RH"/>
+      <Node type="csrank" in="UC" out="RC"/>
+      <Node type="csrank" in="UT" out="RT"/>
+      <Node type="flip" in="RH" out="FH"/>
+      <Node type="add" in="FH,RC" out="M1"/>
+      <Node type="add" in="M1,RT" out="M0"/>
+      <Node type="rolling_decay" in="M0" window="168" out="M"/>
+      <Node type="add" in="FS,M" out="A"/>
+      <Node type="universe" in="A" universeId="MinCap20MVol2M_NF10" out="Au"/>
+      <Node type="csznormalize" in="Au" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1653 · bitmeta · af-eth-flow-holding-c7 select9 · set 1
+- Title: robust_probe of idea 271 set 1
+- Sentence: Ethereum tokens flowing into custodians while the largest offshore exchange wallets hand coins to trading wallets, or while many hot wallets receive them within hours, are being staged for sale; short them, long the tokens custodians release.
+- Params: `{"rg.window": "16", "do.window": "8"}`
+- Pool corr: 0.3675054018586167  ·  mine: 0.8032535613467643
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.44 | 0.18 | 71.35 | 768.98 | 12.21 | 2.53 | 30.0 | 30.0 |
+| semiOS | 8.02 | 0.42 | 71.31 | 727.24 | 2.25 | 2.7 | 63.0 | 63.0 |
+| Total | 3.82 | 0.2 | 71.35 | 755.03 | 12.21 | 2.59 | 41.0 | 41.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.48 | 0.13 | 97.67 | 817.79 | 12.21 | 3.27 |
+| 2022 | 3.82 | 0.2 | 54.9 | 786.1 | 7.93 | 1.91 |
+| 2023 | 5.73 | 0.3 | 62.23 | 756.19 | 3.67 | 2.25 |
+| 2024 | 4.39 | 0.23 | 70.72 | 715.6 | 11.71 | 2.71 |
+| 2025 | 9.55 | 0.5 | 79.68 | 710.32 | 1.85 | 3.07 |
+| 2026 | 5.54 | 0.29 | 62.92 | 744.2 | 2.25 | 2.32 |
+| IS | 3.44 | 0.18 | 71.35 | 768.98 | 12.21 | 2.53 |
+| semiOS | 8.02 | 0.42 | 71.31 | 727.24 | 2.25 | 2.7 |
+| Total | 3.82 | 0.2 | 71.35 | 755.03 | 12.21 | 2.59 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="16|24|36" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.top_share" exchange="offshore" class="all" out="To"/>
+      <Node type="rolling_delta" in="To" window="2" out="dTo"/>
+      <Node type="rolling_decay" in="dTo" window="5|8|12" out="do"/>
+      <Node type="universe" in="do" universeId="MinCap20MVol2M_NF10" out="dou"/>
+      <Node type="csrank" in="dou" out="Ro"/>
+      <Node type="flip" in="Ro" out="RoN"/>
+      <Node type="add" in="RoN,RoN" out="X1"/>
+      <Node type="load_template_data" name="eth.cex.wallets" side="in" exchange="all" class="hot" out="Hi"/>
+      <Node type="load_template_data" name="eth.cex.wallets" side="out" exchange="all" class="hot" out="Hw"/>
+      <Node type="flip" in="Hw" out="Hn"/>
+      <Node type="add" in="Hi,Hn" out="Hd"/>
+      <Node type="add" in="Hi,Hw" out="Ht"/>
+      <Node type="rolling_sum" in="Hd" window="6" out="Phsd"/>
+      <Node type="rolling_sum" in="Ht" window="6" out="Phst"/>
+      <Node type="div" in="Phsd,Phst" out="Phr"/>
+      <Node type="rolling_decay" in="Phr" window="24" out="Phy"/>
+      <Node type="universe" in="Phy" universeId="MinCap20MVol2M_NF10" out="Phu"/>
+      <Node type="csrank" in="Phu" out="Phk"/>
+      <Node type="add" in="Phk,Phk" out="X2"/>
+      <Node type="add" in="Ic2,X1" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1656 · bitmeta · af-eth-flow-holding-c7 select9 · set 4
+- Title: robust_probe of idea 271 set 1
+- Sentence: Ethereum tokens flowing into custodians while the largest offshore exchange wallets hand coins to trading wallets, or while many hot wallets receive them within hours, are being staged for sale; short them, long the tokens custodians release.
+- Params: `{"rg.window": "24", "do.window": "8"}`
+- Pool corr: 0.35751256102390494  ·  mine: 0.8032545629404897
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.25 | 0.17 | 70.64 | 764.73 | 12.54 | 2.52 | 30.0 | 30.0 |
+| semiOS | 8.02 | 0.42 | 70.34 | 721.21 | 2.45 | 2.68 | 64.0 | 63.0 |
+| Total | 3.82 | 0.2 | 70.56 | 750.19 | 12.54 | 2.58 | 41.0 | 41.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.48 | 0.13 | 96.9 | 815.41 | 11.79 | 3.26 |
+| 2022 | 3.82 | 0.2 | 54.0 | 779.57 | 8.02 | 1.9 |
+| 2023 | 5.73 | 0.3 | 62.26 | 751.97 | 3.73 | 2.27 |
+| 2024 | 4.2 | 0.22 | 69.54 | 711.73 | 12.54 | 2.68 |
+| 2025 | 9.55 | 0.5 | 78.7 | 703.55 | 1.72 | 3.06 |
+| 2026 | 5.54 | 0.29 | 61.96 | 738.92 | 2.45 | 2.3 |
+| IS | 3.25 | 0.17 | 70.64 | 764.73 | 12.54 | 2.52 |
+| semiOS | 8.02 | 0.42 | 70.34 | 721.21 | 2.45 | 2.68 |
+| Total | 3.82 | 0.2 | 70.56 | 750.19 | 12.54 | 2.58 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="16|24|36" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.top_share" exchange="offshore" class="all" out="To"/>
+      <Node type="rolling_delta" in="To" window="2" out="dTo"/>
+      <Node type="rolling_decay" in="dTo" window="5|8|12" out="do"/>
+      <Node type="universe" in="do" universeId="MinCap20MVol2M_NF10" out="dou"/>
+      <Node type="csrank" in="dou" out="Ro"/>
+      <Node type="flip" in="Ro" out="RoN"/>
+      <Node type="add" in="RoN,RoN" out="X1"/>
+      <Node type="load_template_data" name="eth.cex.wallets" side="in" exchange="all" class="hot" out="Hi"/>
+      <Node type="load_template_data" name="eth.cex.wallets" side="out" exchange="all" class="hot" out="Hw"/>
+      <Node type="flip" in="Hw" out="Hn"/>
+      <Node type="add" in="Hi,Hn" out="Hd"/>
+      <Node type="add" in="Hi,Hw" out="Ht"/>
+      <Node type="rolling_sum" in="Hd" window="6" out="Phsd"/>
+      <Node type="rolling_sum" in="Ht" window="6" out="Phst"/>
+      <Node type="div" in="Phsd,Phst" out="Phr"/>
+      <Node type="rolling_decay" in="Phr" window="24" out="Phy"/>
+      <Node type="universe" in="Phy" universeId="MinCap20MVol2M_NF10" out="Phu"/>
+      <Node type="csrank" in="Phu" out="Phk"/>
+      <Node type="add" in="Phk,Phk" out="X2"/>
+      <Node type="add" in="Ic2,X1" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1659 · bitmeta · af-eth-flow-holding-c7 select9 · set 7
+- Title: robust_probe of idea 271 set 1
+- Sentence: Ethereum tokens flowing into custodians while the largest offshore exchange wallets hand coins to trading wallets, or while many hot wallets receive them within hours, are being staged for sale; short them, long the tokens custodians release.
+- Params: `{"rg.window": "36", "do.window": "8"}`
+- Pool corr: 0.35201047229422033  ·  mine: 0.8021204708345647
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.44 | 0.18 | 71.89 | 761.96 | 11.96 | 2.58 | 30.0 | 30.0 |
+| semiOS | 8.02 | 0.42 | 69.42 | 717.48 | 2.38 | 2.66 | 65.0 | 64.0 |
+| Total | 3.82 | 0.2 | 71.09 | 747.1 | 11.96 | 2.6 | 42.0 | 41.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.67 | 0.14 | 102.78 | 813.91 | 11.5 | 3.46 |
+| 2022 | 3.63 | 0.19 | 53.12 | 775.92 | 7.88 | 1.88 |
+| 2023 | 5.73 | 0.3 | 62.12 | 749.74 | 3.76 | 2.27 |
+| 2024 | 4.39 | 0.23 | 69.66 | 708.03 | 11.96 | 2.7 |
+| 2025 | 9.55 | 0.5 | 78.09 | 700.14 | 1.52 | 3.06 |
+| 2026 | 5.54 | 0.29 | 60.75 | 734.86 | 2.38 | 2.26 |
+| IS | 3.44 | 0.18 | 71.89 | 761.96 | 11.96 | 2.58 |
+| semiOS | 8.02 | 0.42 | 69.42 | 717.48 | 2.38 | 2.66 |
+| Total | 3.82 | 0.2 | 71.09 | 747.1 | 11.96 | 2.6 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="16|24|36" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.top_share" exchange="offshore" class="all" out="To"/>
+      <Node type="rolling_delta" in="To" window="2" out="dTo"/>
+      <Node type="rolling_decay" in="dTo" window="5|8|12" out="do"/>
+      <Node type="universe" in="do" universeId="MinCap20MVol2M_NF10" out="dou"/>
+      <Node type="csrank" in="dou" out="Ro"/>
+      <Node type="flip" in="Ro" out="RoN"/>
+      <Node type="add" in="RoN,RoN" out="X1"/>
+      <Node type="load_template_data" name="eth.cex.wallets" side="in" exchange="all" class="hot" out="Hi"/>
+      <Node type="load_template_data" name="eth.cex.wallets" side="out" exchange="all" class="hot" out="Hw"/>
+      <Node type="flip" in="Hw" out="Hn"/>
+      <Node type="add" in="Hi,Hn" out="Hd"/>
+      <Node type="add" in="Hi,Hw" out="Ht"/>
+      <Node type="rolling_sum" in="Hd" window="6" out="Phsd"/>
+      <Node type="rolling_sum" in="Ht" window="6" out="Phst"/>
+      <Node type="div" in="Phsd,Phst" out="Phr"/>
+      <Node type="rolling_decay" in="Phr" window="24" out="Phy"/>
+      <Node type="universe" in="Phy" universeId="MinCap20MVol2M_NF10" out="Phu"/>
+      <Node type="csrank" in="Phu" out="Phk"/>
+      <Node type="add" in="Phk,Phk" out="X2"/>
+      <Node type="add" in="Ic2,X1" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1662 · bitmeta · af-eth-flow-holding-c7 select10 · set 1
+- Title: set 1651 (eth custody deposits x2 + 6h hot-wallet breadth x2 + all-venue inventory z720, IR 0.14, max pnl corr 0.65) with a third fast leg (none, Binance share-of-inventory rising 2h, korea net deposits long) and breadth decay 12|24
+- Sentence: Ethereum tokens flowing into custodians while many exchange hot wallets receive them within hours and Binance gathers more of the exchange stock are being staged for sale; short them, long the tokens Korean buyers deposit and custodians release.
+- Params: `{"Phy.window": "12", "s1.in": "s0,RS"}`
+- Pool corr: 0.39630784008675257  ·  mine: 0.515262088130139
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.44 | 0.18 | 82.16 | 523.22 | 18.39 | 4.29 | 26.0 | 28.0 |
+| semiOS | 7.64 | 0.4 | 57.66 | 539.27 | 5.49 | 2.95 | 54.0 | 59.0 |
+| Total | 3.82 | 0.2 | 74.02 | 528.55 | 18.39 | 3.85 | 36.0 | 38.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 4.59 | 0.24 | 162.76 | 530.68 | 10.27 | 8.4 |
+| 2022 | 3.44 | 0.18 | 49.8 | 560.59 | 5.6 | 2.43 |
+| 2023 | 5.73 | 0.3 | 63.97 | 516.7 | 3.76 | 3.39 |
+| 2024 | 2.48 | 0.13 | 52.28 | 484.77 | 18.39 | 2.95 |
+| 2025 | 10.13 | 0.53 | 79.81 | 530.48 | 2.13 | 4.12 |
+| 2026 | 3.44 | 0.18 | 35.52 | 548.11 | 5.49 | 1.78 |
+| IS | 3.44 | 0.18 | 82.16 | 523.22 | 18.39 | 4.29 |
+| semiOS | 7.64 | 0.4 | 57.66 | 539.27 | 5.49 | 2.95 |
+| Total | 3.82 | 0.2 | 74.02 | 528.55 | 18.39 | 3.85 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="24" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.wallets" side="in" exchange="all" class="hot" out="Hi"/>
+      <Node type="load_template_data" name="eth.cex.wallets" side="out" exchange="all" class="hot" out="Hw"/>
+      <Node type="flip" in="Hw" out="Hn"/>
+      <Node type="add" in="Hi,Hn" out="Hd"/>
+      <Node type="add" in="Hi,Hw" out="Ht"/>
+      <Node type="rolling_sum" in="Hd" window="6" out="Phsd"/>
+      <Node type="rolling_sum" in="Ht" window="6" out="Phst"/>
+      <Node type="div" in="Phsd,Phst" out="Phr"/>
+      <Node type="rolling_decay" in="Phr" window="12|24" out="Phy"/>
+      <Node type="universe" in="Phy" universeId="MinCap20MVol2M_NF10" out="Phu"/>
+      <Node type="csrank" in="Phu" out="Phk"/>
+      <Node type="add" in="Phk,Phk" out="X2"/>
+      <Node type="add" in="Ic2,X2" out="s0"/>
+      <Node type="load_template_data" name="eth.cex.share" exchange="binance" class="all" out="Sb"/>
+      <Node type="rolling_delta" in="Sb" window="2" out="dSb"/>
+      <Node type="rolling_decay" in="dSb" window="12" out="dSd"/>
+      <Node type="universe" in="dSd" universeId="MinCap20MVol2M_NF10" out="dSu"/>
+      <Node type="csrank" in="dSu" out="RS"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="net" unit="shares" scope="exchange" exchange="korea" class="all" out="Kn"/>
+      <Node type="rolling_sum" in="Kn" window="2" out="rkn"/>
+      <Node type="div" in="rkn,rg" out="kr"/>
+      <Node type="rolling_decay" in="kr" window="48" out="kd"/>
+      <Node type="universe" in="kd" universeId="MinCap20MVol2M_NF10" out="ku"/>
+      <Node type="csrank" in="ku" out="Kk"/>
+      <Node type="flip" in="Kk" out="Kf"/>
+      <Node type="add" in="s0,Ic|s0,RS|s0,Kf" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
+      <Node type="flip" in="s" out="S"/>
+      <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 1665 · bitmeta · af-eth-flow-holding-c7 select10 · set 4
+- Title: set 1651 (eth custody deposits x2 + 6h hot-wallet breadth x2 + all-venue inventory z720, IR 0.14, max pnl corr 0.65) with a third fast leg (none, Binance share-of-inventory rising 2h, korea net deposits long) and breadth decay 12|24
+- Sentence: Ethereum tokens flowing into custodians while many exchange hot wallets receive them within hours and Binance gathers more of the exchange stock are being staged for sale; short them, long the tokens Korean buyers deposit and custodians release.
+- Params: `{"Phy.window": "24", "s1.in": "s0,RS"}`
+- Pool corr: 0.407840303681252  ·  mine: 0.4324888616873203
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.44 | 0.18 | 81.2 | 441.96 | 24.48 | 5.01 | 25.0 | 27.0 |
+| semiOS | 7.07 | 0.37 | 55.97 | 460.4 | 5.45 | 3.36 | 53.0 | 56.0 |
+| Total | 3.82 | 0.2 | 72.81 | 448.09 | 24.48 | 4.46 | 35.0 | 37.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 4.39 | 0.23 | 157.73 | 451.54 | 13.05 | 9.57 |
+| 2022 | 3.44 | 0.18 | 50.48 | 475.54 | 5.07 | 2.91 |
+| 2023 | 5.92 | 0.31 | 66.19 | 435.01 | 3.68 | 4.17 |
+| 2024 | 2.1 | 0.11 | 50.47 | 405.64 | 24.48 | 3.41 |
+| 2025 | 9.36 | 0.49 | 75.61 | 448.62 | 1.63 | 4.62 |
+| 2026 | 3.44 | 0.18 | 36.35 | 472.2 | 5.45 | 2.11 |
+| IS | 3.44 | 0.18 | 81.2 | 441.96 | 24.48 | 5.01 |
+| semiOS | 7.07 | 0.37 | 55.97 | 460.4 | 5.45 | 3.36 |
+| Total | 3.82 | 0.2 | 72.81 | 448.09 | 24.48 | 4.46 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <Node type="load_template_data" name="eth.cex.flow" side="gross" unit="shares" scope="exchange" exchange="all" class="all" out="G"/>
+      <Node type="rolling_sum" in="G" window="24" out="rg"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="in" unit="shares" scope="exchange" exchange="custody" class="all" out="Fc"/>
+      <Node type="rolling_sum" in="Fc" window="24" out="rfc"/>
+      <Node type="div" in="rfc,rg" out="rc"/>
+      <Node type="rolling_decay" in="rc" window="12" out="dc"/>
+      <Node type="universe" in="dc" universeId="MinCap20MVol2M_NF10" out="uc"/>
+      <Node type="csrank" in="uc" out="Ic"/>
+      <Node type="add" in="Ic,Ic" out="Ic2"/>
+      <Node type="load_template_data" name="eth.cex.wallets" side="in" exchange="all" class="hot" out="Hi"/>
+      <Node type="load_template_data" name="eth.cex.wallets" side="out" exchange="all" class="hot" out="Hw"/>
+      <Node type="flip" in="Hw" out="Hn"/>
+      <Node type="add" in="Hi,Hn" out="Hd"/>
+      <Node type="add" in="Hi,Hw" out="Ht"/>
+      <Node type="rolling_sum" in="Hd" window="6" out="Phsd"/>
+      <Node type="rolling_sum" in="Ht" window="6" out="Phst"/>
+      <Node type="div" in="Phsd,Phst" out="Phr"/>
+      <Node type="rolling_decay" in="Phr" window="12|24" out="Phy"/>
+      <Node type="universe" in="Phy" universeId="MinCap20MVol2M_NF10" out="Phu"/>
+      <Node type="csrank" in="Phu" out="Phk"/>
+      <Node type="add" in="Phk,Phk" out="X2"/>
+      <Node type="add" in="Ic2,X2" out="s0"/>
+      <Node type="load_template_data" name="eth.cex.share" exchange="binance" class="all" out="Sb"/>
+      <Node type="rolling_delta" in="Sb" window="2" out="dSb"/>
+      <Node type="rolling_decay" in="dSb" window="12" out="dSd"/>
+      <Node type="universe" in="dSd" universeId="MinCap20MVol2M_NF10" out="dSu"/>
+      <Node type="csrank" in="dSu" out="RS"/>
+      <Node type="load_template_data" name="eth.cex.flow" side="net" unit="shares" scope="exchange" exchange="korea" class="all" out="Kn"/>
+      <Node type="rolling_sum" in="Kn" window="2" out="rkn"/>
+      <Node type="div" in="rkn,rg" out="kr"/>
+      <Node type="rolling_decay" in="kr" window="48" out="kd"/>
+      <Node type="universe" in="kd" universeId="MinCap20MVol2M_NF10" out="ku"/>
+      <Node type="csrank" in="ku" out="Kk"/>
+      <Node type="flip" in="Kk" out="Kf"/>
+      <Node type="add" in="s0,Ic|s0,RS|s0,Kf" out="s1"/>
+      <Node type="load_template_data" name="eth.cex.holding" unit="shares" exchange="all" class="all" out="Ha"/>
+      <Node type="rolling_zscore" in="Ha" window="720" out="ZHa"/>
+      <Node type="universe" in="ZHa" universeId="MinCap20MVol2M_NF10" out="UHa"/>
+      <Node type="csrank" in="UHa" out="RHa"/>
+      <Node type="add" in="s1,RHa" out="s"/>
       <Node type="flip" in="s" out="S"/>
       <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
       <Node type="csznormalize" in="Su" out="alpha"/>

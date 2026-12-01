@@ -17,7 +17,7 @@ campaign:
   # chooses with `campaign decide continue|pivot` to keep developing the direction or drop it for another.
   # "stop" = the old rule (campaign ends).
   on_no_progress: decide
-  distinct_corr_max: 0.7        # a candidate counts as new only if its daily pnl corr with earlier pure candidates is below this
+  distinct_corr_max: 0.65       # a candidate counts as new only if its daily pnl corr with earlier pure candidates is below this (0.7 -> 0.65 on user request 2026-11-30)
   auto_mutations_per_round: 2
   max_auto_per_lineage: 4
   max_score_to_mutate: 1.5

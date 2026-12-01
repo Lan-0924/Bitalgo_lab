@@ -361,3 +361,113 @@
   high-margin semiOS leg; news never stands alone (IR ≤ 0.05) — it is the recent-years stabiliser next to IS-strong
   venue / basis legs. Count / attention fields are too sparse. Once two news alphas exist, every news-heavy 1h mix
   correlates ≥ 0.7 with them: keep news to one leg, drop the liquidation leg, or move to a 4h bar.
+
+## Campaign pure #5 (2026-11-30 21:45, user asked for orderbook data, else news)
+- **No orderbook data on BitMeta.** Neither the dataset panel nor `GET /api/datasets` lists any, and probes 256–258
+  (`af-pure-ob-1`) failed at run start with `Not found data: … in the datahub` for
+  `BinanceUsdmUsdt_OrderBook_L0.bids.low_5m`, `order_book_imbalanced_top_5_5m`, `bid_ask_spread_5m` (and the spot
+  L0 spreads field was never reached). These names exist only on BitAlgo Framework. Fell back to news as the user said;
+  no-progress stop set to none (hard dataset).
+- Round 1: fields campaign 4 never tried: topic-group title tone (259), news_coin_score_mean / 5m title tone (260),
+  market-wide tone z × coin 3/7 d return, both signs (261). All on 4h.
+- 2026-11-30 21:5x (user): a pure alpha now counts as **distinct only if its daily pnl corr with every earlier distinct
+  pure candidate is < 0.65** (`distinct_corr_max` 0.7 → 0.65 in purealpha.yaml; read live by `_distinct`, so it holds
+  from campaign 5's next step on). Candidates already marked distinct keep their flag.
+- Round 2 (21:54): **topic-group tone dead** (259: fundamental/technical/media/economics title tone, IR −0.04…0.01,
+  semiOS < 0); **market-wide tone regime × coin 3/7 d return dead** both signs (261, IR ≤ 0.03);
+  `news_coin_score_mean` sparse (9–18 longs) IR ≤ 0.04. 5m title tone 3 d (260 set 4) = the known semiOS leg
+  (IR 0.05, semiOS 3.06, IS 0.38). Next: news + partner legs not yet paired with news — funding differential (262),
+  Bitfinex premium / LBank gap (263), and a 12h news-led book with basis level (264).
+- Round 3 (22:00): **first campaign-5 candidate, set 1589** (idea 262 set 2, `af-pure-newsfd-1`): 4h, OKX − Binance
+  funding differential (16 h mean, z 7 d) **flipped ×2** + body tone 7 d + 5m title tone 3 d, no liquidation, decay 6:
+  sharpe 2.1, IR 0.11, mrgn 7.22 (s×m 15), IS 1.91 / semiOS 3.25, yearly 0.17/0.09/0.05/0.10/0.15/0.23, 64/95 coins,
+  pool 0.34, distinct (< 0.65). Decay 12 passes too (robust); ×1 funding leg IR 0.08–0.09. Gate.io funding diff
+  instead of OKX ≈ 0. Bitfinex premium / LBank gap + news IR ≤ 0.06; 12h news-led book IR ≤ 0.06 (IS ≤ 0.96).
+  Funding differential is the first non-venue, non-liquidation IS leg that pairs with news.
+- Round 4 (22:07): the 1589 core (OKX funding diff + body + title) passes on 1h too (265: IR 0.10–0.13, pool 0.39–0.54)
+  and with a Crypto.com gap (267 set 0) — but every one is 0.90–0.95 with 1589: **the funding-diff + news core is
+  spent**. + basis level (266) s×m ≤ 7.9. Next: other partners for news — basis Δ reversal on 1h (269), 1–3 d return
+  reversal ± volume surge on 4h (270).
+- Round 5 (22:13): **basis Δ 1 d reversal + body + title on 1h, no liq/venue** (269) reaches IR 0.10 (IS 1.91–2.29) but
+  mrgn 2.9–3.6 and 2026 IR 0.03 — the semiOS is weak (≤ 1.9). Return reversal ± volume surge + news (270) ≈ 0 (IR ≤ 0.03):
+  price reversal fights the news drift. 266-lineage sweep (268) stalls at IR 0.09 / s×m ≤ 7.4. Next: basis Δ on 4h for
+  margin (272), basis Δ + whale + news on 1h with longer decay (273).
+- Round 6 (22:18): basis Δ reversal + news on **4h is worse** than 1h (272: IR ≤ 0.07, mrgn ≤ 4.5). **Basis Δ 1 d + whale
+  flipped + body + title on 1h** (273) IR 0.08, semiOS 3.25, mrgn 9.9 at decay 72 — needs IS; 274 tries the basis leg
+  ×2|×3 and body ×2, decay 48–96. 266 smooth (271) stalls (s×m 6.9). New partner: Coinbase taker-buy share z 7 d both
+  signs + news on 4h (275).
+- Round 7 (22:25): basis Δ ×2|×3 + whale + news (274) plateaus at **IR 0.08** (IS ≤ 1.53) whatever the weights
+  (mrgn up to 9.4 at decay 96): the trio lacks IS. Coinbase taker-buy share + news (275) dead (IR ≤ 0.05, IS ≤ 0.57).
+  Next: add a fourth IS leg to the trio — a small-venue Binance-side gap flipped (LBank/WhiteBIT/BigONE, 277) or the
+  OKX funding diff ×1 (278).
+- Round 8 (22:31): trio + OKX funding diff ×1 (278) **passes** (IR 0.10, s×m 8.8–12.8, pool 0.46–0.51) but pnl corr
+  **0.85 with 1440**: whale + news is 1440's signature. Any whale+news mix ties to 1440 → drop whale. 274 sweep (276)
+  IR ≤ 0.09. Next: basis Δ ×2|×3 + funding diff ×1 + news, no whale (279).
+- Round 9 (22:37): **basis Δ ×2|×3 + OKX funding diff ×1 + body + title, no whale** (279) passes in all 6 sets (IR
+  0.10–0.11, IS 1.9–2.3, s×m 9.6–20) but pnl corr 0.73–0.75 with 1440 and 0.67–0.72 with 1390 — news (body+title) +
+  a basis leg is shared with both. Small-venue gap on top of the whale trio (277) IR ≤ 0.09. Next: keep ONE news leg
+  (body or title) so the basis Δ / funding legs dominate (281).
+- Round 10 (22:43): **one news leg only** (281) lifts the recipe: basis Δ 1 d ×2 + OKX funding diff ×1|×2 + body OR
+  title tone, decay 72 → IR 0.11–0.12, IS 2.3–2.7, s×m 13–20; only robustness untested (one decay). pnl corr: body
+  versions 0.68–0.70 (1589 / 1440), **title + D2 + F2 (set 1716) max 0.64** (1589) → probe 284 (decay 48–96). D3 sets
+  lose 2025 (0.05). Halving the news weight is what decorrelates from the campaign-4 news alphas.
+- Round 11 (22:52): **second campaign-5 candidate, set 1720** (idea 282 set 1, `af-pure-newsbd-6`, auto robust probe of
+  281 set 6): 1h, basis Δ 1 d reversal ×3 + OKX funding diff flipped ×1 + **title tone 2 d (one news leg)**, decay 72:
+  sharpe 2.29, IR 0.12, mrgn 6.0, IS 2.48 / semiOS 1.34, yearly 0.16/0.27/0.10/0.07/0.06/0.08, pool 0.40, max pnl corr
+  0.62 (489). Sibling **set 1739** (284: title 3 d + basis ×2 + funding ×2, decay 72) is the better one to submit of the
+  pair — robust at decay 48–96 (IR 0.11–0.12), s×m 19.6, semiOS 2.1, 2025 0.08 / 2026 0.18, pnl corr 0.90 with 1720,
+  0.64 with 1589 — but only one of them counts. Next family: basis Δ ×2 + one news leg + small-venue gap (287).
+- Round 12 (22:59): basis Δ ×2 + one news leg + small-venue gap (287, LBank/WhiteBIT/BigONE) IR ≤ 0.10, semiOS ≤ 1.5,
+  2026 negative at best IR: the venue leg adds IS, not recent years — the **funding diff is what carried semiOS** in
+  1720/1739. Next semiOS legs: liquidation slippage sell − buy ×1|×2 or supply growth short, + basis Δ ×2 + one news (289).
+- Round 13 (23:04): basis Δ ×2 + one news leg + **supply growth short** (289) IR 0.09, mrgn 8.3, semiOS 1.5–1.7 (title
+  + decay 96 best); + liquidation slippage IR 0.08–0.09 (SB ×1 and ×2 give identical numbers: the slippage leg is
+  almost all zero after fillna). Next: supply ×2 or + funding diff ×1, decay 96|120 (291); title + funding diff +
+  Crypto.com gap ×1|×2 on 4h (292).
+- Round 14 (23:10): **third campaign-5 candidate, set 1812** (idea 291 set 4, `af-pure-newsbd-8`): 1h, basis Δ 1 d
+  reversal ×2 + title tone 3 d + OKX funding diff flipped ×1 + **supply growth (30 d) short**, decay 96: sharpe 2.1,
+  IR 0.11, mrgn 9.82 (s×m 20.6), IS 2.1 / semiOS 1.91, yearly 0.16/0.16/0.00/0.11/0.11/0.09, pool 0.31, max pnl corr
+  0.56 (1720). Decay 120 also passes (robust). Without the funding leg the supply mix stalls at IR 0.09 (290/291).
+  Title + funding diff + Crypto.com gap on 4h (292) passes everywhere (IR 0.12–0.13, semiOS 3.3–3.6) but 0.86–0.92
+  with 1589: on 4h the funding diff + news pair IS 1589. Next: title + supply short + one spot gap on 4h (293).
+- Round 15 (23:16): title + supply short + one spot gap on **4h** (293) IR ≤ 0.09 (OKX best, IS 1.72) — supply and the
+  gaps want 1h. Next: 1h title + supply short + spot premium ×2 (Coinbase USD, OKX or KuCoin gap) ± OKX funding diff,
+  no basis leg (295). OKX/KuCoin have no spot close datanames: use their `*_binance_usdm_usdt.delta_mean_5m` gaps.
+- Round 16 (23:29): 1h title + supply short + spot premium ×2 + OKX funding diff (295, OKX/KuCoin gap: IR 0.13, s×m
+  21–23) passes but 0.86–0.90 with 1812 — **title + supply + funding is 1812's signature**, whatever the IS leg. Without
+  funding the mix stays at IR ≤ 0.09. 4h sweep 294: IR 0.11 sets fail 2026 (≈ 0). New 2025–26 legs: Hyperliquid share
+  of perp volume (data from 2024-10, both signs, 296) and basis Δ ×2 + body + Hyperliquid perp gap flipped (297).
+- Round 17 (23:36): Hyperliquid share of perp volume (296) adds nothing (IR ≤ 0.09, semiOS ≤ 1.34, either sign).
+  basis Δ ×2 + body + Hyperliquid gap flipped ×2 (297) passes (IR 0.10, semiOS 1.91) but 0.70–0.76 with 1720:
+  **basis Δ is now 1720's signature** (like funding diff → 1589, supply + funding → 1812). Remaining ideas must avoid
+  those cores. Next: body + supply short + one spot gap (OKX/KuCoin/Crypto.com) ± Hyperliquid gap flipped (299).
+- Round 18 (23:41): body + supply short + one spot gap ± Hyperliquid gap flipped (299, no basis/funding) plateaus at
+  IR 0.08–0.09 but with high margin (9–14.6) and semiOS 2.1–2.5 — needs IS. 301: KuCoin gap ×2 or KuCoin + OKX gaps,
+  with Hyperliquid or with body + supply doubled, decay 48|72.
+- Round 19 (23:47): body + supply + KuCoin + OKX gaps + Hyperliquid (301 set 4, 1901) passes (IR 0.10, s×m 15) but
+  0.82 with 1812 — **supply short + news is 1812's signature too**. 299 sweep (300) IR ≤ 0.09. Next lever: news
+  tone CHANGE (body 7 d − 30 d, title 3 d − 14 d) instead of level, + KuCoin + OKX gaps ± Hyperliquid (302).
+- Round 20 (23:53): **fourth campaign-5 candidate, set 1905** (idea 302 set 0, `af-pure-newsch-1`): 1h, **body tone
+  CHANGE** (7 d mean − 30 d mean, delay 12) + KuCoin spot gap z168 + OKX spot gap z168 + Hyperliquid perp gap flipped,
+  decay 48: sharpe 2.1, IR 0.11, mrgn 7.28 (s×m 15.3), IS 2.1 / semiOS 2.48, yearly 0.14/0.15/0.14/0.06/0.14/0.09,
+  pool 0.40, max pnl corr 0.53 (317). Decay 72 passes too. Tone change is a new news lever: it decorrelates from every
+  tone-level alpha. Title change (3 d − 14 d) is weaker (2026 0.05). Next: body change + Crypto.com gap ×2 / Coinbase
+  premium ×2 ± Hyperliquid (303), and the 1905 recipe on 4h (304).
+- Round 21 (23:58): body change + Crypto.com gap ×2 + Hyperliquid (303) IR 0.09, mrgn 12–14, semiOS 2.5 — needs IS;
+  Coinbase premium ×2 instead breaks 2026 (−0.05…−0.09). 1905 recipe on 4h (304) IR 0.10 but mrgn 3.6–4.3 (s×m < 8):
+  the news-change mix wants 1h. Next: 303 + one IS leg (Coinbase ×1 or OKX gap) or news ×2, decay 36|48 (306).
+- Round 22 (00:05, 12-01): 303 + OKX gap (306 sets 2–3) passes (IR 0.10–0.11) but 0.90 with 1905: **body change +
+  Hyperliquid + OKX is 1905's core**. + Coinbase ×1 instead (1934–35) IR 0.11 but 2026 0.03–0.04. 303 sweep (305) ≤ 0.10
+  with 2026 −0.12. Next: body change + Crypto.com ×2 + Coinbase + a 2026 leg (whale, Hyperliquid ×2, both) (307);
+  news change (body/title) + OKX funding diff + Crypto.com ×2 ± Hyperliquid (308).
+- Round 23 (00:10): **fifth campaign-5 candidate, set 1946** (idea 308 set 0, `af-pure-newsch-5`): 1h, body tone change
+  (7 d − 30 d) + OKX funding diff flipped + Crypto.com gap ×2 + Hyperliquid gap flipped, decay 36: sharpe 2.29, IR 0.12,
+  mrgn 10.3 (s×m 23.6), IS 2.29 / semiOS 3.06, 2025 0.11 / 2026 0.30, pool 0.29, max pnl corr 0.646 (667, on the line).
+  Sibling **set 1947** (decay 48) is the safer one to submit: IR 0.12, mrgn 12.0, max corr with others 0.622 (667),
+  0.99 with 1946. All 8 sets of 308 pass (title change too). Whale or Hyperliquid ×2 + Coinbase (307) pass but not distinct.
+- **Campaign pure #5 stopped: target reached — 5 distinct pure alphas (1589, 1720, 1812, 1905, 1946), 50 jobs, 2.44 h.**
+  No orderbook data on BitMeta. What worked on news: ONE news leg (not body + title) so the partner legs carry the book;
+  then news tone CHANGE (7 d − 30 d) instead of level, which decorrelates from every tone-level alpha. Each found core
+  is then "owned": funding diff + news on 4h → 1589, basis Δ → 1720, supply short + funding → 1812, body change +
+  Hyperliquid + OKX → 1905. Dead: topic-group tone, score_mean, market-wide tone regime, Coinbase taker-buy share,
+  Hyperliquid volume share, return reversal with news, 12h news books.
