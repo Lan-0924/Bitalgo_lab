@@ -38,3 +38,16 @@ Server rejects custom code containing subprocess, eval, os.system, file deletion
 - From 12:03 to at least 14:22 on 2026-11-28, every *valid* `/simulate` for user dungna returned HTTP 500,
   both from the web UI and the API, and with or without alpha logs. That included a saved idea that ran before.
   Other users ran ~2.6k simulations that day, so the fault is account-specific on the server (job creation).
+
+### BitMeta submit is asynchronous (observed 2026-12-01)
+`POST …/submit?set=N` returns `{"ok": true, "output": {"saved": ".../Dropbox.tmp/config_<time>.xml"}}` as soon as the config is saved.
+Acceptance happens later; the user receives a notice per `config_<time>.xml`, e.g. "was NOT submitted: Submission server is offline".
+So `ok: true` does not mean accepted; map the config file name back to the set to resubmit.
+- Review step (async) also rejects on **review pcorr > 0.66** against alphas still in the *review pool*, and that includes
+  your own alphas submitted minutes earlier (2026-12-01: set 1605 rejected at 0.68 vs 1577; our daily-pnl corr said 0.69).
+  The saved `corr` endpoint does not see the review pool, so in a batch, check pnl corr against earlier submissions in the batch (< 0.66).
+- Alpha ids look like `alpha<unix-seconds><ns>_<n>`; the timestamp is ~15-20 s after the `config_<UTC time>.xml` save, which maps a notice back to a set.
+- A rejection notice's "Details: 2021: …, TOTAL: …" line is the **rejected alpha's own yearly IR** (matches `…/portfolio` yearly rows), the surest way to identify it.
+- "Submission server is offline" is **retried automatically** by BitMeta later; a retried alpha can then fail on corr
+  (2026-12-01: 543 offline → later "Review pcorr 0.72"; 34 offline → later "Pcorr too high 0.82", matching its fresh pool corr).
+  Check the fresh pool corr before resubmitting an "offline" alpha.
