@@ -38,18 +38,26 @@ bitmeta:
   # A pure alpha that reads an ethereum onchain dataset is held to the ethereum IR bar (conservative: the
   # document says "Total ir >= 0.19 when the idea reads ethereum"). Matched on the dataname prefix.
   ethereum_dataset_prefixes: ["EthErc", "erc_ERCNoDot"]
+  # Datasets production does not have (2026-12-01: every pure alpha reading news_* failed in production with
+  # "index 0 is out of bounds for axis 0 with size 0"). Ideas reading them are refused at ingest.
+  forbidden_dataset_prefixes: ["news_"]
   criteria:
     is_sharpe_min: 0.0
     semios_sharpe_min: 0.0
-    total_ir_min: {default: 0.10, ethereum: 0.19}   # pure alpha: 0.10 since 27/11/2026 (0.075 before)
+    # Platform bar is Total IR 0.10 and sharpe*mrgn 8 (pure alpha: 0.10 since 27/11/2026). Ours is higher on purpose
+    # (user, 2026-12-01): 9 of our near-bar pure alphas (s*m 8.2-10.0, IR 0.10-0.12) failed when production re-ran
+    # them on data past the research window (2026-06-01). Keep a buffer.
+    total_ir_min: {default: 0.12, ethereum: 0.19}
     ir_margin: 0.0
-    sharpe_x_mrgn_min: 8.0
+    sharpe_x_mrgn_min: 12.0
     pool_corr_max: 0.66     # pure alpha is refused from a corr of 0.66 with the submitted pool (mnp ideas: 0.5)
     min_nlong: 3
     min_nshort: 3
     max_maxdd: null
     yearly_min:             # the user's own rule, kept for pure alphas too
-      "2025": {ir: 0.06}
+      # 2025 is the one full out-of-sample year here; 2026 only shows Jan-May. Require a strong 2025 so a book
+      # is not carried by a 2026 tuned on five months (user, 2026-12-01; was 0.06).
+      "2025": {ir: 0.10}
       "2026": {ir: 0.06}
     sentence_min_chars: 20
     allow_custom_start_date: true

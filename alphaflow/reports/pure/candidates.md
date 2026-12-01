@@ -1,4 +1,4 @@
-# Pure alpha candidates (2026-12-01 00:12)
+# Pure alpha candidates (2026-12-01 23:56)
 
 Every set below passed the criteria in purealpha.yaml. Nothing has been submitted. purealpha never submits: submit on the BitMeta web page (meta, idea and set shown below).
 
@@ -53,7 +53,7 @@ Every set below passed the criteria in purealpha.yaml. Nothing has been submitte
 </Nodes>
 ```
 
-## set_id 374 · bitmeta · af-pure-liq-3 select6 · set 3
+## set_id 374 · bitmeta · af-pure-liq-3 select6 · set 3 · SUBMITTED
 - Title: 1h bar - sets 356 and 357 (pass all but 2025 IR 0.04) with the liquidation leg x1|x2 over 12|24 h, decay 12|18
 - Sentence: When Binance perpetuals trade rich against OKX spot, the premium widens and the coin rallies on a volume surge, late leveraged buyers have crowded in, while coins just hit by long liquidations were dumped too far; trade both reversals.
 - Params: `{"lm.window": "12", "s.in": "BVG,Q2", "sd.window": "18"}`
@@ -309,7 +309,7 @@ Every set below passed the criteria in purealpha.yaml. Nothing has been submitte
 </Nodes>
 ```
 
-## set_id 391 · bitmeta · af-pure-cdc-1 select4 · set 0
+## set_id 391 · bitmeta · af-pure-cdc-1 select4 · set 0 · SUBMITTED
 - Title: 1h bar - set 390 recipe on KuCoin (spot over Binance perp z 1 week) + liquidation x1|x2 (12 h), csznormalize + fillna 0, decay 18|24
 - Sentence: When spot buyers on KuCoin pay above Binance perpetuals, or a coin was just dumped by forced long liquidations, the price is set to recover; long those coins and short the ones whose spot trades cheap against the perp.
 - Params: `{"s.in": "C,Q", "sd.window": "18"}`
@@ -672,7 +672,7 @@ Every set below passed the criteria in purealpha.yaml. Nothing has been submitte
 </Nodes>
 ```
 
-## set_id 489 · bitmeta · af-pure-gap-3 select3 · set 0
+## set_id 489 · bitmeta · af-pure-gap-3 select3 · set 0 · SUBMITTED
 - Title: 1h bar - perp basis level against its own week (z 168 of the 6 h mean) both signs + liquidation x1, decay 24|36
 - Sentence: A coin whose perpetual premium over its index sits far above its usual level is crowded with leveraged longs, one far below with shorts; rank the basis level with recent liquidations and trade against the crowded side.
 - Params: `{"s.in": "Bn,Q", "sd.window": "24"}`
@@ -2049,7 +2049,7 @@ Every set below passed the criteria in purealpha.yaml. Nothing has been submitte
 </Nodes>
 ```
 
-## set_id 667 · bitmeta · af-pure-usd-2 select7 · set 0
+## set_id 667 · bitmeta · af-pure-usd-2 select7 · set 0 · SUBMITTED
 - Title: 1h bar - Coinbase USD premium x2 + liquidation x1 + a 2026 leg (601 funding differential or 411 XT gap), no basis-level leg (it tied mixes to 489), decay 24|36
 - Sentence: When a coin trades at a premium on Coinbase against Binance perpetuals, US buyers are leading the move, more so when its longs were just liquidated or Binance funding runs below other venues; long those coins and short the opposite.
 - Params: `{"s.in": "P2Q,F", "sd.window": "24"}`
@@ -2256,7 +2256,7 @@ Every set below passed the criteria in purealpha.yaml. Nothing has been submitte
 </Nodes>
 ```
 
-## set_id 709 · bitmeta · af-pure-usd-4 select2 · set 1
+## set_id 709 · bitmeta · af-pure-usd-4 select2 · set 1 · SUBMITTED
 - Title: 1h bar - KuCoin gap change (mrgn 10, IR 0.09) x2 + funding differential (601 leg) + liquidation x1, decay 36|72
 - Sentence: A coin whose spot premium over Binance perpetuals just widened while Binance funding runs below other venues is being bought by spot holders, not leverage; long it, and short the coins where Binance leverage is stretched.
 - Params: `{"sd.window": "72"}`
@@ -2314,7 +2314,7 @@ Every set below passed the criteria in purealpha.yaml. Nothing has been submitte
 </Nodes>
 ```
 
-## set_id 953 · bitmeta · af-pure-gate-2 select2 · set 0
+## set_id 953 · bitmeta · af-pure-gate-2 select2 · set 0 · SUBMITTED
 - Title: 1h bar - Gate.io perp premium flipped (IR 0.08, balanced years) x1|x2 + Coinbase USD premium or Binance spot premium (IS strong) + liq x1
 - Sentence: Spot buyers on Coinbase or Binance paying above the Binance perpetual lead the price, while retail Gate.io perps trading rich to Binance mark a crowd that gets faded; long the spot-led coins, short the Gate-chased ones.
 - Params: `{"s.in": "CQ,G", "sd.window": "36"}`
@@ -3845,7 +3845,7 @@ Every set below passed the criteria in purealpha.yaml. Nothing has been submitte
 </Nodes>
 ```
 
-## set_id 1045 · bitmeta · af-pure-cb-3 select4 · set 4
+## set_id 1045 · bitmeta · af-pure-cb-3 select4 · set 4 · SUBMITTED
 - Title: 1h bar - 2 x Coinbase USD premium + liq x1 + Gate.io funding differential (2026 0.03) and-or whale concentration flipped (semiOS 3.4), decay 36|48
 - Sentence: Coinbase buyers paying above the Binance perpetual lead the price; a Gate.io funding rate above Binance's and a long side resting on a few large top traders mark crowds that get faded; combine them with the liquidation reversal.
 - Params: `{"s.in": "CQF,W", "sd.window": "36"}`
@@ -5842,7 +5842,7 @@ Every set below passed the criteria in purealpha.yaml. Nothing has been submitte
 </Nodes>
 ```
 
-## set_id 1440 · bitmeta · af-pure-news-13 select4 · set 0
+## set_id 1440 · bitmeta · af-pure-news-13 select4 · set 0 · SUBMITTED
 - Title: 1h bar - set 1420 (basis level z flipped + whale flipped + title and body tone, no liquidation) plus an IS leg (Coinbase premium, KuCoin gap change, basis level x2, basis change), decay 24|36|48
 - Sentence: Coinbase-style spot demand, a cheap perpetual basis against its own week and whales leaning against the crowd all point the same way as upbeat news coverage; add the slow news tone to these positioning signals, without the liquidation leg.
 - Params: `{"s.in": "ZWN,C", "sd.window": "24"}`
@@ -6896,7 +6896,7 @@ Every set below passed the criteria in purealpha.yaml. Nothing has been submitte
 </Nodes>
 ```
 
-## set_id 1546 · bitmeta · af-pure-news-18 select2 · set 5
+## set_id 1546 · bitmeta · af-pure-news-18 select2 · set 5 · SUBMITTED
 - Title: 4h bar - two venue legs (XT gap flipped, Crypto.com gap, Coinbase premium, Gate premium flipped) + Hyperliquid flipped + title tone 2 d, no liquidation, decay 6|8|12
 - Sentence: Spot venues that price a coin rich against the Binance perpetual show real spot demand and coins with upbeat headlines keep drawing buyers; combine venue signals on a 4h bar with the news title tone.
 - Params: `{"s.in": "XtCH,T", "sd.window": "12"}`
@@ -11994,6 +11994,2082 @@ Every set below passed the criteria in purealpha.yaml. Nothing has been submitte
   <Node type="add" in="NF,Cx2" out="NFC"/>
   <Node type="add" in="NFC,Hg|NFC,Nc" out="s"/>
   <Node type="rolling_decay" in="s" window="36|48" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2017 · bitmeta · af-pure-dnew-9 select2 · set 0
+- Title: Set 1981 (five-venue gap change flipped + liq x1) plus a 2026 leg, XT or LBank Binance-side gap level flipped z168, weight 1/3 or 1/2, decay 108|162
+- Sentence: A Binance perp premium over small spot venues that widened over the last day closes again, and coins whose perp already trades rich to XT or LBank spot are shorted as well, which carries the recent years.
+- Params: `{"s.in": "DL2,X", "sd.window": "108"}`
+- Pool corr: 0.3616103520420302  ·  mine: 0.9410466394185144
+- IR estimated from pnl curve: 0.1388
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.72 | 0.09 | 32.76 | 141.81 | 15.52 | 6.28 | 52.0 | 55.0 |
+| semiOS | 2.48 | 0.13 | 27.78 | 149.25 | 9.32 | 5.14 | 128.0 | 127.0 |
+| Total | 1.91 | 0.1 | 31.09 | 144.3 | 15.52 | 5.9 | 77.0 | 79.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 1.72 | 0.09 | 48.18 | 141.48 | 13.02 | 9.33 |
+| 2022 | 3.06 | 0.16 | 43.0 | 152.81 | 9.24 | 7.71 |
+| 2023 | 0.76 | 0.04 | 7.3 | 139.14 | 6.19 | 1.44 |
+| 2024 | 1.91 | 0.1 | 32.49 | 133.85 | 15.52 | 6.65 |
+| 2025 | 2.87 | 0.15 | 37.49 | 146.06 | 5.96 | 7.03 |
+| 2026 | 1.34 | 0.07 | 18.09 | 152.45 | 9.32 | 3.25 |
+| IS | 1.72 | 0.09 | 32.76 | 141.81 | 15.52 | 6.28 |
+| semiOS | 2.48 | 0.13 | 27.78 | 149.25 | 9.32 | 5.14 |
+| Total | 1.91 | 0.1 | 31.09 | 144.3 | 15.52 | 5.9 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="binance_usdm_usdt_lbank_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D0r"/>
+  <Node type="rolling_mean" in="D0r" window="6" out="D0m"/>
+  <Node type="rolling_delta" in="D0m" window="24" out="D0z"/>
+  <Node type="universe" in="D0z" universeId="MinCap20MVol2M_NF10" out="D0u"/>
+  <Node type="csznormalize" in="D0u" out="D0c"/>
+  <Node type="fillna" in="D0c" value="0" out="D0"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_bigone_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D1r"/>
+  <Node type="rolling_mean" in="D1r" window="6" out="D1m"/>
+  <Node type="rolling_delta" in="D1m" window="24" out="D1z"/>
+  <Node type="universe" in="D1z" universeId="MinCap20MVol2M_NF10" out="D1u"/>
+  <Node type="csznormalize" in="D1u" out="D1c"/>
+  <Node type="fillna" in="D1c" value="0" out="D1"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_btcturk_spot_try.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D2r"/>
+  <Node type="rolling_mean" in="D2r" window="6" out="D2m"/>
+  <Node type="rolling_delta" in="D2m" window="24" out="D2z"/>
+  <Node type="universe" in="D2z" universeId="MinCap20MVol2M_NF10" out="D2u"/>
+  <Node type="csznormalize" in="D2u" out="D2c"/>
+  <Node type="fillna" in="D2c" value="0" out="D2"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_whitebit_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D3r"/>
+  <Node type="rolling_mean" in="D3r" window="6" out="D3m"/>
+  <Node type="rolling_delta" in="D3m" window="24" out="D3z"/>
+  <Node type="universe" in="D3z" universeId="MinCap20MVol2M_NF10" out="D3u"/>
+  <Node type="csznormalize" in="D3u" out="D3c"/>
+  <Node type="fillna" in="D3c" value="0" out="D3"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_xt_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D4r"/>
+  <Node type="rolling_mean" in="D4r" window="6" out="D4m"/>
+  <Node type="rolling_delta" in="D4m" window="24" out="D4z"/>
+  <Node type="universe" in="D4z" universeId="MinCap20MVol2M_NF10" out="D4u"/>
+  <Node type="csznormalize" in="D4u" out="D4c"/>
+  <Node type="fillna" in="D4c" value="0" out="D4"/>
+  <Node type="add" in="D0,D1" out="Ds0"/>
+  <Node type="add" in="Ds0,D2" out="Ds1"/>
+  <Node type="add" in="Ds1,D3" out="Ds2"/>
+  <Node type="add" in="Ds2,D4" out="Ds3"/>
+  <Node type="universe" in="Ds3" universeId="MinCap20MVol2M_NF10" out="DU"/>
+  <Node type="csznormalize" in="DU" out="DC"/>
+  <Node type="flip" in="DC" out="DN"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="DN,Q" out="DL"/>
+  <Node type="add" in="DL,DL" out="DL2"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_xt_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Xr"/>
+  <Node type="rolling_zscore" in="Xr" window="168" out="Xz"/>
+  <Node type="universe" in="Xz" universeId="MinCap20MVol2M_NF10" out="Xu"/>
+  <Node type="csznormalize" in="Xu" out="Xc"/>
+  <Node type="flip" in="Xc" out="Xn"/>
+  <Node type="fillna" in="Xn" value="0" out="X"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_lbank_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Br"/>
+  <Node type="rolling_zscore" in="Br" window="168" out="Bz"/>
+  <Node type="universe" in="Bz" universeId="MinCap20MVol2M_NF10" out="Bu"/>
+  <Node type="csznormalize" in="Bu" out="Bc"/>
+  <Node type="flip" in="Bc" out="Bn"/>
+  <Node type="fillna" in="Bn" value="0" out="B"/>
+  <Node type="add" in="DL2,X|DL2,B|DL,X|DL,B" out="s"/>
+  <Node type="rolling_decay" in="s" window="108|162" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2025 · bitmeta · af-pure-dnew-11 select2 · set 0 · SUBMITTED
+- Title: Set 2017 decorrelated from 411, gap change + liq with XT level at 1/4, slow XT level z504 at 1/3, or WhiteBIT level at 1/3 or 1/2, decay 108|135
+- Sentence: A Binance perp premium over small spot venues that widened over the last day closes again, and a light weight on the weekly perp premium over XT or WhiteBIT spot carries the recent years.
+- Params: `{"s.in": "DL3,X", "sd.window": "108"}`
+- Pool corr: 0.3697876982158169  ·  mine: 0.9870140089015674
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.91 | 0.1 | 37.88 | 144.67 | 15.71 | 7.18 | 52.0 | 56.0 |
+| semiOS | 2.48 | 0.13 | 30.18 | 150.46 | 9.98 | 5.56 | 128.0 | 130.0 |
+| Total | 2.1 | 0.11 | 35.3 | 146.61 | 15.71 | 6.64 | 77.0 | 81.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.1 | 0.11 | 59.0 | 146.63 | 11.76 | 11.02 |
+| 2022 | 2.87 | 0.15 | 42.29 | 153.69 | 9.45 | 7.54 |
+| 2023 | 0.57 | 0.03 | 6.3 | 144.53 | 6.82 | 1.19 |
+| 2024 | 2.29 | 0.12 | 43.85 | 133.86 | 15.71 | 8.97 |
+| 2025 | 2.87 | 0.15 | 42.36 | 146.76 | 6.43 | 7.91 |
+| 2026 | 1.34 | 0.07 | 18.01 | 154.19 | 9.98 | 3.2 |
+| IS | 1.91 | 0.1 | 37.88 | 144.67 | 15.71 | 7.18 |
+| semiOS | 2.48 | 0.13 | 30.18 | 150.46 | 9.98 | 5.56 |
+| Total | 2.1 | 0.11 | 35.3 | 146.61 | 15.71 | 6.64 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="binance_usdm_usdt_lbank_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D0r"/>
+  <Node type="rolling_mean" in="D0r" window="6" out="D0m"/>
+  <Node type="rolling_delta" in="D0m" window="24" out="D0z"/>
+  <Node type="universe" in="D0z" universeId="MinCap20MVol2M_NF10" out="D0u"/>
+  <Node type="csznormalize" in="D0u" out="D0c"/>
+  <Node type="fillna" in="D0c" value="0" out="D0"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_bigone_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D1r"/>
+  <Node type="rolling_mean" in="D1r" window="6" out="D1m"/>
+  <Node type="rolling_delta" in="D1m" window="24" out="D1z"/>
+  <Node type="universe" in="D1z" universeId="MinCap20MVol2M_NF10" out="D1u"/>
+  <Node type="csznormalize" in="D1u" out="D1c"/>
+  <Node type="fillna" in="D1c" value="0" out="D1"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_btcturk_spot_try.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D2r"/>
+  <Node type="rolling_mean" in="D2r" window="6" out="D2m"/>
+  <Node type="rolling_delta" in="D2m" window="24" out="D2z"/>
+  <Node type="universe" in="D2z" universeId="MinCap20MVol2M_NF10" out="D2u"/>
+  <Node type="csznormalize" in="D2u" out="D2c"/>
+  <Node type="fillna" in="D2c" value="0" out="D2"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_whitebit_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D3r"/>
+  <Node type="rolling_mean" in="D3r" window="6" out="D3m"/>
+  <Node type="rolling_delta" in="D3m" window="24" out="D3z"/>
+  <Node type="universe" in="D3z" universeId="MinCap20MVol2M_NF10" out="D3u"/>
+  <Node type="csznormalize" in="D3u" out="D3c"/>
+  <Node type="fillna" in="D3c" value="0" out="D3"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_xt_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D4r"/>
+  <Node type="rolling_mean" in="D4r" window="6" out="D4m"/>
+  <Node type="rolling_delta" in="D4m" window="24" out="D4z"/>
+  <Node type="universe" in="D4z" universeId="MinCap20MVol2M_NF10" out="D4u"/>
+  <Node type="csznormalize" in="D4u" out="D4c"/>
+  <Node type="fillna" in="D4c" value="0" out="D4"/>
+  <Node type="add" in="D0,D1" out="Ds0"/>
+  <Node type="add" in="Ds0,D2" out="Ds1"/>
+  <Node type="add" in="Ds1,D3" out="Ds2"/>
+  <Node type="add" in="Ds2,D4" out="Ds3"/>
+  <Node type="universe" in="Ds3" universeId="MinCap20MVol2M_NF10" out="DU"/>
+  <Node type="csznormalize" in="DU" out="DC"/>
+  <Node type="flip" in="DC" out="DN"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="DN,Q" out="DL"/>
+  <Node type="add" in="DL,DL" out="DL2"/>
+  <Node type="add" in="DL2,DL" out="DL3"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_xt_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Xr"/>
+  <Node type="rolling_zscore" in="Xr" window="168" out="Xz"/>
+  <Node type="universe" in="Xz" universeId="MinCap20MVol2M_NF10" out="Xu"/>
+  <Node type="csznormalize" in="Xu" out="Xc"/>
+  <Node type="flip" in="Xc" out="Xn"/>
+  <Node type="fillna" in="Xn" value="0" out="X"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_xt_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Yr"/>
+  <Node type="rolling_mean" in="Yr" window="6" out="Ym"/>
+  <Node type="rolling_zscore" in="Ym" window="504" out="Yz"/>
+  <Node type="universe" in="Yz" universeId="MinCap20MVol2M_NF10" out="Yu"/>
+  <Node type="csznormalize" in="Yu" out="Yc"/>
+  <Node type="flip" in="Yc" out="Yn"/>
+  <Node type="fillna" in="Yn" value="0" out="Y"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_whitebit_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Wr"/>
+  <Node type="rolling_zscore" in="Wr" window="168" out="Wz"/>
+  <Node type="universe" in="Wz" universeId="MinCap20MVol2M_NF10" out="Wu"/>
+  <Node type="csznormalize" in="Wu" out="Wc"/>
+  <Node type="flip" in="Wc" out="Wn"/>
+  <Node type="fillna" in="Wn" value="0" out="W"/>
+  <Node type="add" in="DL3,X|DL2,Y|DL2,W|DL,W" out="s"/>
+  <Node type="rolling_decay" in="s" window="108|135" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2027 · bitmeta · af-pure-dnew-11 select2 · set 2
+- Title: Set 2017 decorrelated from 411, gap change + liq with XT level at 1/4, slow XT level z504 at 1/3, or WhiteBIT level at 1/3 or 1/2, decay 108|135
+- Sentence: A Binance perp premium over small spot venues that widened over the last day closes again, and a light weight on the weekly perp premium over XT or WhiteBIT spot carries the recent years.
+- Params: `{"s.in": "DL2,Y", "sd.window": "108"}`
+- Pool corr: 0.3743715075030603  ·  mine: 0.8585911344768321
+- IR estimated from pnl curve: 0.1428
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.91 | 0.1 | 35.19 | 110.98 | 14.41 | 8.49 | 51.0 | 55.0 |
+| semiOS | 2.48 | 0.13 | 25.58 | 97.24 | 5.64 | 7.19 | 124.0 | 127.0 |
+| Total | 1.91 | 0.1 | 31.94 | 106.4 | 14.41 | 8.04 | 75.0 | 79.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.1 | 0.11 | 61.44 | 127.49 | 9.39 | 13.2 |
+| 2022 | 3.06 | 0.16 | 38.07 | 114.83 | 10.18 | 9.08 |
+| 2023 | 0.57 | 0.03 | 6.96 | 106.64 | 6.99 | 1.79 |
+| 2024 | 2.1 | 0.11 | 33.98 | 94.97 | 14.41 | 9.8 |
+| 2025 | 2.67 | 0.14 | 31.41 | 98.34 | 5.18 | 8.75 |
+| 2026 | 1.72 | 0.09 | 19.79 | 96.16 | 5.64 | 5.64 |
+| IS | 1.91 | 0.1 | 35.19 | 110.98 | 14.41 | 8.49 |
+| semiOS | 2.48 | 0.13 | 25.58 | 97.24 | 5.64 | 7.19 |
+| Total | 1.91 | 0.1 | 31.94 | 106.4 | 14.41 | 8.04 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="binance_usdm_usdt_lbank_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D0r"/>
+  <Node type="rolling_mean" in="D0r" window="6" out="D0m"/>
+  <Node type="rolling_delta" in="D0m" window="24" out="D0z"/>
+  <Node type="universe" in="D0z" universeId="MinCap20MVol2M_NF10" out="D0u"/>
+  <Node type="csznormalize" in="D0u" out="D0c"/>
+  <Node type="fillna" in="D0c" value="0" out="D0"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_bigone_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D1r"/>
+  <Node type="rolling_mean" in="D1r" window="6" out="D1m"/>
+  <Node type="rolling_delta" in="D1m" window="24" out="D1z"/>
+  <Node type="universe" in="D1z" universeId="MinCap20MVol2M_NF10" out="D1u"/>
+  <Node type="csznormalize" in="D1u" out="D1c"/>
+  <Node type="fillna" in="D1c" value="0" out="D1"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_btcturk_spot_try.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D2r"/>
+  <Node type="rolling_mean" in="D2r" window="6" out="D2m"/>
+  <Node type="rolling_delta" in="D2m" window="24" out="D2z"/>
+  <Node type="universe" in="D2z" universeId="MinCap20MVol2M_NF10" out="D2u"/>
+  <Node type="csznormalize" in="D2u" out="D2c"/>
+  <Node type="fillna" in="D2c" value="0" out="D2"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_whitebit_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D3r"/>
+  <Node type="rolling_mean" in="D3r" window="6" out="D3m"/>
+  <Node type="rolling_delta" in="D3m" window="24" out="D3z"/>
+  <Node type="universe" in="D3z" universeId="MinCap20MVol2M_NF10" out="D3u"/>
+  <Node type="csznormalize" in="D3u" out="D3c"/>
+  <Node type="fillna" in="D3c" value="0" out="D3"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_xt_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D4r"/>
+  <Node type="rolling_mean" in="D4r" window="6" out="D4m"/>
+  <Node type="rolling_delta" in="D4m" window="24" out="D4z"/>
+  <Node type="universe" in="D4z" universeId="MinCap20MVol2M_NF10" out="D4u"/>
+  <Node type="csznormalize" in="D4u" out="D4c"/>
+  <Node type="fillna" in="D4c" value="0" out="D4"/>
+  <Node type="add" in="D0,D1" out="Ds0"/>
+  <Node type="add" in="Ds0,D2" out="Ds1"/>
+  <Node type="add" in="Ds1,D3" out="Ds2"/>
+  <Node type="add" in="Ds2,D4" out="Ds3"/>
+  <Node type="universe" in="Ds3" universeId="MinCap20MVol2M_NF10" out="DU"/>
+  <Node type="csznormalize" in="DU" out="DC"/>
+  <Node type="flip" in="DC" out="DN"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="DN,Q" out="DL"/>
+  <Node type="add" in="DL,DL" out="DL2"/>
+  <Node type="add" in="DL2,DL" out="DL3"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_xt_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Xr"/>
+  <Node type="rolling_zscore" in="Xr" window="168" out="Xz"/>
+  <Node type="universe" in="Xz" universeId="MinCap20MVol2M_NF10" out="Xu"/>
+  <Node type="csznormalize" in="Xu" out="Xc"/>
+  <Node type="flip" in="Xc" out="Xn"/>
+  <Node type="fillna" in="Xn" value="0" out="X"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_xt_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Yr"/>
+  <Node type="rolling_mean" in="Yr" window="6" out="Ym"/>
+  <Node type="rolling_zscore" in="Ym" window="504" out="Yz"/>
+  <Node type="universe" in="Yz" universeId="MinCap20MVol2M_NF10" out="Yu"/>
+  <Node type="csznormalize" in="Yu" out="Yc"/>
+  <Node type="flip" in="Yc" out="Yn"/>
+  <Node type="fillna" in="Yn" value="0" out="Y"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_whitebit_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Wr"/>
+  <Node type="rolling_zscore" in="Wr" window="168" out="Wz"/>
+  <Node type="universe" in="Wz" universeId="MinCap20MVol2M_NF10" out="Wu"/>
+  <Node type="csznormalize" in="Wu" out="Wc"/>
+  <Node type="flip" in="Wc" out="Wn"/>
+  <Node type="fillna" in="Wn" value="0" out="W"/>
+  <Node type="add" in="DL3,X|DL2,Y|DL2,W|DL,W" out="s"/>
+  <Node type="rolling_decay" in="s" window="108|135" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2048 · bitmeta · af-pure-cbd-1 select2 · set 1
+- Title: Coinbase USD premium change (Coinbase close over Binance perp close, 6h mean, 24h change) both signs, + liq x1, decay 48|108
+- Sentence: A day-on-day change in the price US buyers pay on Coinbase over the Binance perp shows fresh US demand or supply that the perp follows with a lag across the cross section.
+- Params: `{"s.in": "P,Q", "sd.window": "108"}`
+- Pool corr: 0.35781469345637484  ·  mine: 0.6858587918140829
+- IR estimated from pnl curve: 0.1333
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.72 | 0.09 | 41.16 | 174.04 | 22.33 | 6.96 | 58.0 | 51.0 |
+| semiOS | 2.87 | 0.15 | 34.2 | 176.24 | 10.53 | 5.36 | 158.0 | 120.0 |
+| Total | 1.91 | 0.1 | 38.79 | 174.77 | 22.33 | 6.42 | 91.0 | 74.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.1 | 0.11 | 80.01 | 145.73 | 17.7 | 15.04 |
+| 2022 | 3.82 | 0.2 | 55.23 | 185.99 | 5.61 | 8.14 |
+| 2023 | 0.57 | 0.03 | 6.49 | 197.55 | 8.18 | 0.9 |
+| 2024 | 1.15 | 0.06 | 22.85 | 166.88 | 21.89 | 3.75 |
+| 2025 | 3.44 | 0.18 | 44.88 | 171.68 | 6.34 | 7.16 |
+| 2026 | 1.53 | 0.08 | 23.26 | 180.81 | 9.68 | 3.52 |
+| IS | 1.72 | 0.09 | 41.16 | 174.04 | 22.33 | 6.96 |
+| semiOS | 2.87 | 0.15 | 34.2 | 176.24 | 10.53 | 5.36 |
+| Total | 1.91 | 0.1 | 38.79 | 174.77 | 22.33 | 6.42 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="coinbase_spot_usd_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="cu"/>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="div" in="cu,px" out="pr"/>
+  <Node type="rolling_mean" in="pr" window="6" out="pm"/>
+  <Node type="rolling_delta" in="pm" window="24" out="pd"/>
+  <Node type="universe" in="pd" universeId="MinCap20MVol2M_NF10" out="pdu"/>
+  <Node type="csznormalize" in="pdu" out="Cp"/>
+  <Node type="fillna" in="Cp" value="0" out="P"/>
+  <Node type="flip" in="P" out="PN"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="P,Q|PN,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="48|108" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2074 · bitmeta · af-pure-cbd-2 select3 · set 0 · SUBMITTED
+- Title: sweep of idea 327 set 2
+- Sentence: A day-on-day rise in the price US buyers pay on Coinbase over the Binance perp shows fresh US demand that the perp follows with a lag, so those coins are bought and the ones losing their premium are shorted.
+- Params: `{"pm.window": "4", "sd.window": "108"}`
+- Pool corr: 0.3120997155535896  ·  mine: 0.9859674577980309
+- IR estimated from pnl curve: 0.1281
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.72 | 0.09 | 39.24 | 216.26 | 22.18 | 5.24 | 59.0 | 51.0 |
+| semiOS | 2.87 | 0.15 | 28.6 | 221.34 | 8.94 | 3.58 | 162.0 | 114.0 |
+| Total | 1.91 | 0.1 | 35.64 | 217.96 | 22.18 | 4.67 | 93.0 | 72.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 1.91 | 0.1 | 71.52 | 183.34 | 19.75 | 10.69 |
+| 2022 | 4.2 | 0.22 | 58.81 | 233.29 | 5.0 | 6.91 |
+| 2023 | 0.96 | 0.05 | 10.21 | 241.77 | 6.62 | 1.16 |
+| 2024 | 0.76 | 0.04 | 16.3 | 206.69 | 21.35 | 2.16 |
+| 2025 | 3.63 | 0.19 | 42.29 | 217.24 | 5.47 | 5.33 |
+| 2026 | 1.15 | 0.06 | 14.71 | 225.46 | 8.94 | 1.79 |
+| IS | 1.72 | 0.09 | 39.24 | 216.26 | 22.18 | 5.24 |
+| semiOS | 2.87 | 0.15 | 28.6 | 221.34 | 8.94 | 3.58 |
+| Total | 1.91 | 0.1 | 35.64 | 217.96 | 22.18 | 4.67 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="coinbase_spot_usd_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="cu"/>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="div" in="cu,px" out="pr"/>
+  <Node type="rolling_mean" in="pr" window="4|6|9" out="pm"/>
+  <Node type="rolling_delta" in="pm" window="24" out="pd"/>
+  <Node type="universe" in="pd" universeId="MinCap20MVol2M_NF10" out="pdu"/>
+  <Node type="csznormalize" in="pdu" out="Cp"/>
+  <Node type="fillna" in="Cp" value="0" out="P"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="P,P" out="P2"/>
+  <Node type="add" in="P2,P" out="P3"/>
+  <Node type="add" in="P2,Q" out="PQ2"/>
+  <Node type="add" in="P3,Q" out="PQ3"/>
+  <Node type="rolling_decay" in="PQ2" window="108|162|243" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2091 · bitmeta · af-pure-cbd-4 select3 · set 0
+- Title: sweep of idea 330 set 2
+- Sentence: Rising US prices on Coinbase over the Binance perp together with US takers buying a larger share of volume mark fresh US demand that the perp prices with a lag across the cross section.
+- Params: `{"pm.window": "4", "sd.window": "72"}`
+- Pool corr: 0.3245019296848999  ·  mine: 0.9123795334540618
+- IR estimated from pnl curve: 0.1244
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.91 | 0.1 | 36.54 | 181.03 | 17.81 | 5.68 | 58.0 | 50.0 |
+| semiOS | 2.29 | 0.12 | 17.92 | 182.13 | 6.2 | 2.7 | 161.0 | 127.0 |
+| Total | 1.91 | 0.1 | 30.28 | 181.41 | 17.81 | 4.68 | 92.0 | 75.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.48 | 0.13 | 75.41 | 167.38 | 17.81 | 12.34 |
+| 2022 | 4.39 | 0.23 | 52.16 | 187.76 | 6.57 | 7.61 |
+| 2023 | 1.15 | 0.06 | 9.96 | 190.83 | 3.39 | 1.43 |
+| 2024 | 0.38 | 0.02 | 8.41 | 178.2 | 15.05 | 1.29 |
+| 2025 | 2.67 | 0.14 | 23.59 | 181.73 | 5.13 | 3.56 |
+| 2026 | 1.34 | 0.07 | 12.17 | 182.55 | 4.69 | 1.83 |
+| IS | 1.91 | 0.1 | 36.54 | 181.03 | 17.81 | 5.68 |
+| semiOS | 2.29 | 0.12 | 17.92 | 182.13 | 6.2 | 2.7 |
+| Total | 1.91 | 0.1 | 30.28 | 181.41 | 17.81 | 4.68 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="coinbase_spot_usd_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="cu"/>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="div" in="cu,px" out="pr"/>
+  <Node type="rolling_mean" in="pr" window="4|6|9" out="pm"/>
+  <Node type="rolling_delta" in="pm" window="24" out="pd"/>
+  <Node type="universe" in="pd" universeId="MinCap20MVol2M_NF10" out="pdu"/>
+  <Node type="csznormalize" in="pdu" out="Cp"/>
+  <Node type="fillna" in="Cp" value="0" out="P"/>
+  <Node type="load_data_resample" in="coinbase_spot_usd_taker_buy_quote_asset_volume_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="tb"/>
+  <Node type="load_data_resample" in="coinbase_spot_usd_quote_asset_volume_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="qv"/>
+  <Node type="rolling_sum" in="tb" window="24" out="tbs"/>
+  <Node type="rolling_sum" in="qv" window="24" out="qvs"/>
+  <Node type="div" in="tbs,qvs" out="bs"/>
+  <Node type="rolling_zscore" in="bs" window="168" out="bz"/>
+  <Node type="universe" in="bz" universeId="MinCap20MVol2M_NF10" out="bzu"/>
+  <Node type="csznormalize" in="bzu" out="Cb"/>
+  <Node type="fillna" in="Cb" value="0" out="B"/>
+  <Node type="add" in="P,B" out="PB"/>
+  <Node type="add" in="P,P" out="P2"/>
+  <Node type="add" in="P2,B" out="P2B"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="P2B,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="72|108|162" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2119 · bitmeta · af-pure-dhl-1 select2 · set 7 · SUBMITTED
+- Title: Binance perp over Hyperliquid perp gap, level z168 or 24h change, both signs, + liq x1, decay 48|108
+- Sentence: Hyperliquid perps are traded by on-chain leverage traders; when the Binance perp drifts rich or cheap to them against its own week, one venue is leading and the cross section follows.
+- Params: `{"s.in": "HCN,Q", "sd.window": "108"}`
+- Pool corr: 0.3203158700902985  ·  mine: 0.6249713427615171
+- IR estimated from pnl curve: 0.1281
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.72 | 0.09 | 54.0 | 101.35 | 24.21 | 15.08 | 49.0 | 51.0 |
+| semiOS | 2.48 | 0.13 | 57.26 | 134.82 | 14.07 | 11.66 | 151.0 | 158.0 |
+| Total | 1.91 | 0.1 | 55.08 | 112.52 | 24.21 | 13.94 | 83.0 | 86.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 3.25 | 0.17 | 131.66 | 95.87 | 10.5 | 37.63 |
+| 2022 | 1.53 | 0.08 | 30.46 | 107.43 | 15.53 | 7.77 |
+| 2023 | 0.57 | 0.03 | 15.16 | 105.51 | 13.31 | 3.94 |
+| 2024 | 1.34 | 0.07 | 39.12 | 96.66 | 24.21 | 11.09 |
+| 2025 | 2.48 | 0.13 | 54.42 | 125.45 | 14.07 | 11.88 |
+| 2026 | 2.29 | 0.12 | 59.67 | 144.2 | 8.16 | 11.34 |
+| IS | 1.72 | 0.09 | 54.0 | 101.35 | 24.21 | 15.08 |
+| semiOS | 2.48 | 0.13 | 57.26 | 134.82 | 14.07 | 11.66 |
+| Total | 1.91 | 0.1 | 55.08 | 112.52 | 24.21 | 13.94 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="binance_usdm_usdt_hyperliquid_usdm_usdc.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Hr"/>
+  <Node type="rolling_mean" in="Hr" window="6" out="Hm"/>
+  <Node type="rolling_zscore" in="Hm" window="168" out="Hz"/>
+  <Node type="universe" in="Hz" universeId="MinCap20MVol2M_NF10" out="Hzu"/>
+  <Node type="csznormalize" in="Hzu" out="Hzc"/>
+  <Node type="fillna" in="Hzc" value="0" out="HL"/>
+  <Node type="flip" in="HL" out="HLN"/>
+  <Node type="rolling_delta" in="Hm" window="24" out="Hd"/>
+  <Node type="universe" in="Hd" universeId="MinCap20MVol2M_NF10" out="Hdu"/>
+  <Node type="csznormalize" in="Hdu" out="Hdc"/>
+  <Node type="fillna" in="Hdc" value="0" out="HC"/>
+  <Node type="flip" in="HC" out="HCN"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="HL,Q|HLN,Q|HC,Q|HCN,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="48|108" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2124 · bitmeta · af-pure-dhl-2 select2 · set 4
+- Title: Hyperliquid and BTCTurk gap legs flipped (level and 24h change pairs) + liq x1, decay 108|162
+- Sentence: The Binance perp premium over Hyperliquid perps and over BTCTurk lira spot, in level or one-day change, marks venue-specific flow that closes back across the cross section.
+- Params: `{"g.in": "HLN,HCN", "sd.window": "108"}`
+- Pool corr: 0.4011739153491912  ·  mine: 0.3904433125529138
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 3.82 | 0.2 | 59.28 | 86.2 | 3.41 | 18.84 | 108.0 | 128.0 |
+| semiOS | 1.91 | 0.1 | 21.1 | 91.02 | 9.53 | 6.33 | 130.0 | 130.0 |
+| Total | 2.1 | 0.11 | 34.28 | 89.41 | 9.53 | 10.64 | 122.0 | 130.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2024 | 4.01 | 0.21 | 60.76 | 86.2 | 3.41 | 19.31 |
+| 2025 | 1.53 | 0.08 | 17.64 | 88.46 | 9.53 | 5.46 |
+| 2026 | 3.06 | 0.16 | 24.45 | 93.58 | 3.23 | 7.16 |
+| IS | 3.82 | 0.2 | 59.28 | 86.2 | 3.41 | 18.84 |
+| semiOS | 1.91 | 0.1 | 21.1 | 91.02 | 9.53 | 6.33 |
+| Total | 2.1 | 0.11 | 34.28 | 89.41 | 9.53 | 10.64 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="binance_usdm_usdt_hyperliquid_usdm_usdc.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Hr"/>
+  <Node type="rolling_mean" in="Hr" window="6" out="Hm"/>
+  <Node type="rolling_zscore" in="Hm" window="168" out="Hz"/>
+  <Node type="universe" in="Hz" universeId="MinCap20MVol2M_NF10" out="Hzu"/>
+  <Node type="csznormalize" in="Hzu" out="Hzc"/>
+  <Node type="fillna" in="Hzc" value="0" out="HL"/>
+  <Node type="flip" in="HL" out="HLN"/>
+  <Node type="rolling_delta" in="Hm" window="24" out="Hd"/>
+  <Node type="universe" in="Hd" universeId="MinCap20MVol2M_NF10" out="Hdu"/>
+  <Node type="csznormalize" in="Hdu" out="Hdc"/>
+  <Node type="fillna" in="Hdc" value="0" out="HC"/>
+  <Node type="flip" in="HC" out="HCN"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_btcturk_spot_try.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Tr"/>
+  <Node type="rolling_mean" in="Tr" window="6" out="Tm"/>
+  <Node type="rolling_zscore" in="Tm" window="168" out="Tz"/>
+  <Node type="universe" in="Tz" universeId="MinCap20MVol2M_NF10" out="Tzu"/>
+  <Node type="csznormalize" in="Tzu" out="Tzc"/>
+  <Node type="fillna" in="Tzc" value="0" out="TL"/>
+  <Node type="flip" in="TL" out="TLN"/>
+  <Node type="rolling_delta" in="Tm" window="24" out="Td"/>
+  <Node type="universe" in="Td" universeId="MinCap20MVol2M_NF10" out="Tdu"/>
+  <Node type="csznormalize" in="Tdu" out="Tdc"/>
+  <Node type="fillna" in="Tdc" value="0" out="TC"/>
+  <Node type="flip" in="TC" out="TCN"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="HLN,TCN|HCN,TCN|HLN,HCN|TLN,TCN" out="g"/>
+  <Node type="universe" in="g" universeId="MinCap20MVol2M_NF10" out="gu"/>
+  <Node type="csznormalize" in="gu" out="G"/>
+  <Node type="add" in="G,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="108|162" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2125 · bitmeta · af-pure-dhl-2 select2 · set 5
+- Title: Hyperliquid and BTCTurk gap legs flipped (level and 24h change pairs) + liq x1, decay 108|162
+- Sentence: The Binance perp premium over Hyperliquid perps and over BTCTurk lira spot, in level or one-day change, marks venue-specific flow that closes back across the cross section.
+- Params: `{"g.in": "HLN,HCN", "sd.window": "162"}`
+- Pool corr: 0.3891310620861224  ·  mine: 0.3967036185389606
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 4.2 | 0.22 | 62.42 | 69.56 | 3.75 | 24.59 | 103.0 | 127.0 |
+| semiOS | 1.72 | 0.09 | 16.3 | 74.66 | 9.27 | 6.02 | 123.0 | 121.0 |
+| Total | 2.1 | 0.11 | 32.17 | 72.95 | 9.27 | 12.4 | 116.0 | 123.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2024 | 4.39 | 0.23 | 64.04 | 69.53 | 3.75 | 25.23 |
+| 2025 | 1.72 | 0.09 | 18.44 | 72.3 | 9.27 | 6.99 |
+| 2026 | 1.72 | 0.09 | 14.02 | 77.03 | 4.89 | 4.99 |
+| IS | 4.2 | 0.22 | 62.42 | 69.56 | 3.75 | 24.59 |
+| semiOS | 1.72 | 0.09 | 16.3 | 74.66 | 9.27 | 6.02 |
+| Total | 2.1 | 0.11 | 32.17 | 72.95 | 9.27 | 12.4 |
+
+**Risks:** semiOS much weaker than IS
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="binance_usdm_usdt_hyperliquid_usdm_usdc.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Hr"/>
+  <Node type="rolling_mean" in="Hr" window="6" out="Hm"/>
+  <Node type="rolling_zscore" in="Hm" window="168" out="Hz"/>
+  <Node type="universe" in="Hz" universeId="MinCap20MVol2M_NF10" out="Hzu"/>
+  <Node type="csznormalize" in="Hzu" out="Hzc"/>
+  <Node type="fillna" in="Hzc" value="0" out="HL"/>
+  <Node type="flip" in="HL" out="HLN"/>
+  <Node type="rolling_delta" in="Hm" window="24" out="Hd"/>
+  <Node type="universe" in="Hd" universeId="MinCap20MVol2M_NF10" out="Hdu"/>
+  <Node type="csznormalize" in="Hdu" out="Hdc"/>
+  <Node type="fillna" in="Hdc" value="0" out="HC"/>
+  <Node type="flip" in="HC" out="HCN"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_btcturk_spot_try.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Tr"/>
+  <Node type="rolling_mean" in="Tr" window="6" out="Tm"/>
+  <Node type="rolling_zscore" in="Tm" window="168" out="Tz"/>
+  <Node type="universe" in="Tz" universeId="MinCap20MVol2M_NF10" out="Tzu"/>
+  <Node type="csznormalize" in="Tzu" out="Tzc"/>
+  <Node type="fillna" in="Tzc" value="0" out="TL"/>
+  <Node type="flip" in="TL" out="TLN"/>
+  <Node type="rolling_delta" in="Tm" window="24" out="Td"/>
+  <Node type="universe" in="Td" universeId="MinCap20MVol2M_NF10" out="Tdu"/>
+  <Node type="csznormalize" in="Tdu" out="Tdc"/>
+  <Node type="fillna" in="Tdc" value="0" out="TC"/>
+  <Node type="flip" in="TC" out="TCN"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="HLN,TCN|HCN,TCN|HLN,HCN|TLN,TCN" out="g"/>
+  <Node type="universe" in="g" universeId="MinCap20MVol2M_NF10" out="gu"/>
+  <Node type="csznormalize" in="gu" out="G"/>
+  <Node type="add" in="G,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="108|162" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2132 · bitmeta · af-pure-dbyb-1 select2 · set 4
+- Title: Binance perp over Bybit perp or Bybit spot gap, 24h change, both signs, + liq x1, decay 108|162 (the set-2119 recipe on Bybit)
+- Sentence: A one-day change in the Binance perp premium over Bybit perps or Bybit spot marks venue-specific flow that the cross section prices with a lag, as it does against Hyperliquid perps.
+- Params: `{"s.in": "SCN,Q", "sd.window": "108"}`
+- Pool corr: 0.3917661363660016  ·  mine: 0.7903210569966893
+- IR estimated from pnl curve: 0.1284
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.53 | 0.08 | 49.02 | 134.9 | 15.25 | 12.6 | 56.0 | 61.0 |
+| semiOS | 2.87 | 0.15 | 54.9 | 150.21 | 12.57 | 10.12 | 154.0 | 162.0 |
+| Total | 1.91 | 0.1 | 50.87 | 139.99 | 15.25 | 11.75 | 89.0 | 95.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 3.25 | 0.17 | 131.66 | 95.87 | 10.5 | 37.63 |
+| 2022 | 1.53 | 0.08 | 27.38 | 157.68 | 11.21 | 4.76 |
+| 2023 | -0.19 | -0.01 | -3.26 | 157.51 | 15.01 | -0.57 |
+| 2024 | 1.53 | 0.08 | 39.77 | 128.44 | 15.25 | 8.48 |
+| 2025 | 3.25 | 0.17 | 64.87 | 143.01 | 10.88 | 12.43 |
+| 2026 | 1.91 | 0.1 | 44.78 | 157.42 | 12.57 | 7.79 |
+| IS | 1.53 | 0.08 | 49.02 | 134.9 | 15.25 | 12.6 |
+| semiOS | 2.87 | 0.15 | 54.9 | 150.21 | 12.57 | 10.12 |
+| Total | 1.91 | 0.1 | 50.87 | 139.99 | 15.25 | 11.75 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="binance_usdm_usdt_bybit_usdm_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Pr"/>
+  <Node type="rolling_mean" in="Pr" window="6" out="Pm"/>
+  <Node type="rolling_zscore" in="Pm" window="168" out="Pz"/>
+  <Node type="universe" in="Pz" universeId="MinCap20MVol2M_NF10" out="Pzu"/>
+  <Node type="csznormalize" in="Pzu" out="Pzc"/>
+  <Node type="fillna" in="Pzc" value="0" out="PL"/>
+  <Node type="flip" in="PL" out="PLN"/>
+  <Node type="rolling_delta" in="Pm" window="24" out="Pd"/>
+  <Node type="universe" in="Pd" universeId="MinCap20MVol2M_NF10" out="Pdu"/>
+  <Node type="csznormalize" in="Pdu" out="Pdc"/>
+  <Node type="fillna" in="Pdc" value="0" out="PC"/>
+  <Node type="flip" in="PC" out="PCN"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_bybit_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Sr"/>
+  <Node type="rolling_mean" in="Sr" window="6" out="Sm"/>
+  <Node type="rolling_zscore" in="Sm" window="168" out="Sz"/>
+  <Node type="universe" in="Sz" universeId="MinCap20MVol2M_NF10" out="Szu"/>
+  <Node type="csznormalize" in="Szu" out="Szc"/>
+  <Node type="fillna" in="Szc" value="0" out="SL"/>
+  <Node type="flip" in="SL" out="SLN"/>
+  <Node type="rolling_delta" in="Sm" window="24" out="Sd"/>
+  <Node type="universe" in="Sd" universeId="MinCap20MVol2M_NF10" out="Sdu"/>
+  <Node type="csznormalize" in="Sdu" out="Sdc"/>
+  <Node type="fillna" in="Sdc" value="0" out="SC"/>
+  <Node type="flip" in="SC" out="SCN"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="PCN,Q|PC,Q|SCN,Q|SC,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="108|162" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2133 · bitmeta · af-pure-dbyb-1 select2 · set 5
+- Title: Binance perp over Bybit perp or Bybit spot gap, 24h change, both signs, + liq x1, decay 108|162 (the set-2119 recipe on Bybit)
+- Sentence: A one-day change in the Binance perp premium over Bybit perps or Bybit spot marks venue-specific flow that the cross section prices with a lag, as it does against Hyperliquid perps.
+- Params: `{"s.in": "SCN,Q", "sd.window": "162"}`
+- Pool corr: 0.4333042046808298  ·  mine: 0.7684034039973661
+- IR estimated from pnl curve: 0.1314
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.53 | 0.08 | 44.31 | 108.43 | 13.43 | 14.06 | 54.0 | 60.0 |
+| semiOS | 2.87 | 0.15 | 58.6 | 120.4 | 11.8 | 13.49 | 148.0 | 156.0 |
+| Total | 1.91 | 0.1 | 48.99 | 112.41 | 13.43 | 13.85 | 85.0 | 92.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.48 | 0.13 | 99.32 | 73.85 | 13.43 | 36.85 |
+| 2022 | 1.15 | 0.06 | 21.45 | 127.84 | 9.44 | 4.6 |
+| 2023 | 0.38 | 0.02 | 5.47 | 129.47 | 10.34 | 1.16 |
+| 2024 | 1.91 | 0.1 | 50.61 | 102.48 | 10.55 | 13.53 |
+| 2025 | 3.25 | 0.17 | 65.14 | 112.73 | 8.42 | 15.83 |
+| 2026 | 2.29 | 0.12 | 51.92 | 128.07 | 11.8 | 11.11 |
+| IS | 1.53 | 0.08 | 44.31 | 108.43 | 13.43 | 14.06 |
+| semiOS | 2.87 | 0.15 | 58.6 | 120.4 | 11.8 | 13.49 |
+| Total | 1.91 | 0.1 | 48.99 | 112.41 | 13.43 | 13.85 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="binance_usdm_usdt_bybit_usdm_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Pr"/>
+  <Node type="rolling_mean" in="Pr" window="6" out="Pm"/>
+  <Node type="rolling_zscore" in="Pm" window="168" out="Pz"/>
+  <Node type="universe" in="Pz" universeId="MinCap20MVol2M_NF10" out="Pzu"/>
+  <Node type="csznormalize" in="Pzu" out="Pzc"/>
+  <Node type="fillna" in="Pzc" value="0" out="PL"/>
+  <Node type="flip" in="PL" out="PLN"/>
+  <Node type="rolling_delta" in="Pm" window="24" out="Pd"/>
+  <Node type="universe" in="Pd" universeId="MinCap20MVol2M_NF10" out="Pdu"/>
+  <Node type="csznormalize" in="Pdu" out="Pdc"/>
+  <Node type="fillna" in="Pdc" value="0" out="PC"/>
+  <Node type="flip" in="PC" out="PCN"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_bybit_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Sr"/>
+  <Node type="rolling_mean" in="Sr" window="6" out="Sm"/>
+  <Node type="rolling_zscore" in="Sm" window="168" out="Sz"/>
+  <Node type="universe" in="Sz" universeId="MinCap20MVol2M_NF10" out="Szu"/>
+  <Node type="csznormalize" in="Szu" out="Szc"/>
+  <Node type="fillna" in="Szc" value="0" out="SL"/>
+  <Node type="flip" in="SL" out="SLN"/>
+  <Node type="rolling_delta" in="Sm" window="24" out="Sd"/>
+  <Node type="universe" in="Sd" universeId="MinCap20MVol2M_NF10" out="Sdu"/>
+  <Node type="csznormalize" in="Sdu" out="Sdc"/>
+  <Node type="fillna" in="Sdc" value="0" out="SC"/>
+  <Node type="flip" in="SC" out="SCN"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="PCN,Q|PC,Q|SCN,Q|SC,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="108|162" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2136 · bitmeta · af-pure-dhl-3 select2 · set 0
+- Title: Set 2125 (Hyperliquid gap level + change flipped + liq) decorrelated from 2119, liq at 1/2, 1/3, 1/4 and level-heavy mixes, decay 162|243
+- Sentence: The Binance perp premium over Hyperliquid perps, both its weekly level and its one-day change, closes back across the cross section; a lighter liquidation leg keeps it apart from the change-only book.
+- Params: `{"s.in": "G,Q", "sd.window": "162"}`
+- Pool corr: 0.3891310620861224  ·  mine: 0.8764196497545071
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 4.2 | 0.22 | 62.42 | 69.56 | 3.75 | 24.59 | 103.0 | 127.0 |
+| semiOS | 1.72 | 0.09 | 16.3 | 74.66 | 9.27 | 6.02 | 123.0 | 121.0 |
+| Total | 2.1 | 0.11 | 32.17 | 72.95 | 9.27 | 12.4 | 116.0 | 123.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2024 | 4.39 | 0.23 | 64.04 | 69.53 | 3.75 | 25.23 |
+| 2025 | 1.72 | 0.09 | 18.44 | 72.3 | 9.27 | 6.99 |
+| 2026 | 1.72 | 0.09 | 14.02 | 77.03 | 4.89 | 4.99 |
+| IS | 4.2 | 0.22 | 62.42 | 69.56 | 3.75 | 24.59 |
+| semiOS | 1.72 | 0.09 | 16.3 | 74.66 | 9.27 | 6.02 |
+| Total | 2.1 | 0.11 | 32.17 | 72.95 | 9.27 | 12.4 |
+
+**Risks:** semiOS much weaker than IS
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="binance_usdm_usdt_hyperliquid_usdm_usdc.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Hr"/>
+  <Node type="rolling_mean" in="Hr" window="6" out="Hm"/>
+  <Node type="rolling_zscore" in="Hm" window="168" out="Hz"/>
+  <Node type="universe" in="Hz" universeId="MinCap20MVol2M_NF10" out="Hzu"/>
+  <Node type="csznormalize" in="Hzu" out="Hzc"/>
+  <Node type="fillna" in="Hzc" value="0" out="HL"/>
+  <Node type="flip" in="HL" out="HLN"/>
+  <Node type="rolling_delta" in="Hm" window="24" out="Hd"/>
+  <Node type="universe" in="Hd" universeId="MinCap20MVol2M_NF10" out="Hdu"/>
+  <Node type="csznormalize" in="Hdu" out="Hdc"/>
+  <Node type="fillna" in="Hdc" value="0" out="HC"/>
+  <Node type="flip" in="HC" out="HCN"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="HLN,HCN" out="g"/>
+  <Node type="universe" in="g" universeId="MinCap20MVol2M_NF10" out="gu"/>
+  <Node type="csznormalize" in="gu" out="G"/>
+  <Node type="add" in="G,G" out="G2"/>
+  <Node type="add" in="G2,G" out="G3"/>
+  <Node type="add" in="HLN,HLN" out="HL2"/>
+  <Node type="add" in="HL2,HCN" out="gl"/>
+  <Node type="universe" in="gl" universeId="MinCap20MVol2M_NF10" out="glu"/>
+  <Node type="csznormalize" in="glu" out="GL"/>
+  <Node type="add" in="GL,GL" out="GL2"/>
+  <Node type="add" in="G,Q|G2,Q|G3,Q|GL,Q|GL2,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="162|243" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2184 · bitmeta · af-pure-dmix-6 select2 · set 0
+- Title: Set 2154 recipe with the Hyperliquid level leg cut to 1/4 or 1/7 of the venue part (to leave 1009), plus liq at 1/3 or 1/4, decay 96|108|120
+- Sentence: One-day changes in the Binance perp premium over small spot venues and Hyperliquid perps and in the Coinbase USD premium close back with a lag; a light weekly Hyperliquid premium and liquidation-reversal leg carry the recent years.
+- Params: `{"s.in": "W1x2,Q", "sd.window": "96"}`
+- Pool corr: 0.45168059586879744  ·  mine: 0.9920019929691155
+- IR estimated from pnl curve: 0.1436
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.91 | 0.1 | 38.78 | 211.95 | 17.01 | 5.07 | 54.0 | 57.0 |
+| semiOS | 2.29 | 0.12 | 18.83 | 126.8 | 6.02 | 4.08 | 129.0 | 126.0 |
+| Total | 1.91 | 0.1 | 32.14 | 183.54 | 17.01 | 4.74 | 79.0 | 80.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 1.72 | 0.09 | 53.23 | 204.87 | 17.01 | 7.12 |
+| 2022 | 4.2 | 0.22 | 61.38 | 225.57 | 6.45 | 7.46 |
+| 2023 | 0.19 | 0.01 | 1.46 | 223.96 | 7.42 | 0.18 |
+| 2024 | 2.1 | 0.11 | 39.17 | 193.2 | 8.61 | 5.55 |
+| 2025 | 2.29 | 0.12 | 21.35 | 124.67 | 6.02 | 4.69 |
+| 2026 | 2.1 | 0.11 | 16.26 | 128.96 | 2.63 | 3.45 |
+| IS | 1.91 | 0.1 | 38.78 | 211.95 | 17.01 | 5.07 |
+| semiOS | 2.29 | 0.12 | 18.83 | 126.8 | 6.02 | 4.08 |
+| Total | 1.91 | 0.1 | 32.14 | 183.54 | 17.01 | 4.74 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="binance_usdm_usdt_lbank_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D0r"/>
+  <Node type="rolling_mean" in="D0r" window="6" out="D0m"/>
+  <Node type="rolling_delta" in="D0m" window="24" out="D0z"/>
+  <Node type="universe" in="D0z" universeId="MinCap20MVol2M_NF10" out="D0u"/>
+  <Node type="csznormalize" in="D0u" out="D0c"/>
+  <Node type="fillna" in="D0c" value="0" out="D0"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_bigone_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D1r"/>
+  <Node type="rolling_mean" in="D1r" window="6" out="D1m"/>
+  <Node type="rolling_delta" in="D1m" window="24" out="D1z"/>
+  <Node type="universe" in="D1z" universeId="MinCap20MVol2M_NF10" out="D1u"/>
+  <Node type="csznormalize" in="D1u" out="D1c"/>
+  <Node type="fillna" in="D1c" value="0" out="D1"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_btcturk_spot_try.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D2r"/>
+  <Node type="rolling_mean" in="D2r" window="6" out="D2m"/>
+  <Node type="rolling_delta" in="D2m" window="24" out="D2z"/>
+  <Node type="universe" in="D2z" universeId="MinCap20MVol2M_NF10" out="D2u"/>
+  <Node type="csznormalize" in="D2u" out="D2c"/>
+  <Node type="fillna" in="D2c" value="0" out="D2"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_whitebit_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D3r"/>
+  <Node type="rolling_mean" in="D3r" window="6" out="D3m"/>
+  <Node type="rolling_delta" in="D3m" window="24" out="D3z"/>
+  <Node type="universe" in="D3z" universeId="MinCap20MVol2M_NF10" out="D3u"/>
+  <Node type="csznormalize" in="D3u" out="D3c"/>
+  <Node type="fillna" in="D3c" value="0" out="D3"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_xt_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D4r"/>
+  <Node type="rolling_mean" in="D4r" window="6" out="D4m"/>
+  <Node type="rolling_delta" in="D4m" window="24" out="D4z"/>
+  <Node type="universe" in="D4z" universeId="MinCap20MVol2M_NF10" out="D4u"/>
+  <Node type="csznormalize" in="D4u" out="D4c"/>
+  <Node type="fillna" in="D4c" value="0" out="D4"/>
+  <Node type="add" in="D0,D1" out="Ds0"/>
+  <Node type="add" in="Ds0,D2" out="Ds1"/>
+  <Node type="add" in="Ds1,D3" out="Ds2"/>
+  <Node type="add" in="Ds2,D4" out="Ds3"/>
+  <Node type="universe" in="Ds3" universeId="MinCap20MVol2M_NF10" out="DU"/>
+  <Node type="csznormalize" in="DU" out="DC"/>
+  <Node type="flip" in="DC" out="DN"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_hyperliquid_usdm_usdc.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Hr"/>
+  <Node type="rolling_mean" in="Hr" window="6" out="Hm"/>
+  <Node type="rolling_zscore" in="Hm" window="168" out="Hz"/>
+  <Node type="universe" in="Hz" universeId="MinCap20MVol2M_NF10" out="Hzu"/>
+  <Node type="csznormalize" in="Hzu" out="Hzc"/>
+  <Node type="fillna" in="Hzc" value="0" out="HL"/>
+  <Node type="flip" in="HL" out="HLN"/>
+  <Node type="rolling_delta" in="Hm" window="24" out="Hd"/>
+  <Node type="universe" in="Hd" universeId="MinCap20MVol2M_NF10" out="Hdu"/>
+  <Node type="csznormalize" in="Hdu" out="Hdc"/>
+  <Node type="fillna" in="Hdc" value="0" out="HC"/>
+  <Node type="flip" in="HC" out="HCN"/>
+  <Node type="load_data_resample" in="coinbase_spot_usd_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="cu"/>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="div" in="cu,px" out="pr"/>
+  <Node type="rolling_mean" in="pr" window="4" out="pm"/>
+  <Node type="rolling_delta" in="pm" window="24" out="pd"/>
+  <Node type="universe" in="pd" universeId="MinCap20MVol2M_NF10" out="pdu"/>
+  <Node type="csznormalize" in="pdu" out="Cp"/>
+  <Node type="fillna" in="Cp" value="0" out="P"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="DN,HCN" out="dh"/>
+  <Node type="add" in="dh,P" out="c3"/>
+  <Node type="add" in="c3,c3" out="c6"/>
+  <Node type="add" in="c3,HLN" out="w1"/>
+  <Node type="add" in="c6,HLN" out="w2"/>
+  <Node type="universe" in="w1" universeId="MinCap20MVol2M_NF10" out="w1u"/>
+  <Node type="csznormalize" in="w1u" out="W1"/>
+  <Node type="universe" in="w2" universeId="MinCap20MVol2M_NF10" out="w2u"/>
+  <Node type="csznormalize" in="w2u" out="W2"/>
+  <Node type="add" in="W1,W1" out="W1x2"/>
+  <Node type="add" in="W1x2,W1" out="W1x3"/>
+  <Node type="add" in="W2,W2" out="W2x2"/>
+  <Node type="add" in="W2x2,W2" out="W2x3"/>
+  <Node type="add" in="W1x2,Q|W1x3,Q|W2x2,Q|W2x3,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="96|108|120" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2185 · bitmeta · af-pure-dmix-6 select2 · set 1
+- Title: Set 2154 recipe with the Hyperliquid level leg cut to 1/4 or 1/7 of the venue part (to leave 1009), plus liq at 1/3 or 1/4, decay 96|108|120
+- Sentence: One-day changes in the Binance perp premium over small spot venues and Hyperliquid perps and in the Coinbase USD premium close back with a lag; a light weekly Hyperliquid premium and liquidation-reversal leg carry the recent years.
+- Params: `{"s.in": "W1x2,Q", "sd.window": "108"}`
+- Pool corr: 0.45500766564420525  ·  mine: 1.0
+- IR estimated from pnl curve: 0.1376
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.91 | 0.1 | 35.22 | 205.91 | 16.23 | 4.73 | 54.0 | 56.0 |
+| semiOS | 2.1 | 0.11 | 18.04 | 119.19 | 5.6 | 4.16 | 128.0 | 124.0 |
+| Total | 1.91 | 0.1 | 29.52 | 176.97 | 16.23 | 4.54 | 78.0 | 79.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 1.34 | 0.07 | 39.45 | 201.46 | 16.23 | 5.36 |
+| 2022 | 4.2 | 0.22 | 60.46 | 217.83 | 6.95 | 7.6 |
+| 2023 | 0.19 | 0.01 | 1.95 | 216.69 | 7.72 | 0.25 |
+| 2024 | 2.1 | 0.11 | 39.19 | 187.46 | 9.2 | 5.73 |
+| 2025 | 2.1 | 0.11 | 20.52 | 117.12 | 5.6 | 4.8 |
+| 2026 | 2.1 | 0.11 | 15.53 | 121.27 | 3.16 | 3.51 |
+| IS | 1.91 | 0.1 | 35.22 | 205.91 | 16.23 | 4.73 |
+| semiOS | 2.1 | 0.11 | 18.04 | 119.19 | 5.6 | 4.16 |
+| Total | 1.91 | 0.1 | 29.52 | 176.97 | 16.23 | 4.54 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="binance_usdm_usdt_lbank_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D0r"/>
+  <Node type="rolling_mean" in="D0r" window="6" out="D0m"/>
+  <Node type="rolling_delta" in="D0m" window="24" out="D0z"/>
+  <Node type="universe" in="D0z" universeId="MinCap20MVol2M_NF10" out="D0u"/>
+  <Node type="csznormalize" in="D0u" out="D0c"/>
+  <Node type="fillna" in="D0c" value="0" out="D0"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_bigone_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D1r"/>
+  <Node type="rolling_mean" in="D1r" window="6" out="D1m"/>
+  <Node type="rolling_delta" in="D1m" window="24" out="D1z"/>
+  <Node type="universe" in="D1z" universeId="MinCap20MVol2M_NF10" out="D1u"/>
+  <Node type="csznormalize" in="D1u" out="D1c"/>
+  <Node type="fillna" in="D1c" value="0" out="D1"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_btcturk_spot_try.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D2r"/>
+  <Node type="rolling_mean" in="D2r" window="6" out="D2m"/>
+  <Node type="rolling_delta" in="D2m" window="24" out="D2z"/>
+  <Node type="universe" in="D2z" universeId="MinCap20MVol2M_NF10" out="D2u"/>
+  <Node type="csznormalize" in="D2u" out="D2c"/>
+  <Node type="fillna" in="D2c" value="0" out="D2"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_whitebit_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D3r"/>
+  <Node type="rolling_mean" in="D3r" window="6" out="D3m"/>
+  <Node type="rolling_delta" in="D3m" window="24" out="D3z"/>
+  <Node type="universe" in="D3z" universeId="MinCap20MVol2M_NF10" out="D3u"/>
+  <Node type="csznormalize" in="D3u" out="D3c"/>
+  <Node type="fillna" in="D3c" value="0" out="D3"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_xt_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D4r"/>
+  <Node type="rolling_mean" in="D4r" window="6" out="D4m"/>
+  <Node type="rolling_delta" in="D4m" window="24" out="D4z"/>
+  <Node type="universe" in="D4z" universeId="MinCap20MVol2M_NF10" out="D4u"/>
+  <Node type="csznormalize" in="D4u" out="D4c"/>
+  <Node type="fillna" in="D4c" value="0" out="D4"/>
+  <Node type="add" in="D0,D1" out="Ds0"/>
+  <Node type="add" in="Ds0,D2" out="Ds1"/>
+  <Node type="add" in="Ds1,D3" out="Ds2"/>
+  <Node type="add" in="Ds2,D4" out="Ds3"/>
+  <Node type="universe" in="Ds3" universeId="MinCap20MVol2M_NF10" out="DU"/>
+  <Node type="csznormalize" in="DU" out="DC"/>
+  <Node type="flip" in="DC" out="DN"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_hyperliquid_usdm_usdc.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Hr"/>
+  <Node type="rolling_mean" in="Hr" window="6" out="Hm"/>
+  <Node type="rolling_zscore" in="Hm" window="168" out="Hz"/>
+  <Node type="universe" in="Hz" universeId="MinCap20MVol2M_NF10" out="Hzu"/>
+  <Node type="csznormalize" in="Hzu" out="Hzc"/>
+  <Node type="fillna" in="Hzc" value="0" out="HL"/>
+  <Node type="flip" in="HL" out="HLN"/>
+  <Node type="rolling_delta" in="Hm" window="24" out="Hd"/>
+  <Node type="universe" in="Hd" universeId="MinCap20MVol2M_NF10" out="Hdu"/>
+  <Node type="csznormalize" in="Hdu" out="Hdc"/>
+  <Node type="fillna" in="Hdc" value="0" out="HC"/>
+  <Node type="flip" in="HC" out="HCN"/>
+  <Node type="load_data_resample" in="coinbase_spot_usd_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="cu"/>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="div" in="cu,px" out="pr"/>
+  <Node type="rolling_mean" in="pr" window="4" out="pm"/>
+  <Node type="rolling_delta" in="pm" window="24" out="pd"/>
+  <Node type="universe" in="pd" universeId="MinCap20MVol2M_NF10" out="pdu"/>
+  <Node type="csznormalize" in="pdu" out="Cp"/>
+  <Node type="fillna" in="Cp" value="0" out="P"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="DN,HCN" out="dh"/>
+  <Node type="add" in="dh,P" out="c3"/>
+  <Node type="add" in="c3,c3" out="c6"/>
+  <Node type="add" in="c3,HLN" out="w1"/>
+  <Node type="add" in="c6,HLN" out="w2"/>
+  <Node type="universe" in="w1" universeId="MinCap20MVol2M_NF10" out="w1u"/>
+  <Node type="csznormalize" in="w1u" out="W1"/>
+  <Node type="universe" in="w2" universeId="MinCap20MVol2M_NF10" out="w2u"/>
+  <Node type="csznormalize" in="w2u" out="W2"/>
+  <Node type="add" in="W1,W1" out="W1x2"/>
+  <Node type="add" in="W1x2,W1" out="W1x3"/>
+  <Node type="add" in="W2,W2" out="W2x2"/>
+  <Node type="add" in="W2x2,W2" out="W2x3"/>
+  <Node type="add" in="W1x2,Q|W1x3,Q|W2x2,Q|W2x3,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="96|108|120" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2187 · bitmeta · af-pure-dmix-6 select2 · set 3
+- Title: Set 2154 recipe with the Hyperliquid level leg cut to 1/4 or 1/7 of the venue part (to leave 1009), plus liq at 1/3 or 1/4, decay 96|108|120
+- Sentence: One-day changes in the Binance perp premium over small spot venues and Hyperliquid perps and in the Coinbase USD premium close back with a lag; a light weekly Hyperliquid premium and liquidation-reversal leg carry the recent years.
+- Params: `{"s.in": "W1x3,Q", "sd.window": "96"}`
+- Pool corr: 0.46070991678817635  ·  mine: 0.9854249458353183
+- IR estimated from pnl curve: 0.1417
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.91 | 0.1 | 36.83 | 218.57 | 19.04 | 4.64 | 55.0 | 57.0 |
+| semiOS | 2.1 | 0.11 | 17.34 | 127.02 | 6.09 | 3.75 | 129.0 | 125.0 |
+| Total | 1.91 | 0.1 | 30.35 | 188.02 | 19.04 | 4.34 | 79.0 | 79.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 1.53 | 0.08 | 43.61 | 212.36 | 19.04 | 5.63 |
+| 2022 | 4.39 | 0.23 | 64.68 | 234.32 | 5.73 | 7.56 |
+| 2023 | 0.0 | 0.0 | 0.01 | 227.92 | 8.14 | 0.0 |
+| 2024 | 2.1 | 0.11 | 39.12 | 199.46 | 9.03 | 5.37 |
+| 2025 | 2.1 | 0.11 | 19.52 | 124.79 | 6.09 | 4.29 |
+| 2026 | 2.1 | 0.11 | 15.14 | 129.27 | 2.29 | 3.21 |
+| IS | 1.91 | 0.1 | 36.83 | 218.57 | 19.04 | 4.64 |
+| semiOS | 2.1 | 0.11 | 17.34 | 127.02 | 6.09 | 3.75 |
+| Total | 1.91 | 0.1 | 30.35 | 188.02 | 19.04 | 4.34 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="binance_usdm_usdt_lbank_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D0r"/>
+  <Node type="rolling_mean" in="D0r" window="6" out="D0m"/>
+  <Node type="rolling_delta" in="D0m" window="24" out="D0z"/>
+  <Node type="universe" in="D0z" universeId="MinCap20MVol2M_NF10" out="D0u"/>
+  <Node type="csznormalize" in="D0u" out="D0c"/>
+  <Node type="fillna" in="D0c" value="0" out="D0"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_bigone_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D1r"/>
+  <Node type="rolling_mean" in="D1r" window="6" out="D1m"/>
+  <Node type="rolling_delta" in="D1m" window="24" out="D1z"/>
+  <Node type="universe" in="D1z" universeId="MinCap20MVol2M_NF10" out="D1u"/>
+  <Node type="csznormalize" in="D1u" out="D1c"/>
+  <Node type="fillna" in="D1c" value="0" out="D1"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_btcturk_spot_try.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D2r"/>
+  <Node type="rolling_mean" in="D2r" window="6" out="D2m"/>
+  <Node type="rolling_delta" in="D2m" window="24" out="D2z"/>
+  <Node type="universe" in="D2z" universeId="MinCap20MVol2M_NF10" out="D2u"/>
+  <Node type="csznormalize" in="D2u" out="D2c"/>
+  <Node type="fillna" in="D2c" value="0" out="D2"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_whitebit_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D3r"/>
+  <Node type="rolling_mean" in="D3r" window="6" out="D3m"/>
+  <Node type="rolling_delta" in="D3m" window="24" out="D3z"/>
+  <Node type="universe" in="D3z" universeId="MinCap20MVol2M_NF10" out="D3u"/>
+  <Node type="csznormalize" in="D3u" out="D3c"/>
+  <Node type="fillna" in="D3c" value="0" out="D3"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_xt_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D4r"/>
+  <Node type="rolling_mean" in="D4r" window="6" out="D4m"/>
+  <Node type="rolling_delta" in="D4m" window="24" out="D4z"/>
+  <Node type="universe" in="D4z" universeId="MinCap20MVol2M_NF10" out="D4u"/>
+  <Node type="csznormalize" in="D4u" out="D4c"/>
+  <Node type="fillna" in="D4c" value="0" out="D4"/>
+  <Node type="add" in="D0,D1" out="Ds0"/>
+  <Node type="add" in="Ds0,D2" out="Ds1"/>
+  <Node type="add" in="Ds1,D3" out="Ds2"/>
+  <Node type="add" in="Ds2,D4" out="Ds3"/>
+  <Node type="universe" in="Ds3" universeId="MinCap20MVol2M_NF10" out="DU"/>
+  <Node type="csznormalize" in="DU" out="DC"/>
+  <Node type="flip" in="DC" out="DN"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_hyperliquid_usdm_usdc.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Hr"/>
+  <Node type="rolling_mean" in="Hr" window="6" out="Hm"/>
+  <Node type="rolling_zscore" in="Hm" window="168" out="Hz"/>
+  <Node type="universe" in="Hz" universeId="MinCap20MVol2M_NF10" out="Hzu"/>
+  <Node type="csznormalize" in="Hzu" out="Hzc"/>
+  <Node type="fillna" in="Hzc" value="0" out="HL"/>
+  <Node type="flip" in="HL" out="HLN"/>
+  <Node type="rolling_delta" in="Hm" window="24" out="Hd"/>
+  <Node type="universe" in="Hd" universeId="MinCap20MVol2M_NF10" out="Hdu"/>
+  <Node type="csznormalize" in="Hdu" out="Hdc"/>
+  <Node type="fillna" in="Hdc" value="0" out="HC"/>
+  <Node type="flip" in="HC" out="HCN"/>
+  <Node type="load_data_resample" in="coinbase_spot_usd_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="cu"/>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="div" in="cu,px" out="pr"/>
+  <Node type="rolling_mean" in="pr" window="4" out="pm"/>
+  <Node type="rolling_delta" in="pm" window="24" out="pd"/>
+  <Node type="universe" in="pd" universeId="MinCap20MVol2M_NF10" out="pdu"/>
+  <Node type="csznormalize" in="pdu" out="Cp"/>
+  <Node type="fillna" in="Cp" value="0" out="P"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="DN,HCN" out="dh"/>
+  <Node type="add" in="dh,P" out="c3"/>
+  <Node type="add" in="c3,c3" out="c6"/>
+  <Node type="add" in="c3,HLN" out="w1"/>
+  <Node type="add" in="c6,HLN" out="w2"/>
+  <Node type="universe" in="w1" universeId="MinCap20MVol2M_NF10" out="w1u"/>
+  <Node type="csznormalize" in="w1u" out="W1"/>
+  <Node type="universe" in="w2" universeId="MinCap20MVol2M_NF10" out="w2u"/>
+  <Node type="csznormalize" in="w2u" out="W2"/>
+  <Node type="add" in="W1,W1" out="W1x2"/>
+  <Node type="add" in="W1x2,W1" out="W1x3"/>
+  <Node type="add" in="W2,W2" out="W2x2"/>
+  <Node type="add" in="W2x2,W2" out="W2x3"/>
+  <Node type="add" in="W1x2,Q|W1x3,Q|W2x2,Q|W2x3,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="96|108|120" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2190 · bitmeta · af-pure-dmix-6 select2 · set 6
+- Title: Set 2154 recipe with the Hyperliquid level leg cut to 1/4 or 1/7 of the venue part (to leave 1009), plus liq at 1/3 or 1/4, decay 96|108|120
+- Sentence: One-day changes in the Binance perp premium over small spot venues and Hyperliquid perps and in the Coinbase USD premium close back with a lag; a light weekly Hyperliquid premium and liquidation-reversal leg carry the recent years.
+- Params: `{"s.in": "W2x2,Q", "sd.window": "96"}`
+- Pool corr: 0.3969759659816526  ·  mine: 0.9512453467884457
+- IR estimated from pnl curve: 0.1457
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.91 | 0.1 | 38.7 | 212.9 | 17.01 | 5.04 | 54.0 | 57.0 |
+| semiOS | 2.29 | 0.12 | 19.79 | 153.79 | 5.23 | 3.54 | 129.0 | 127.0 |
+| Total | 1.91 | 0.1 | 32.39 | 193.17 | 17.01 | 4.54 | 79.0 | 80.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 1.72 | 0.09 | 53.23 | 204.87 | 17.01 | 7.12 |
+| 2022 | 4.2 | 0.22 | 61.38 | 225.57 | 6.45 | 7.46 |
+| 2023 | 0.19 | 0.01 | 1.46 | 223.96 | 7.42 | 0.18 |
+| 2024 | 2.1 | 0.11 | 38.74 | 197.04 | 8.61 | 5.39 |
+| 2025 | 2.67 | 0.14 | 27.02 | 151.55 | 5.23 | 4.88 |
+| 2026 | 1.53 | 0.08 | 12.53 | 156.05 | 2.94 | 2.2 |
+| IS | 1.91 | 0.1 | 38.7 | 212.9 | 17.01 | 5.04 |
+| semiOS | 2.29 | 0.12 | 19.79 | 153.79 | 5.23 | 3.54 |
+| Total | 1.91 | 0.1 | 32.39 | 193.17 | 17.01 | 4.54 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="binance_usdm_usdt_lbank_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D0r"/>
+  <Node type="rolling_mean" in="D0r" window="6" out="D0m"/>
+  <Node type="rolling_delta" in="D0m" window="24" out="D0z"/>
+  <Node type="universe" in="D0z" universeId="MinCap20MVol2M_NF10" out="D0u"/>
+  <Node type="csznormalize" in="D0u" out="D0c"/>
+  <Node type="fillna" in="D0c" value="0" out="D0"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_bigone_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D1r"/>
+  <Node type="rolling_mean" in="D1r" window="6" out="D1m"/>
+  <Node type="rolling_delta" in="D1m" window="24" out="D1z"/>
+  <Node type="universe" in="D1z" universeId="MinCap20MVol2M_NF10" out="D1u"/>
+  <Node type="csznormalize" in="D1u" out="D1c"/>
+  <Node type="fillna" in="D1c" value="0" out="D1"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_btcturk_spot_try.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D2r"/>
+  <Node type="rolling_mean" in="D2r" window="6" out="D2m"/>
+  <Node type="rolling_delta" in="D2m" window="24" out="D2z"/>
+  <Node type="universe" in="D2z" universeId="MinCap20MVol2M_NF10" out="D2u"/>
+  <Node type="csznormalize" in="D2u" out="D2c"/>
+  <Node type="fillna" in="D2c" value="0" out="D2"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_whitebit_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D3r"/>
+  <Node type="rolling_mean" in="D3r" window="6" out="D3m"/>
+  <Node type="rolling_delta" in="D3m" window="24" out="D3z"/>
+  <Node type="universe" in="D3z" universeId="MinCap20MVol2M_NF10" out="D3u"/>
+  <Node type="csznormalize" in="D3u" out="D3c"/>
+  <Node type="fillna" in="D3c" value="0" out="D3"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_xt_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D4r"/>
+  <Node type="rolling_mean" in="D4r" window="6" out="D4m"/>
+  <Node type="rolling_delta" in="D4m" window="24" out="D4z"/>
+  <Node type="universe" in="D4z" universeId="MinCap20MVol2M_NF10" out="D4u"/>
+  <Node type="csznormalize" in="D4u" out="D4c"/>
+  <Node type="fillna" in="D4c" value="0" out="D4"/>
+  <Node type="add" in="D0,D1" out="Ds0"/>
+  <Node type="add" in="Ds0,D2" out="Ds1"/>
+  <Node type="add" in="Ds1,D3" out="Ds2"/>
+  <Node type="add" in="Ds2,D4" out="Ds3"/>
+  <Node type="universe" in="Ds3" universeId="MinCap20MVol2M_NF10" out="DU"/>
+  <Node type="csznormalize" in="DU" out="DC"/>
+  <Node type="flip" in="DC" out="DN"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_hyperliquid_usdm_usdc.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Hr"/>
+  <Node type="rolling_mean" in="Hr" window="6" out="Hm"/>
+  <Node type="rolling_zscore" in="Hm" window="168" out="Hz"/>
+  <Node type="universe" in="Hz" universeId="MinCap20MVol2M_NF10" out="Hzu"/>
+  <Node type="csznormalize" in="Hzu" out="Hzc"/>
+  <Node type="fillna" in="Hzc" value="0" out="HL"/>
+  <Node type="flip" in="HL" out="HLN"/>
+  <Node type="rolling_delta" in="Hm" window="24" out="Hd"/>
+  <Node type="universe" in="Hd" universeId="MinCap20MVol2M_NF10" out="Hdu"/>
+  <Node type="csznormalize" in="Hdu" out="Hdc"/>
+  <Node type="fillna" in="Hdc" value="0" out="HC"/>
+  <Node type="flip" in="HC" out="HCN"/>
+  <Node type="load_data_resample" in="coinbase_spot_usd_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="cu"/>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="div" in="cu,px" out="pr"/>
+  <Node type="rolling_mean" in="pr" window="4" out="pm"/>
+  <Node type="rolling_delta" in="pm" window="24" out="pd"/>
+  <Node type="universe" in="pd" universeId="MinCap20MVol2M_NF10" out="pdu"/>
+  <Node type="csznormalize" in="pdu" out="Cp"/>
+  <Node type="fillna" in="Cp" value="0" out="P"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="DN,HCN" out="dh"/>
+  <Node type="add" in="dh,P" out="c3"/>
+  <Node type="add" in="c3,c3" out="c6"/>
+  <Node type="add" in="c3,HLN" out="w1"/>
+  <Node type="add" in="c6,HLN" out="w2"/>
+  <Node type="universe" in="w1" universeId="MinCap20MVol2M_NF10" out="w1u"/>
+  <Node type="csznormalize" in="w1u" out="W1"/>
+  <Node type="universe" in="w2" universeId="MinCap20MVol2M_NF10" out="w2u"/>
+  <Node type="csznormalize" in="w2u" out="W2"/>
+  <Node type="add" in="W1,W1" out="W1x2"/>
+  <Node type="add" in="W1x2,W1" out="W1x3"/>
+  <Node type="add" in="W2,W2" out="W2x2"/>
+  <Node type="add" in="W2x2,W2" out="W2x3"/>
+  <Node type="add" in="W1x2,Q|W1x3,Q|W2x2,Q|W2x3,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="96|108|120" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2191 · bitmeta · af-pure-dmix-6 select2 · set 7 · SUBMITTED
+- Title: Set 2154 recipe with the Hyperliquid level leg cut to 1/4 or 1/7 of the venue part (to leave 1009), plus liq at 1/3 or 1/4, decay 96|108|120
+- Sentence: One-day changes in the Binance perp premium over small spot venues and Hyperliquid perps and in the Coinbase USD premium close back with a lag; a light weekly Hyperliquid premium and liquidation-reversal leg carry the recent years.
+- Params: `{"s.in": "W2x2,Q", "sd.window": "108"}`
+- Pool corr: 0.40637743296667767  ·  mine: 0.9635273692540123
+- IR estimated from pnl curve: 0.1406
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.91 | 0.1 | 35.14 | 206.81 | 16.23 | 4.69 | 54.0 | 56.0 |
+| semiOS | 2.29 | 0.12 | 19.6 | 145.26 | 5.01 | 3.72 | 128.0 | 125.0 |
+| Total | 1.91 | 0.1 | 29.97 | 186.27 | 16.23 | 4.37 | 78.0 | 79.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 1.34 | 0.07 | 39.45 | 201.46 | 16.23 | 5.36 |
+| 2022 | 4.2 | 0.22 | 60.46 | 217.83 | 6.95 | 7.6 |
+| 2023 | 0.19 | 0.01 | 1.95 | 216.69 | 7.72 | 0.25 |
+| 2024 | 2.1 | 0.11 | 38.76 | 191.11 | 9.2 | 5.56 |
+| 2025 | 2.67 | 0.14 | 26.67 | 143.03 | 5.01 | 5.11 |
+| 2026 | 1.53 | 0.08 | 12.5 | 147.51 | 3.63 | 2.32 |
+| IS | 1.91 | 0.1 | 35.14 | 206.81 | 16.23 | 4.69 |
+| semiOS | 2.29 | 0.12 | 19.6 | 145.26 | 5.01 | 3.72 |
+| Total | 1.91 | 0.1 | 29.97 | 186.27 | 16.23 | 4.37 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="binance_usdm_usdt_lbank_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D0r"/>
+  <Node type="rolling_mean" in="D0r" window="6" out="D0m"/>
+  <Node type="rolling_delta" in="D0m" window="24" out="D0z"/>
+  <Node type="universe" in="D0z" universeId="MinCap20MVol2M_NF10" out="D0u"/>
+  <Node type="csznormalize" in="D0u" out="D0c"/>
+  <Node type="fillna" in="D0c" value="0" out="D0"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_bigone_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D1r"/>
+  <Node type="rolling_mean" in="D1r" window="6" out="D1m"/>
+  <Node type="rolling_delta" in="D1m" window="24" out="D1z"/>
+  <Node type="universe" in="D1z" universeId="MinCap20MVol2M_NF10" out="D1u"/>
+  <Node type="csznormalize" in="D1u" out="D1c"/>
+  <Node type="fillna" in="D1c" value="0" out="D1"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_btcturk_spot_try.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D2r"/>
+  <Node type="rolling_mean" in="D2r" window="6" out="D2m"/>
+  <Node type="rolling_delta" in="D2m" window="24" out="D2z"/>
+  <Node type="universe" in="D2z" universeId="MinCap20MVol2M_NF10" out="D2u"/>
+  <Node type="csznormalize" in="D2u" out="D2c"/>
+  <Node type="fillna" in="D2c" value="0" out="D2"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_whitebit_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D3r"/>
+  <Node type="rolling_mean" in="D3r" window="6" out="D3m"/>
+  <Node type="rolling_delta" in="D3m" window="24" out="D3z"/>
+  <Node type="universe" in="D3z" universeId="MinCap20MVol2M_NF10" out="D3u"/>
+  <Node type="csznormalize" in="D3u" out="D3c"/>
+  <Node type="fillna" in="D3c" value="0" out="D3"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_xt_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="D4r"/>
+  <Node type="rolling_mean" in="D4r" window="6" out="D4m"/>
+  <Node type="rolling_delta" in="D4m" window="24" out="D4z"/>
+  <Node type="universe" in="D4z" universeId="MinCap20MVol2M_NF10" out="D4u"/>
+  <Node type="csznormalize" in="D4u" out="D4c"/>
+  <Node type="fillna" in="D4c" value="0" out="D4"/>
+  <Node type="add" in="D0,D1" out="Ds0"/>
+  <Node type="add" in="Ds0,D2" out="Ds1"/>
+  <Node type="add" in="Ds1,D3" out="Ds2"/>
+  <Node type="add" in="Ds2,D4" out="Ds3"/>
+  <Node type="universe" in="Ds3" universeId="MinCap20MVol2M_NF10" out="DU"/>
+  <Node type="csznormalize" in="DU" out="DC"/>
+  <Node type="flip" in="DC" out="DN"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_hyperliquid_usdm_usdc.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Hr"/>
+  <Node type="rolling_mean" in="Hr" window="6" out="Hm"/>
+  <Node type="rolling_zscore" in="Hm" window="168" out="Hz"/>
+  <Node type="universe" in="Hz" universeId="MinCap20MVol2M_NF10" out="Hzu"/>
+  <Node type="csznormalize" in="Hzu" out="Hzc"/>
+  <Node type="fillna" in="Hzc" value="0" out="HL"/>
+  <Node type="flip" in="HL" out="HLN"/>
+  <Node type="rolling_delta" in="Hm" window="24" out="Hd"/>
+  <Node type="universe" in="Hd" universeId="MinCap20MVol2M_NF10" out="Hdu"/>
+  <Node type="csznormalize" in="Hdu" out="Hdc"/>
+  <Node type="fillna" in="Hdc" value="0" out="HC"/>
+  <Node type="flip" in="HC" out="HCN"/>
+  <Node type="load_data_resample" in="coinbase_spot_usd_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="cu"/>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="div" in="cu,px" out="pr"/>
+  <Node type="rolling_mean" in="pr" window="4" out="pm"/>
+  <Node type="rolling_delta" in="pm" window="24" out="pd"/>
+  <Node type="universe" in="pd" universeId="MinCap20MVol2M_NF10" out="pdu"/>
+  <Node type="csznormalize" in="pdu" out="Cp"/>
+  <Node type="fillna" in="Cp" value="0" out="P"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="DN,HCN" out="dh"/>
+  <Node type="add" in="dh,P" out="c3"/>
+  <Node type="add" in="c3,c3" out="c6"/>
+  <Node type="add" in="c3,HLN" out="w1"/>
+  <Node type="add" in="c6,HLN" out="w2"/>
+  <Node type="universe" in="w1" universeId="MinCap20MVol2M_NF10" out="w1u"/>
+  <Node type="csznormalize" in="w1u" out="W1"/>
+  <Node type="universe" in="w2" universeId="MinCap20MVol2M_NF10" out="w2u"/>
+  <Node type="csznormalize" in="w2u" out="W2"/>
+  <Node type="add" in="W1,W1" out="W1x2"/>
+  <Node type="add" in="W1x2,W1" out="W1x3"/>
+  <Node type="add" in="W2,W2" out="W2x2"/>
+  <Node type="add" in="W2x2,W2" out="W2x3"/>
+  <Node type="add" in="W1x2,Q|W1x3,Q|W2x2,Q|W2x3,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="96|108|120" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2204 · bitmeta · af-pure-dmix-7 select2 · set 8
+- Title: Intraday changes (2h mean, 6h change) of the Hyperliquid perp gap (flipped) and the Coinbase USD premium, + liq at 1/2 or 1/3, decay 48|72|108
+- Sentence: Within-day moves of the Binance perp against Hyperliquid perps and of the Coinbase USD premium mark fresh venue-specific flow that the cross section absorbs over the next days.
+- Params: `{"s.in": "HCN,Q", "sd.window": "108"}`
+- Pool corr: 0.38523538983816896  ·  mine: 0.8205167662326931
+- IR estimated from pnl curve: 0.1297
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.72 | 0.09 | 54.44 | 101.78 | 24.21 | 15.16 | 49.0 | 50.0 |
+| semiOS | 2.48 | 0.13 | 63.06 | 175.78 | 17.76 | 9.86 | 152.0 | 160.0 |
+| Total | 1.91 | 0.1 | 57.24 | 126.47 | 24.21 | 13.37 | 84.0 | 87.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 3.25 | 0.17 | 131.66 | 95.87 | 10.5 | 37.63 |
+| 2022 | 1.53 | 0.08 | 30.46 | 107.43 | 15.53 | 7.77 |
+| 2023 | 0.57 | 0.03 | 15.16 | 105.51 | 13.31 | 3.94 |
+| 2024 | 1.34 | 0.07 | 40.38 | 98.43 | 24.21 | 11.24 |
+| 2025 | 2.67 | 0.14 | 57.9 | 157.06 | 11.39 | 10.1 |
+| 2026 | 2.29 | 0.12 | 67.89 | 194.52 | 17.76 | 9.56 |
+| IS | 1.72 | 0.09 | 54.44 | 101.78 | 24.21 | 15.16 |
+| semiOS | 2.48 | 0.13 | 63.06 | 175.78 | 17.76 | 9.86 |
+| Total | 1.91 | 0.1 | 57.24 | 126.47 | 24.21 | 13.37 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="binance_usdm_usdt_hyperliquid_usdm_usdc.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Hr"/>
+  <Node type="rolling_mean" in="Hr" window="2" out="Hm"/>
+  <Node type="rolling_delta" in="Hm" window="6" out="Hd"/>
+  <Node type="universe" in="Hd" universeId="MinCap20MVol2M_NF10" out="Hdu"/>
+  <Node type="csznormalize" in="Hdu" out="Hdc"/>
+  <Node type="fillna" in="Hdc" value="0" out="HC"/>
+  <Node type="flip" in="HC" out="HCN"/>
+  <Node type="load_data_resample" in="coinbase_spot_usd_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="cu"/>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="div" in="cu,px" out="pr"/>
+  <Node type="rolling_mean" in="pr" window="2" out="pm"/>
+  <Node type="rolling_delta" in="pm" window="6" out="pd"/>
+  <Node type="universe" in="pd" universeId="MinCap20MVol2M_NF10" out="pdu"/>
+  <Node type="csznormalize" in="pdu" out="Cp"/>
+  <Node type="fillna" in="Cp" value="0" out="P"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="HCN,P" out="hp"/>
+  <Node type="universe" in="hp" universeId="MinCap20MVol2M_NF10" out="hpu"/>
+  <Node type="csznormalize" in="hpu" out="HP"/>
+  <Node type="add" in="HP,HP" out="HP2"/>
+  <Node type="add" in="HP,Q|HP2,Q|HCN,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="48|72|108" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2212 · bitmeta · af-pure-dbyb-2 select2 · set 7
+- Title: Binance perp over Bybit and OKX spot gap, intraday change (2h mean, 6h change) flipped, + liq at 1/2 or 1/3, decay 72|108|162
+- Sentence: A within-day jump of the Binance perp over the large spot venues Bybit and OKX is leverage running ahead of spot, which closes back over the next days.
+- Params: `{"s.in": "SCN,Q", "sd.window": "108"}`
+- Pool corr: 0.37771890256318374  ·  mine: 0.906708600554394
+- IR estimated from pnl curve: 0.1307
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.72 | 0.09 | 52.12 | 188.96 | 21.41 | 11.95 | 58.0 | 63.0 |
+| semiOS | 2.48 | 0.13 | 57.7 | 207.69 | 16.94 | 7.75 | 167.0 | 169.0 |
+| Total | 1.91 | 0.1 | 53.91 | 195.19 | 21.41 | 10.54 | 94.0 | 98.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 3.25 | 0.17 | 131.66 | 95.87 | 10.5 | 37.63 |
+| 2022 | 1.53 | 0.08 | 29.82 | 209.68 | 12.19 | 3.9 |
+| 2023 | 0.96 | 0.05 | 18.49 | 273.25 | 11.24 | 1.85 |
+| 2024 | 0.96 | 0.05 | 28.46 | 176.95 | 21.41 | 4.41 |
+| 2025 | 2.87 | 0.15 | 60.75 | 185.4 | 9.95 | 8.98 |
+| 2026 | 2.1 | 0.11 | 54.28 | 230.0 | 16.94 | 6.47 |
+| IS | 1.72 | 0.09 | 52.12 | 188.96 | 21.41 | 11.95 |
+| semiOS | 2.48 | 0.13 | 57.7 | 207.69 | 16.94 | 7.75 |
+| Total | 1.91 | 0.1 | 53.91 | 195.19 | 21.41 | 10.54 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="binance_usdm_usdt_bybit_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Sr"/>
+  <Node type="rolling_mean" in="Sr" window="2" out="Sm"/>
+  <Node type="rolling_delta" in="Sm" window="6" out="Sd"/>
+  <Node type="universe" in="Sd" universeId="MinCap20MVol2M_NF10" out="Sdu"/>
+  <Node type="csznormalize" in="Sdu" out="Sdc"/>
+  <Node type="fillna" in="Sdc" value="0" out="SC"/>
+  <Node type="flip" in="SC" out="SCN"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_okx_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Or"/>
+  <Node type="rolling_mean" in="Or" window="2" out="Om"/>
+  <Node type="rolling_delta" in="Om" window="6" out="Od"/>
+  <Node type="universe" in="Od" universeId="MinCap20MVol2M_NF10" out="Odu"/>
+  <Node type="csznormalize" in="Odu" out="Odc"/>
+  <Node type="fillna" in="Odc" value="0" out="OC"/>
+  <Node type="flip" in="OC" out="OCN"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="SCN,OCN" out="so"/>
+  <Node type="universe" in="so" universeId="MinCap20MVol2M_NF10" out="sou"/>
+  <Node type="csznormalize" in="sou" out="SO"/>
+  <Node type="add" in="SO,SO" out="SO2"/>
+  <Node type="add" in="SO,Q|SO2,Q|SCN,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="72|108|162" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2213 · bitmeta · af-pure-dbyb-2 select2 · set 8
+- Title: Binance perp over Bybit and OKX spot gap, intraday change (2h mean, 6h change) flipped, + liq at 1/2 or 1/3, decay 72|108|162
+- Sentence: A within-day jump of the Binance perp over the large spot venues Bybit and OKX is leverage running ahead of spot, which closes back over the next days.
+- Params: `{"s.in": "SCN,Q", "sd.window": "162"}`
+- Pool corr: 0.42016525179534964  ·  mine: 0.8546323999622457
+- IR estimated from pnl curve: 0.1318
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.53 | 0.08 | 45.93 | 146.66 | 18.28 | 12.94 | 55.0 | 61.0 |
+| semiOS | 2.67 | 0.14 | 60.59 | 157.08 | 16.59 | 10.72 | 156.0 | 162.0 |
+| Total | 1.91 | 0.1 | 50.77 | 150.12 | 18.28 | 12.19 | 89.0 | 95.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.48 | 0.13 | 99.32 | 73.85 | 13.43 | 36.85 |
+| 2022 | 1.34 | 0.07 | 25.02 | 162.36 | 12.01 | 4.22 |
+| 2023 | 0.96 | 0.05 | 16.8 | 213.85 | 12.62 | 2.15 |
+| 2024 | 1.72 | 0.09 | 42.64 | 136.48 | 18.28 | 8.56 |
+| 2025 | 2.87 | 0.15 | 60.56 | 138.76 | 9.28 | 11.96 |
+| 2026 | 2.29 | 0.12 | 60.26 | 175.41 | 16.59 | 9.41 |
+| IS | 1.53 | 0.08 | 45.93 | 146.66 | 18.28 | 12.94 |
+| semiOS | 2.67 | 0.14 | 60.59 | 157.08 | 16.59 | 10.72 |
+| Total | 1.91 | 0.1 | 50.77 | 150.12 | 18.28 | 12.19 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="binance_usdm_usdt_bybit_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Sr"/>
+  <Node type="rolling_mean" in="Sr" window="2" out="Sm"/>
+  <Node type="rolling_delta" in="Sm" window="6" out="Sd"/>
+  <Node type="universe" in="Sd" universeId="MinCap20MVol2M_NF10" out="Sdu"/>
+  <Node type="csznormalize" in="Sdu" out="Sdc"/>
+  <Node type="fillna" in="Sdc" value="0" out="SC"/>
+  <Node type="flip" in="SC" out="SCN"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt_okx_spot_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="Or"/>
+  <Node type="rolling_mean" in="Or" window="2" out="Om"/>
+  <Node type="rolling_delta" in="Om" window="6" out="Od"/>
+  <Node type="universe" in="Od" universeId="MinCap20MVol2M_NF10" out="Odu"/>
+  <Node type="csznormalize" in="Odu" out="Odc"/>
+  <Node type="fillna" in="Odc" value="0" out="OC"/>
+  <Node type="flip" in="OC" out="OCN"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="SCN,OCN" out="so"/>
+  <Node type="universe" in="so" universeId="MinCap20MVol2M_NF10" out="sou"/>
+  <Node type="csznormalize" in="sou" out="SO"/>
+  <Node type="add" in="SO,SO" out="SO2"/>
+  <Node type="add" in="SO,Q|SO2,Q|SCN,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="72|108|162" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2214 · bitmeta · af-pure-cbd-5 select2 · set 0
+- Title: Coinbase USD premium intraday change (2h mean, 6h change) + liq at 1/2 or 1/3, decay 72|108|162
+- Sentence: A within-day rise in the price US buyers pay on Coinbase over the Binance perp is fresh US demand that the perp prices over the next days.
+- Params: `{"s.in": "P,Q", "sd.window": "72"}`
+- Pool corr: 0.37950531625103734  ·  mine: 0.8936606081139365
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 2.29 | 0.12 | 59.38 | 379.4 | 19.48 | 5.1 | 60.0 | 51.0 |
+| semiOS | 3.25 | 0.17 | 62.48 | 391.1 | 13.02 | 4.38 | 165.0 | 118.0 |
+| Total | 2.48 | 0.13 | 60.36 | 383.29 | 19.48 | 4.86 | 95.0 | 73.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 3.63 | 0.19 | 133.94 | 274.36 | 10.05 | 13.38 |
+| 2022 | 2.1 | 0.11 | 34.84 | 372.5 | 13.43 | 2.56 |
+| 2023 | 2.48 | 0.13 | 36.66 | 523.41 | 7.99 | 1.92 |
+| 2024 | 1.34 | 0.07 | 32.14 | 347.25 | 19.48 | 2.54 |
+| 2025 | 3.44 | 0.18 | 59.65 | 362.86 | 8.13 | 4.5 |
+| 2026 | 3.06 | 0.16 | 64.93 | 419.38 | 13.02 | 4.24 |
+| IS | 2.29 | 0.12 | 59.38 | 379.4 | 19.48 | 5.1 |
+| semiOS | 3.25 | 0.17 | 62.48 | 391.1 | 13.02 | 4.38 |
+| Total | 2.48 | 0.13 | 60.36 | 383.29 | 19.48 | 4.86 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="coinbase_spot_usd_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="cu"/>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="div" in="cu,px" out="pr"/>
+  <Node type="rolling_mean" in="pr" window="2" out="pm"/>
+  <Node type="rolling_delta" in="pm" window="6" out="pd"/>
+  <Node type="universe" in="pd" universeId="MinCap20MVol2M_NF10" out="pdu"/>
+  <Node type="csznormalize" in="pdu" out="Cp"/>
+  <Node type="fillna" in="Cp" value="0" out="P"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="P,P" out="P2"/>
+  <Node type="add" in="P,Q|P2,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="72|108|162" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2215 · bitmeta · af-pure-cbd-5 select2 · set 1
+- Title: Coinbase USD premium intraday change (2h mean, 6h change) + liq at 1/2 or 1/3, decay 72|108|162
+- Sentence: A within-day rise in the price US buyers pay on Coinbase over the Binance perp is fresh US demand that the perp prices over the next days.
+- Params: `{"s.in": "P,Q", "sd.window": "108"}`
+- Pool corr: 0.41363310156553945  ·  mine: 0.8578662301317821
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 2.1 | 0.11 | 56.53 | 306.38 | 17.43 | 6.16 | 59.0 | 51.0 |
+| semiOS | 3.25 | 0.17 | 65.26 | 311.24 | 14.41 | 5.76 | 161.0 | 115.0 |
+| Total | 2.29 | 0.12 | 59.4 | 307.99 | 17.43 | 6.03 | 93.0 | 72.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 3.25 | 0.17 | 123.77 | 214.5 | 8.29 | 15.81 |
+| 2022 | 1.91 | 0.1 | 32.33 | 300.01 | 13.22 | 2.95 |
+| 2023 | 1.91 | 0.1 | 30.27 | 438.24 | 9.57 | 1.89 |
+| 2024 | 1.53 | 0.08 | 39.91 | 272.68 | 17.43 | 4.01 |
+| 2025 | 3.44 | 0.18 | 62.56 | 285.75 | 6.96 | 6.0 |
+| 2026 | 3.06 | 0.16 | 67.58 | 336.77 | 14.41 | 5.5 |
+| IS | 2.1 | 0.11 | 56.53 | 306.38 | 17.43 | 6.16 |
+| semiOS | 3.25 | 0.17 | 65.26 | 311.24 | 14.41 | 5.76 |
+| Total | 2.29 | 0.12 | 59.4 | 307.99 | 17.43 | 6.03 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="coinbase_spot_usd_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="cu"/>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="div" in="cu,px" out="pr"/>
+  <Node type="rolling_mean" in="pr" window="2" out="pm"/>
+  <Node type="rolling_delta" in="pm" window="6" out="pd"/>
+  <Node type="universe" in="pd" universeId="MinCap20MVol2M_NF10" out="pdu"/>
+  <Node type="csznormalize" in="pdu" out="Cp"/>
+  <Node type="fillna" in="Cp" value="0" out="P"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="P,P" out="P2"/>
+  <Node type="add" in="P,Q|P2,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="72|108|162" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2216 · bitmeta · af-pure-cbd-5 select2 · set 2
+- Title: Coinbase USD premium intraday change (2h mean, 6h change) + liq at 1/2 or 1/3, decay 72|108|162
+- Sentence: A within-day rise in the price US buyers pay on Coinbase over the Binance perp is fresh US demand that the perp prices over the next days.
+- Params: `{"s.in": "P,Q", "sd.window": "162"}`
+- Pool corr: 0.44557418896485784  ·  mine: 0.8255726947501935
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.91 | 0.1 | 48.8 | 244.71 | 15.42 | 6.66 | 57.0 | 50.0 |
+| semiOS | 3.25 | 0.17 | 65.46 | 244.06 | 14.35 | 7.38 | 157.0 | 111.0 |
+| Total | 2.1 | 0.11 | 54.33 | 244.48 | 15.42 | 6.9 | 90.0 | 71.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.29 | 0.12 | 89.45 | 167.67 | 13.97 | 14.62 |
+| 2022 | 1.72 | 0.09 | 29.09 | 239.59 | 12.52 | 3.33 |
+| 2023 | 1.53 | 0.08 | 23.82 | 360.84 | 11.81 | 1.81 |
+| 2024 | 2.1 | 0.11 | 53.08 | 210.65 | 15.42 | 6.9 |
+| 2025 | 3.44 | 0.18 | 62.72 | 221.34 | 7.5 | 7.76 |
+| 2026 | 2.87 | 0.15 | 67.82 | 266.81 | 14.35 | 6.96 |
+| IS | 1.91 | 0.1 | 48.8 | 244.71 | 15.42 | 6.66 |
+| semiOS | 3.25 | 0.17 | 65.46 | 244.06 | 14.35 | 7.38 |
+| Total | 2.1 | 0.11 | 54.33 | 244.48 | 15.42 | 6.9 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="coinbase_spot_usd_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="cu"/>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="div" in="cu,px" out="pr"/>
+  <Node type="rolling_mean" in="pr" window="2" out="pm"/>
+  <Node type="rolling_delta" in="pm" window="6" out="pd"/>
+  <Node type="universe" in="pd" universeId="MinCap20MVol2M_NF10" out="pdu"/>
+  <Node type="csznormalize" in="pdu" out="Cp"/>
+  <Node type="fillna" in="Cp" value="0" out="P"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="P,P" out="P2"/>
+  <Node type="add" in="P,Q|P2,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="72|108|162" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2217 · bitmeta · af-pure-cbd-5 select2 · set 3
+- Title: Coinbase USD premium intraday change (2h mean, 6h change) + liq at 1/2 or 1/3, decay 72|108|162
+- Sentence: A within-day rise in the price US buyers pay on Coinbase over the Binance perp is fresh US demand that the perp prices over the next days.
+- Params: `{"s.in": "P2,Q", "sd.window": "72"}`
+- Pool corr: 0.3461405189043767  ·  mine: 0.8853846860320452
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 2.48 | 0.13 | 59.0 | 502.16 | 15.92 | 3.67 | 61.0 | 50.0 |
+| semiOS | 3.63 | 0.19 | 56.46 | 513.09 | 10.05 | 3.02 | 168.0 | 114.0 |
+| Total | 2.67 | 0.14 | 58.11 | 505.81 | 15.92 | 3.45 | 97.0 | 72.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 3.63 | 0.19 | 131.24 | 382.89 | 11.71 | 9.39 |
+| 2022 | 2.29 | 0.12 | 33.67 | 509.75 | 13.22 | 1.81 |
+| 2023 | 3.25 | 0.17 | 41.63 | 646.29 | 4.73 | 1.76 |
+| 2024 | 1.34 | 0.07 | 29.49 | 469.7 | 15.92 | 1.72 |
+| 2025 | 3.82 | 0.2 | 56.24 | 486.17 | 5.77 | 3.17 |
+| 2026 | 3.44 | 0.18 | 56.36 | 540.06 | 10.05 | 2.86 |
+| IS | 2.48 | 0.13 | 59.0 | 502.16 | 15.92 | 3.67 |
+| semiOS | 3.63 | 0.19 | 56.46 | 513.09 | 10.05 | 3.02 |
+| Total | 2.67 | 0.14 | 58.11 | 505.81 | 15.92 | 3.45 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="coinbase_spot_usd_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="cu"/>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="div" in="cu,px" out="pr"/>
+  <Node type="rolling_mean" in="pr" window="2" out="pm"/>
+  <Node type="rolling_delta" in="pm" window="6" out="pd"/>
+  <Node type="universe" in="pd" universeId="MinCap20MVol2M_NF10" out="pdu"/>
+  <Node type="csznormalize" in="pdu" out="Cp"/>
+  <Node type="fillna" in="Cp" value="0" out="P"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="P,P" out="P2"/>
+  <Node type="add" in="P,Q|P2,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="72|108|162" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2218 · bitmeta · af-pure-cbd-5 select2 · set 4
+- Title: Coinbase USD premium intraday change (2h mean, 6h change) + liq at 1/2 or 1/3, decay 72|108|162
+- Sentence: A within-day rise in the price US buyers pay on Coinbase over the Binance perp is fresh US demand that the perp prices over the next days.
+- Params: `{"s.in": "P2,Q", "sd.window": "108"}`
+- Pool corr: 0.400032698535657  ·  mine: 0.832583288752715
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 2.29 | 0.12 | 56.42 | 421.32 | 13.91 | 4.27 | 60.0 | 50.0 |
+| semiOS | 3.82 | 0.2 | 58.44 | 424.8 | 11.29 | 3.79 | 165.0 | 107.0 |
+| Total | 2.48 | 0.13 | 57.06 | 422.48 | 13.91 | 4.11 | 95.0 | 69.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 3.25 | 0.17 | 121.42 | 311.9 | 8.88 | 10.67 |
+| 2022 | 2.1 | 0.11 | 31.54 | 427.83 | 13.55 | 2.02 |
+| 2023 | 2.67 | 0.14 | 35.36 | 562.46 | 6.55 | 1.72 |
+| 2024 | 1.72 | 0.09 | 37.49 | 383.05 | 13.91 | 2.68 |
+| 2025 | 4.01 | 0.21 | 59.5 | 398.53 | 5.28 | 4.09 |
+| 2026 | 3.25 | 0.17 | 57.06 | 451.11 | 11.29 | 3.47 |
+| IS | 2.29 | 0.12 | 56.42 | 421.32 | 13.91 | 4.27 |
+| semiOS | 3.82 | 0.2 | 58.44 | 424.8 | 11.29 | 3.79 |
+| Total | 2.48 | 0.13 | 57.06 | 422.48 | 13.91 | 4.11 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="coinbase_spot_usd_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="cu"/>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="div" in="cu,px" out="pr"/>
+  <Node type="rolling_mean" in="pr" window="2" out="pm"/>
+  <Node type="rolling_delta" in="pm" window="6" out="pd"/>
+  <Node type="universe" in="pd" universeId="MinCap20MVol2M_NF10" out="pdu"/>
+  <Node type="csznormalize" in="pdu" out="Cp"/>
+  <Node type="fillna" in="Cp" value="0" out="P"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="P,P" out="P2"/>
+  <Node type="add" in="P,Q|P2,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="72|108|162" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2219 · bitmeta · af-pure-cbd-5 select2 · set 5
+- Title: Coinbase USD premium intraday change (2h mean, 6h change) + liq at 1/2 or 1/3, decay 72|108|162
+- Sentence: A within-day rise in the price US buyers pay on Coinbase over the Binance perp is fresh US demand that the perp prices over the next days.
+- Params: `{"s.in": "P2,Q", "sd.window": "162"}`
+- Pool corr: 0.4456816471466067  ·  mine: 0.7938904437828352
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.91 | 0.1 | 48.64 | 348.03 | 13.15 | 4.46 | 59.0 | 50.0 |
+| semiOS | 3.63 | 0.19 | 58.59 | 345.4 | 11.76 | 4.69 | 160.0 | 106.0 |
+| Total | 2.29 | 0.12 | 51.94 | 347.14 | 13.15 | 4.53 | 93.0 | 68.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.29 | 0.12 | 86.22 | 251.49 | 13.15 | 9.39 |
+| 2022 | 1.91 | 0.1 | 30.08 | 353.93 | 12.95 | 2.33 |
+| 2023 | 2.1 | 0.11 | 27.53 | 480.86 | 9.0 | 1.57 |
+| 2024 | 2.1 | 0.11 | 50.96 | 305.75 | 12.12 | 4.57 |
+| 2025 | 3.82 | 0.2 | 60.42 | 320.06 | 6.1 | 5.17 |
+| 2026 | 3.06 | 0.16 | 56.43 | 370.78 | 11.76 | 4.17 |
+| IS | 1.91 | 0.1 | 48.64 | 348.03 | 13.15 | 4.46 |
+| semiOS | 3.63 | 0.19 | 58.59 | 345.4 | 11.76 | 4.69 |
+| Total | 2.29 | 0.12 | 51.94 | 347.14 | 13.15 | 4.53 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="coinbase_spot_usd_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="cu"/>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="div" in="cu,px" out="pr"/>
+  <Node type="rolling_mean" in="pr" window="2" out="pm"/>
+  <Node type="rolling_delta" in="pm" window="6" out="pd"/>
+  <Node type="universe" in="pd" universeId="MinCap20MVol2M_NF10" out="pdu"/>
+  <Node type="csznormalize" in="pdu" out="Cp"/>
+  <Node type="fillna" in="Cp" value="0" out="P"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="P,P" out="P2"/>
+  <Node type="add" in="P,Q|P2,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="72|108|162" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2221 · bitmeta · af-pure-cbd-6 select2 · set 1
+- Title: Coinbase USD premium intraday change (2h mean, 6h change) with liq cut to 1/4, 1/5 or none, decay 72|108|162
+- Sentence: A within-day rise in the price US buyers pay on Coinbase over the Binance perp is fresh US demand that the perp prices over the next days; a thin liquidation leg only smooths the book.
+- Params: `{"sd.in": "PQ3", "sd.window": "108"}`
+- Pool corr: 0.3858125461126532  ·  mine: 0.9235728247758495
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 2.29 | 0.12 | 55.85 | 494.28 | 13.83 | 3.5 | 61.0 | 50.0 |
+| semiOS | 4.01 | 0.21 | 54.18 | 493.62 | 10.05 | 3.03 | 167.0 | 106.0 |
+| Total | 2.67 | 0.14 | 55.26 | 494.08 | 13.83 | 3.34 | 96.0 | 68.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 3.44 | 0.18 | 119.26 | 380.7 | 9.43 | 8.58 |
+| 2022 | 2.1 | 0.11 | 31.02 | 513.38 | 13.83 | 1.66 |
+| 2023 | 3.06 | 0.16 | 37.95 | 627.43 | 4.89 | 1.66 |
+| 2024 | 1.72 | 0.09 | 35.25 | 455.66 | 11.8 | 2.12 |
+| 2025 | 4.2 | 0.22 | 57.22 | 470.84 | 4.15 | 3.33 |
+| 2026 | 3.44 | 0.18 | 50.84 | 516.45 | 10.05 | 2.7 |
+| IS | 2.29 | 0.12 | 55.85 | 494.28 | 13.83 | 3.5 |
+| semiOS | 4.01 | 0.21 | 54.18 | 493.62 | 10.05 | 3.03 |
+| Total | 2.67 | 0.14 | 55.26 | 494.08 | 13.83 | 3.34 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="coinbase_spot_usd_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="cu"/>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="div" in="cu,px" out="pr"/>
+  <Node type="rolling_mean" in="pr" window="2" out="pm"/>
+  <Node type="rolling_delta" in="pm" window="6" out="pd"/>
+  <Node type="universe" in="pd" universeId="MinCap20MVol2M_NF10" out="pdu"/>
+  <Node type="csznormalize" in="pdu" out="Cp"/>
+  <Node type="fillna" in="Cp" value="0" out="P"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="P,P" out="P2"/>
+  <Node type="add" in="P2,P" out="P3"/>
+  <Node type="add" in="P2,P2" out="P4"/>
+  <Node type="add" in="P3,Q" out="PQ3"/>
+  <Node type="add" in="P4,Q" out="PQ4"/>
+  <Node type="rolling_decay" in="PQ3|PQ4|P" window="72|108|162" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2222 · bitmeta · af-pure-cbd-6 select2 · set 2
+- Title: Coinbase USD premium intraday change (2h mean, 6h change) with liq cut to 1/4, 1/5 or none, decay 72|108|162
+- Sentence: A within-day rise in the price US buyers pay on Coinbase over the Binance perp is fresh US demand that the perp prices over the next days; a thin liquidation leg only smooths the book.
+- Params: `{"sd.in": "PQ3", "sd.window": "162"}`
+- Pool corr: 0.4377191134511479  ·  mine: 0.882705559090864
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 2.1 | 0.11 | 49.55 | 416.82 | 13.14 | 3.7 | 60.0 | 49.0 |
+| semiOS | 3.82 | 0.2 | 54.22 | 410.2 | 10.31 | 3.65 | 162.0 | 106.0 |
+| Total | 2.48 | 0.13 | 51.09 | 414.61 | 13.14 | 3.68 | 94.0 | 68.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.48 | 0.13 | 88.47 | 314.14 | 10.38 | 7.72 |
+| 2022 | 2.1 | 0.11 | 30.67 | 434.88 | 13.14 | 1.93 |
+| 2023 | 2.29 | 0.12 | 29.51 | 546.67 | 6.96 | 1.48 |
+| 2024 | 2.29 | 0.12 | 49.75 | 371.55 | 10.8 | 3.67 |
+| 2025 | 4.2 | 0.22 | 58.53 | 387.03 | 5.09 | 4.14 |
+| 2026 | 3.06 | 0.16 | 49.62 | 433.4 | 10.31 | 3.14 |
+| IS | 2.1 | 0.11 | 49.55 | 416.82 | 13.14 | 3.7 |
+| semiOS | 3.82 | 0.2 | 54.22 | 410.2 | 10.31 | 3.65 |
+| Total | 2.48 | 0.13 | 51.09 | 414.61 | 13.14 | 3.68 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="coinbase_spot_usd_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="cu"/>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="div" in="cu,px" out="pr"/>
+  <Node type="rolling_mean" in="pr" window="2" out="pm"/>
+  <Node type="rolling_delta" in="pm" window="6" out="pd"/>
+  <Node type="universe" in="pd" universeId="MinCap20MVol2M_NF10" out="pdu"/>
+  <Node type="csznormalize" in="pdu" out="Cp"/>
+  <Node type="fillna" in="Cp" value="0" out="P"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="P,P" out="P2"/>
+  <Node type="add" in="P2,P" out="P3"/>
+  <Node type="add" in="P2,P2" out="P4"/>
+  <Node type="add" in="P3,Q" out="PQ3"/>
+  <Node type="add" in="P4,Q" out="PQ4"/>
+  <Node type="rolling_decay" in="PQ3|PQ4|P" window="72|108|162" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2225 · bitmeta · af-pure-cbd-6 select2 · set 5
+- Title: Coinbase USD premium intraday change (2h mean, 6h change) with liq cut to 1/4, 1/5 or none, decay 72|108|162
+- Sentence: A within-day rise in the price US buyers pay on Coinbase over the Binance perp is fresh US demand that the perp prices over the next days; a thin liquidation leg only smooths the book.
+- Params: `{"sd.in": "PQ4", "sd.window": "162"}`
+- Pool corr: 0.42210934290998503  ·  mine: 0.8524614270304229
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 2.29 | 0.12 | 50.11 | 465.81 | 12.87 | 3.29 | 60.0 | 49.0 |
+| semiOS | 4.01 | 0.21 | 51.07 | 455.01 | 9.74 | 3.1 | 165.0 | 104.0 |
+| Total | 2.48 | 0.13 | 50.41 | 462.23 | 12.87 | 3.23 | 95.0 | 67.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 2.67 | 0.14 | 90.97 | 360.9 | 9.28 | 6.91 |
+| 2022 | 2.29 | 0.12 | 31.31 | 494.2 | 12.87 | 1.74 |
+| 2023 | 2.67 | 0.14 | 30.78 | 587.91 | 6.0 | 1.43 |
+| 2024 | 2.29 | 0.12 | 47.55 | 420.28 | 10.03 | 3.1 |
+| 2025 | 4.39 | 0.23 | 56.98 | 435.17 | 4.33 | 3.59 |
+| 2026 | 3.06 | 0.16 | 44.89 | 474.9 | 9.74 | 2.59 |
+| IS | 2.29 | 0.12 | 50.11 | 465.81 | 12.87 | 3.29 |
+| semiOS | 4.01 | 0.21 | 51.07 | 455.01 | 9.74 | 3.1 |
+| Total | 2.48 | 0.13 | 50.41 | 462.23 | 12.87 | 3.23 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="coinbase_spot_usd_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="cu"/>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="div" in="cu,px" out="pr"/>
+  <Node type="rolling_mean" in="pr" window="2" out="pm"/>
+  <Node type="rolling_delta" in="pm" window="6" out="pd"/>
+  <Node type="universe" in="pd" universeId="MinCap20MVol2M_NF10" out="pdu"/>
+  <Node type="csznormalize" in="pdu" out="Cp"/>
+  <Node type="fillna" in="Cp" value="0" out="P"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="P,P" out="P2"/>
+  <Node type="add" in="P2,P" out="P3"/>
+  <Node type="add" in="P2,P2" out="P4"/>
+  <Node type="add" in="P3,Q" out="PQ3"/>
+  <Node type="add" in="P4,Q" out="PQ4"/>
+  <Node type="rolling_decay" in="PQ3|PQ4|P" window="72|108|162" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2272 · bitmeta · af-pure-cbd-12 select2 · set 2
+- Title: Coinbase USD premium intraday change (2h mean, 6h change) + a slow liquidation-imbalance leg (48|96h mean, flipped) at 1/2 or 1/3, decay 48|72|108
+- Sentence: Within-day rises in the Coinbase USD premium mark fresh US demand, and coins whose shorts were liquidated over the last days tend to give back; together they predict the next days across the cross section.
+- Params: `{"lm.window": "48", "s.in": "P,Q", "sd.window": "108"}`
+- Pool corr: 0.4078460510454595  ·  mine: 0.6315865405941823
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 1.72 | 0.09 | 53.98 | 428.02 | 29.68 | 4.48 | 65.0 | 46.0 |
+| semiOS | 2.87 | 0.15 | 59.86 | 395.56 | 10.29 | 4.18 | 180.0 | 100.0 |
+| Total | 2.1 | 0.11 | 55.91 | 417.21 | 29.68 | 4.38 | 103.0 | 64.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 3.06 | 0.16 | 119.63 | 288.09 | 8.13 | 11.38 |
+| 2022 | 1.15 | 0.06 | 22.85 | 444.67 | 27.55 | 1.41 |
+| 2023 | 1.15 | 0.06 | 21.02 | 640.0 | 15.61 | 0.9 |
+| 2024 | 1.91 | 0.1 | 52.82 | 339.31 | 17.98 | 4.26 |
+| 2025 | 2.67 | 0.14 | 56.17 | 350.77 | 10.13 | 4.39 |
+| 2026 | 3.06 | 0.16 | 62.98 | 440.4 | 10.29 | 3.92 |
+| IS | 1.72 | 0.09 | 53.98 | 428.02 | 29.68 | 4.48 |
+| semiOS | 2.87 | 0.15 | 59.86 | 395.56 | 10.29 | 4.18 |
+| Total | 2.1 | 0.11 | 55.91 | 417.21 | 29.68 | 4.38 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="coinbase_spot_usd_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="cu"/>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="div" in="cu,px" out="pr"/>
+  <Node type="rolling_mean" in="pr" window="2" out="pm"/>
+  <Node type="rolling_delta" in="pm" window="6" out="pd"/>
+  <Node type="universe" in="pd" universeId="MinCap20MVol2M_NF10" out="pdu"/>
+  <Node type="csznormalize" in="pdu" out="Cp"/>
+  <Node type="fillna" in="Cp" value="0" out="P"/>
+  <Node type="add" in="P,P" out="P2"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="48|96" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="P,Q|P2,Q" out="s"/>
+  <Node type="rolling_decay" in="s" window="48|72|108" out="sd"/>
+  <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## set_id 2345 · bitmeta · af-pure-fix-390 select2 · set 3
+- Title: repair of set 390 (production refused: sharpe*mrgn below 8), final decay x1 to x4 for a margin buffer
+- Sentence: When spot buyers on Crypto.com pay above Binance perpetuals, or a coin was just dumped by forced long liquidations, the price is set to recover; long those coins and short the ones whose spot trades cheap against the perp.
+- Params: `{"sd.window": "72"}`
+- Pool corr: 0.33961109515150395  ·  mine: 0.5326882802108275
+- IR estimated from pnl curve: 0.1511
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 2.29 | 0.12 | 58.83 | 138.84 | 14.69 | 12.24 | 52.0 | 51.0 |
+| semiOS | 2.29 | 0.12 | 48.08 | 145.53 | 14.04 | 9.04 | 151.0 | 135.0 |
+| Total | 2.29 | 0.12 | 55.12 | 141.08 | 14.69 | 11.15 | 85.0 | 79.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2021 | 3.63 | 0.19 | 144.9 | 126.8 | 9.12 | 31.31 |
+| 2022 | 1.53 | 0.08 | 30.39 | 144.47 | 14.69 | 5.76 |
+| 2023 | 1.53 | 0.08 | 16.48 | 149.98 | 11.31 | 3.01 |
+| 2024 | 2.29 | 0.12 | 43.13 | 134.16 | 7.22 | 8.81 |
+| 2025 | 2.48 | 0.13 | 45.45 | 143.85 | 9.74 | 8.66 |
+| 2026 | 2.1 | 0.11 | 50.35 | 147.22 | 14.04 | 9.37 |
+| IS | 2.29 | 0.12 | 58.83 | 138.84 | 14.69 | 12.24 |
+| semiOS | 2.29 | 0.12 | 48.08 | 145.53 | 14.04 | 9.04 |
+| Total | 2.29 | 0.12 | 55.12 | 141.08 | 14.69 | 11.15 |
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="cryptocom_spot_usdt_binance_usdm_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="gc"/>
+  <Node type="rolling_zscore" in="gc" window="168" out="zc"/>
+  <Node type="universe" in="zc" universeId="MinCap20MVol2M_NF10" out="zcu"/>
+  <Node type="csznormalize" in="zcu" out="Cc"/>
+  <Node type="fillna" in="Cc" value="0" out="C"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="add" in="Q,Q" out="Q2"/>
+  <Node type="add" in="C,Q2" out="s"/>
+  <Node type="rolling_decay" in="s" window="24|36|48|72|96" out="sd"/>
   <Node type="universe" in="sd" universeId="MinCap20MVol2M_NF10" out="Su"/>
   <Node type="csznormalize" in="Su" out="alpha"/>
 </Nodes>

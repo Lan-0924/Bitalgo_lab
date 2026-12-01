@@ -471,3 +471,157 @@
   is then "owned": funding diff + news on 4h → 1589, basis Δ → 1720, supply short + funding → 1812, body change +
   Hyperliquid + OKX → 1905. Dead: topic-group tone, score_mean, market-wide tone regime, Coinbase taker-buy share,
   Hyperliquid volume share, return reversal with news, 12h news books.
+
+## Campaign pure #6 (2026-12-01 18:52, user: DeltaAggtrade data only, newest-updated datasets first)
+- Freshness after sync-docs: LBank / BigONE / BTCTurk(TRY) / WhiteBIT / XT data to 2026-11-16 (newest), Crypto.com to
+  11-09, KuCoin to 10-30; OKX / Bybit / Hyperliquid / vwap to 09-30. Order of work follows that list.
+- Prior delta work (campaign #2): single-venue Binance-side gaps on these five give IR 0.04–0.08 alone; recipes with
+  liquidation ×2 tie 1h books to 390. Round 1 tries new statistics as five-venue fillna-0 consensus legs, no liq:
+  gap volatility (delta_std, idea 311), gap level (delta_mean, 309), gap skew (310), both signs.
+- user: if the DeltaAggtrade venues are not workable, the Coinbase "delta" may be used too. There is no Coinbase
+  *_DeltaAggtrade dataset; the Coinbase delta is built by hand (CoinbaseSpotUsd_AggTrades close or vwap / Binance perp
+  close). Known: premium is IS-strong but 2026 IR negative alone; 667 / 953 / 1011 already use it, so a new Coinbase
+  book must pair it with a delta-venue leg that differs from those (not liq ×2, not Gate funding, not the H leg).
+- rounds 1–2: five-venue (LBank/BigONE/BTCTurk/WhiteBIT/XT) fillna-0 consensus. Gap std and gap skew ≈ 0 either
+  sign. Gap level flipped (309 set 3) IR 0.08, mrgn 2.4; + liq ×1 or a 4h bar does not help (IR ≤ 0.07, mrgn ≤ 2.6).
+  **Gap change** (24 h change of 6 h mean) flipped + liq ×1 (314): decay 108 → set 1981 IR 0.10, mrgn 7.5, IS 1.72 /
+  semiOS 2.1, 85–91 coins, fails only 2026 IR 0.04 (2025 0.14); decay 162 → mrgn 8.5, IR 0.09. Unflipped ≈ 0.
+  Next: Crypto.com spot gap leg for 2026 (idea dnew-7), slower change 12 h / 48 h (dnew-8).
+- round 3: auto sweep of 314 (315): mean 4|6|9 × decay 108|162|243 all IR 0.09–0.10, mrgn up to 9.8 at decay 243,
+  2026 IR 0.04 at decay 108 — plateau. Crypto.com spot gap leg (316) makes 2026 worse (−0.03–0.02). Slower change
+  12 h / 48 h (317) IR 0.07. Among delta-only books the strong-2026 legs are Binance-side XT (0.19) and LBank (0.12)
+  gap levels; idea dnew-9 adds them at 1/3–1/2 weight, dnew-10 adds the five-venue level consensus.
+- round 4: **set 2017** (gap change + liq ×2 weight, XT level flipped at 1/3, decay 108) passes every perf check
+  (IR 0.10, 2025 0.15 / 2026 0.07, pool 0.36) but pnl corr **0.70 with 411** (XT leg) → not distinct. LBank leg
+  (2019) IR 0.08; five-venue level consensus leg (319) IR ≤ 0.08. Base 1981 is 0.38 with 411, ≤ 0.56 with all.
+  Next: XT at 1/4 or slow XT (6 h mean, z504) or WhiteBIT level (401 had 2026 0.13) as the 2026 leg (dnew-11);
+  seven-venue gap change with KuCoin + Crypto.com spot-side legs (dnew-12).
+- round 5: **first campaign-6 candidate, set 2025** (idea 321 set 0, `af-pure-dnew-11`): 1h, five-venue
+  (LBank/BigONE/BTCTurk/WhiteBIT/XT) gap change (24 h change of 6 h mean) flipped + liq ×1, weighted ×3, plus XT gap
+  level flipped z168 ×1, decay 108: sharpe 2.1, IR 0.11, mrgn 6.64 (s×m 13.9), IS 1.91 / semiOS 2.48, yearly
+  0.11 / 0.15 / 0.03 / 0.12 / 0.15 / 0.07, pool 0.37, pnl corr 0.63 with 411 (max), maxDD 15.7 %. XT at 1/3 → 0.70
+  with 411; slow XT z504 (2027) 0.81 with 2025; WhiteBIT leg IR 0.08. Seven-venue change with KuCoin + Crypto.com
+  spot legs (322) IR ≤ 0.08 — those legs dilute. Next: weekly gap change (dnew-13), activity on the new venues (dnew-14).
+- round 6: weekly gap change (24 h mean, 168 h change, 323) IR ≤ 0.05 — the edge lives at the one-day horizon.
+  Next: intraday change 2 h / 6 h (dnew-15) and, as the user's fallback, Coinbase USD premium *change* (cbd-1).
+- round 7: activity on the five new venues (324) ≈ 0 both signs; intraday gap change 2 h / 6 h (326) IR ≤ 0.08,
+  mrgn ≤ 3.6. **Coinbase USD premium change** (6 h mean ratio, 24 h change, unflipped) + liq ×1, decay 108 (set 2048):
+  IR 0.10, mrgn 6.42, IS 1.72 / semiOS 2.87, yearly 2025 0.18 / 2026 0.08, pool 0.36 — but pnl corr 0.67 with 2025 and
+  0.64 with 1294 / 390: the liquidation leg is what these 1h books share. Next: liq at 1/3, 1/4 or none (cbd-2);
+  Coinbase taker delta (taker-buy share of volume) with light liq (cbd-3).
+- round 8: liq weight is what carries IR and 2026 in the Coinbase-change book: liq 1/3 (2057) IR 0.10 but 2026
+  0.04; liq 1/4 IR 0.09; no liq IR 0.06. Coinbase taker-buy share (328, unflipped) IR ≤ 0.07; flipped ≈ 0.
+  Next: Coinbase change (close or vwap) + taker share + light liq (cbd-4).
+- round 9: **second campaign-6 candidate, set 2074** (idea 329 set 0, auto sweep of 327, `af-pure-cbd-2`): 1h,
+  2 × Coinbase USD premium change (Coinbase close / Binance perp close, **4 h mean**, 24 h change, unflipped) + liq ×1,
+  decay 108: sharpe 1.91, IR 0.10, mrgn 4.67 (s×m 8.9), IS 1.72 / semiOS 2.87, yearly 0.10 / 0.22 / 0.05 / 0.04 / 0.19 /
+  **0.06** (on the bar), pool 0.31, pnl corr ≤ 0.59 (2025). maxDD 22 %, tvr 218. Coinbase change + taker share (330)
+  IR ≤ 0.09, vwap worse than close. Next: spot-side gap change on KuCoin + Crypto.com + OKX (dnew-16).
+- round 10: spot-side gap change (KuCoin + Crypto.com + OKX, 332) IR 0.09, mrgn 8.2 but **0.82 with 2025** —
+  gap change is one family whichever side; Coinbase-change sweep 2091 is 0.75 with 2074. Pivot (dropped root 309: both
+  harvested). Next: Hyperliquid perp gap (dhl-1) and BTCTurk TRY gap alone (dtry-1), level or change, both signs.
+- round 11: **third campaign-6 candidate, set 2119** (idea 334 set 7, `af-pure-dhl-1`): 1h, Binance perp over
+  Hyperliquid perp gap, 24 h change of 6 h mean, **flipped** + liq ×1, decay 108: sharpe 1.91, IR 0.10, mrgn 13.9,
+  IS 1.72 / semiOS 2.48, yearly 0.17 / 0.08 / 0.03 / 0.07 / 0.13 / 0.12, pool 0.32, pnl corr ≤ 0.61 (390), maxDD 24 %.
+  Hyperliquid data start 2024-10-29: before that the book is the liquidation leg alone (fillna 0). Unflipped (2117)
+  IR 0.09 too — at decay 108 the liq leg carries most of the IR; the venue leg adds the sign-dependent part.
+  BTCTurk TRY gap (333) IR ≤ 0.08, mrgn up to 10. Next: HL + BTCTurk leg pairs (dhl-2), same recipe on Bybit (dbyb-1).
+- round 12 (2026-12-01 21:00, campaign 2.2 h, 28 jobs): Hyperliquid level + change flipped + liq (335, sets 2124/2125):
+  IR 0.11, IS 3.8–4.2, mrgn 10.6–12.4 but 0.66–0.68 with 2119 (and 0.68 with 1009, the campaign-3 H book). HL + BTCTurk
+  pairs IR ≤ 0.07. Bybit spot gap change flipped + liq (2132/2133) IR 0.10, mrgn 11.8–13.9 but 0.73 with 2119 and 2025;
+  Bybit perp change IR ≤ 0.08. Next: 2125 with lighter liq / level-heavy mix (dhl-3).
+- round 13: 2125 with lighter liq (337) loses IR (liq 1/3 → 0.08, 1/4 → 0.08); with liq ×1 it stays 0.66 with 2119.
+  Pivot. Every near miss this campaign leans on the slow liquidation leg, which is why they cluster at 0.6–0.75 with
+  each other. Next: four delta legs (five-venue change, HL level, HL change, Coinbase change) summed without liq
+  (dmix-1) and with liq at 1/3 or 1/4 (dmix-2).
+- round 14: `in="a1|a2|a3|a4,P"` splits on `|` into "a1", "a2", "a3", "a4,P" — the one-input adds returned no rows
+  (my XML bug; write each mix as its own node). The one valid set, **four delta legs without liquidation**
+  (five-venue change + HL level + HL change + Coinbase change, 2152): IR 0.10, IS 1.91, s×m 7.28, pnl corr 0.32 with
+  2119 but 0.68 with 1009 (HL level leg). With liq 1/3–1/4 (339): IR 0.10, s×m ≤ 7.8. First book this campaign that
+  is not carried by liquidation. Next: drop the HL level leg (dmix-3), 4h bar for margin (dmix-4).
+- round 15: without the HL level leg and without liq (340) every mix is IR 0.08–0.09 with mrgn 2.5–3.3; on a 4h bar
+  (341) IR ≤ 0.05. The venue-change legs carry IR but not margin; liquidation is what gives margin. Next: those mixes
+  + liq at 1/3–1/4 (dmix-5) — 2156 (with HL level) was 0.47 with 2119 at that weight.
+- round 16: change-only mixes + liq 1/3–1/4 (342): IR 0.09–0.10 but 2026 IR 0.01–0.03 and s×m ≤ 7.8 — the HL level
+  leg is what carried 2026 in 2152/2154. Next: HL level at 1/4 or 1/7 of the venue part (dmix-6) to stay under 0.65
+  with 1009, decay 96|108|120 so the robustness neighbours stay close.
+- round 17: **fourth campaign-6 candidate, set 2191** (idea 343 set 7, `af-pure-dmix-6`): 1h, venue part = 2 × (five-
+  venue gap change + HL gap change, both flipped, + Coinbase premium change) + HL gap level flipped (1/7), normalised,
+  ×2 + liq ×1, decay 108: sharpe 1.91, IR 0.10, mrgn 4.37 (s×m 8.3), IS 1.91 / semiOS 2.29, yearly 0.07 / 0.22 / 0.01 /
+  0.11 / 0.14 / 0.08, pool 0.41, maxDD 16 %. pnl corr **0.65 with 2074** (just under the bar), 0.60–0.61 with 2025,
+  2119, 1009 — a blend of this campaign's books. HL level at 1/4 (2184) is 0.71 with 1009. Next: intraday (2 h / 6 h)
+  HL and Coinbase changes + liq (dmix-7).
+- round 18: intraday (2 h / 6 h) HL change + Coinbase change + liq (344): IR 0.11–0.12, IS up to 2.29, but mrgn
+  1.7–3.6 and pnl corr 0.78–0.83 with 2119 — HL change is one family at any horizon. Next: Coinbase intraday change
+  alone (cbd-5), Bybit + OKX spot intraday change (dbyb-2), each + liq.
+- round 19: **Coinbase USD premium intraday change** (2 h mean, 6 h change) + liq 1/2–1/3 (346): every set passes perf,
+  IR 0.11–0.14, IS 1.9–2.5 / semiOS 3.25–3.8 — the strongest raw leg of the campaign — but pnl corr 0.77–0.83 with
+  2119 (and 0.72–0.77 with 390). Bybit/OKX spot intraday change + liq (345) also 0.85 with 2119. 2119's pnl is mostly
+  its liq leg: any X + liq ×1 at decay ~108 lands on it. Next: Coinbase intraday with liq at 1/4, 1/5, none (cbd-6).
+- round 20: Coinbase intraday change with liq 1/4–1/5 (347) still 0.76–0.80 with 2119 (IR 0.13–0.14, semiOS 4.0–4.2);
+  **without liq (2227): IR 0.11, sharpe 2.1, IS 1.91 / semiOS 3.06, max pnl corr 0.33** — independent of every
+  candidate, but mrgn 1.3. Even a thin liq leg dominates the pnl. Next: smooth the Coinbase leg (6|24|48 h mean) and
+  decay 162–486 for margin, no liq (cbd-7).
+- round 21: smoothing the no-liq Coinbase intraday leg buys margin: 48 h mean + decay 486 (2237) IR 0.09, mrgn 12.3,
+  IS 1.53 / semiOS 1.91, but the book is lopsided (104 long / 49 short). 6 h mean keeps IR but mrgn ≤ 2.6. Next: mean
+  48|72 × decay 486|720, alone or + five-venue intraday change at 1/3 (cbd-8).
+- round 22 (decision point, 5 flat rounds): mean 48|72 × decay 486|720 on the no-liq Coinbase leg (349) IR ≤ 0.09;
+  adding the five-venue intraday change ruins it (IR ≤ 0.04). Decided **continue**: the book is 104 long / 49 short
+  because fillna 0 puts non-Coinbase coins at zero, which the final csznormalize turns into small longs. Next (cbd-9):
+  same leg without fillna (only Coinbase-listed coins traded), mean 24|36|48, decay 324|486.
+- round 23: without fillna 0 (350) only ~30 Coinbase-listed coins a side trade and IR falls to ≤ 0.05 — part of the
+  edge is the tilt toward coins *not* on Coinbase (they sit at 0, i.e. mildly long, vs Coinbase coins whose premium
+  fell). With fillna, mean 36|48 × decay 486 stays IR 0.08–0.09. Next: + five-venue gap level (cbd-10), multi-horizon
+  Coinbase change 6 h + 12 h (+ 24 h) (cbd-11), both no liq.
+- round 24: Coinbase smoothed + five-venue gap level (351) IR ≤ 0.03; multi-horizon Coinbase change 6/12/24 h (352)
+  IR ≤ 0.06. The no-liq Coinbase edge is specific to the raw 6 h change; smoothing past it only buys margin. **Pivot**
+  (dropped 351/352 lineages). Next: Coinbase intraday + a *slow* liq leg (48|96 h mean) instead of 2119's 12 h one (cbd-12).
+- round 25: **fifth campaign-6 candidate, set 2272** (idea 353 set 2, `af-pure-cbd-12`): 1h, Coinbase USD premium
+  intraday change (2 h mean, 6 h change, unflipped) + **slow** liq leg (48 h mean, flipped), 1:1, decay 108: sharpe
+  2.1, IR 0.11, mrgn 4.38 (s×m 9.2), IS 1.72 / semiOS 2.87, yearly 0.16 / 0.06 / 0.06 / 0.10 / 0.14 / 0.16, pool 0.41,
+  pnl corr ≤ 0.63 (2119), maxDD 29.7 %, tvr 417. A 48 h liq mean instead of 12 h is what moved it off 2119
+  (12 h version: 0.77–0.83). 96 h liq too slow (IR 0.08–0.09). Campaign stopped: target 5, 3.8 h, 45 jobs.
+- Campaign-6 takeaways: (1) on the delta venues the one-day *change* of the gap carries the edge, levels/std/skew/
+  activity do not; (2) every slow liq ×1 leg at decay ~108 makes books cluster (0.6–0.85) — vary the liq horizon or
+  weight to separate them; (3) the Coinbase 6 h premium change is the strongest new raw leg (IR 0.11 alone, corr ≤ 0.33)
+  but needs a low-turnover partner for margin.
+
+## Production results of the 30 pure alphas submitted 2026-12-01 22:47 (user pasted the refusals)
+- Alpha ids map to our sets by the unix time in the id (alpha<unix seconds>…) against the submit log.
+- **"index 0 is out of bounds for axis 0 with size 0"** (8): 1946, 1589, 1390, 1812, 1905, 1511, 1720, 1294 — every
+  one reads `news_coin_net_*` (NewsSentimentLean_5m). Production has no news data (the platform document: "Data
+  production does not run no longer stops the Submit: production answers it"), so the loader returns an empty array.
+  1440 and 1546 also read news and were not in the pasted list (status unknown). Do not submit news-based pure alphas.
+- **"Sharpe * margin is too low"** (7): 1004 (s×m here 8.2 → prod 5.01), 601 (10.0 → 5.61), 1009 (8.7 → 6.99),
+  985 (8.7 → 7.60), 411 (9.3 → 4.80), 2272 (9.2 → 6.30), 390 (8.6 → 4.08). Production yearly IR differs most in
+  2026 (here 0.13–0.23, prod −0.05–0.12): here 2026 = 2026-01-01..2026-06-01 (semiOS end), production runs on later
+  data. Earlier years differ too (411 2022 0.20 → 0.09; 1009 2021 0.11 → 0.06): production re-simulates in its own
+  simulator and config ("only your nodes, description and bar are yours").
+- All 7 sat close to the bar here (s×m 8.2–10.0, Total IR 0.10–0.12). Keep a buffer: s×m ≥ ~12 and Total IR ≥ 0.12
+  before calling a pure alpha submittable.
+- More notices: 317 refused (s×m 7.08; 2026 0.09 → 0.07), 405 refused (s×m 7.86; 2026 0.06 → 0.03), **667 accepted
+  into production with 2026 IR −0.08** (here 0.12). For 667, 317 and 405 the years 2021–2025 match here within
+  ±0.04 (667: 0.18/0.26/0.10/0.06/0.16 here vs 0.15/0.25/0.11/0.07/0.17 prod), so the gap is mostly **2026 after
+  2026-06-01**, which the research window never shows: these signals lost money from June 2026. Production's own
+  checks have no per-year rule, so a negative 2026 still passes there. Our yearly_min rule only sees Jan–May 2026.
+
+## Criteria change + campaign pure #7 (2026-12-01, user: apply the buffer and repair every refused alpha)
+- purealpha.yaml: total_ir_min 0.10 → 0.12, sharpe_x_mrgn_min 8 → 12, yearly 2025 IR 0.06 → 0.10 (2026 stays 0.06);
+  `forbidden_dataset_prefixes: ["news_"]` refused at ingest (PureWorker._validate; test_forbidden_dataset_rejected).
+- data/purealpha.db (backup purealpha.db.bak-20261201-prod): the 17 refused sets now have submitted=0, distinct_ok=0
+  and `extra.production` with the alpha id and reason, so repairs are not blocked as duplicates of them; 667 keeps its
+  production result in `extra.production`.
+- Campaign 7 (target off): ideas 354–370 `af-pure-fix-<set>`, one per refused set, materialised to the set's values,
+  final decay ×1 / 1.5 / 2 / 3 / 4; news ones with every news-derived node removed (an add with one news input passes
+  the other through).
+- Campaign 7 result (2 rounds, 44 jobs, ideas 354–394): **no repair passes the new bar.** Longer decay buys s×m ≥ 12
+  for 1009, 1294, 1720, 1812, 1946, 2272, 601, 985, 411 but IR then sits at 0.10–0.11 (< 0.12); 1511, 1905, 405 keep
+  IR 0.12–0.14 but s×m 10–11.9, and 405 at decay 54–68 (s×m 12.6–15) has 2026 IR 0.01–0.03 (production saw 0.03).
+  1004, 1390, 1589, 317 stay short on both. Repaired 390 (set 2345: IR 0.12, s×m 25.5, 2025/2026 0.13/0.11) passes
+  everything but is 0.82 with 2119. These books top out at IR ≈ 0.11 once margin is bought; more window tuning would
+  only fit the research window again. Stopped by hand. New alphas need stronger raw legs, not repairs.
+- 2026-12-02, user request: submitted 10 repairs that pass only the platform bar (candidate=1 set by hand, noted in
+  `extra.manual_submit`), set picked per alpha by yearly 2025/2026 ≥ 0.06 first, then highest s×m: 2346 (390),
+  2404 (1009), 2520 (1294), 2315 (1720, 2025/2026 0.00/0.02), 2450 (1812, 0.02/0.12), 2545 (1946, 0.05/0.28),
+  2336 (2272), 2552 (601), 2362 (985, s×m 8.67 — the only set with both years ≥ 0.06), 2492 (411). All accepted by
+  BitMeta (fresh pool corr 0.24–0.52); production verdicts pending.

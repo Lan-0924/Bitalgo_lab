@@ -104,6 +104,10 @@ class PureWorker(Worker):
         if len((d.get("sentence") or "").strip()) < c["criteria"]["sentence_min_chars"]:
             raise ValueError("sentence shorter than required")
         check_nodes_xml(d["xml"], c.get("allowed_universes"))
+        bad = sorted({n for n in datanames(d["xml"]) for alt in n.split("|")
+                      if alt.startswith(tuple(c.get("forbidden_dataset_prefixes") or ()))})
+        if bad:
+            raise ValueError(f"reads {bad}: production does not have these datasets (forbidden_dataset_prefixes)")
         n = n_sets(d["xml"])
         if n > c["max_sets_per_job"]:
             raise ValueError(f"{n} parameter sets > max_sets_per_job {c['max_sets_per_job']}")

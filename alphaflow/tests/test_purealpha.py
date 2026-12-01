@@ -125,3 +125,13 @@ def test_no_progress_decision_point(worker, monkeypatch):
     assert c["rounds_without_progress"] == 0 and not s["decision_pending"] and s["decisions"][0]["choice"] == "pivot"
     af.track_stall(s, [], progressed=True)
     assert s["streak_ideas"] == []
+
+
+def test_forbidden_dataset_rejected(worker):
+    # production has no news data: every news-based pure alpha failed there (2026-12-01)
+    xml = GOOD.replace("fundingRate_5m", "news_coin_net_title_5m")
+    with pytest.raises(ValueError, match="production does not have"):
+        worker._validate(idea(xml=xml))
+    xml = GOOD.replace("fundingRate_5m", "fundingRate_5m|news_coin_net_body_5m")
+    with pytest.raises(ValueError, match="production does not have"):
+        worker._validate(idea(xml=xml))
