@@ -2,7 +2,7 @@
 
 Campaign #7 đã dừng: target reached: 5 distinct submittable alphas. Alpha mới trong campaign này: 1577, 1605, 1620, 1627, 1662.
 
-32 alpha khác biệt, đạt đủ tiêu chí hiện hành trong `config.yaml` (BitMeta). Đã nộp: 1.
+32 alpha khác biệt, đạt đủ tiêu chí hiện hành trong `config.yaml` (BitMeta). Đã nộp: 26 (trong đó 405 đang chờ review) · bị từ chối: 6 (cập nhật 2026-12-01 sau đợt nộp hàng loạt).
 
 Tiêu chí: IS và semiOS sharpe ≥ 0 · Total IR ≥ 0.10 (IR làm tròn đúng 0.10 thì kiểm tra lại bằng đường cong PnL) · sharpe×mrgn ≥ 8 · corr pool < 0.5 · IR năm 2025 và 2026 ≥ 0.06 · ≥ 3 long và 3 short · các bộ lân cận đạt IR ≥ 80% ngưỡng (độ bền) · universe MinCap20MVol2M_NF10 · template bản mới nhất. Hai alpha được coi là khác biệt khi corr PnL theo ngày (từ 2025) < 0.7.
 
@@ -11,37 +11,37 @@ Tiêu chí: IS và semiOS sharpe ≥ 0 · Total IR ≥ 0.10 (IR làm tròn đún
 | # | set_id | Alpha | Meta · idea · set | Sharpe | IR | IS / semiOS | IR 2025 / 2026 | maxDD | tvr | coin mỗi phía | corr pool | đã nộp |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 2 | Short coins whose Base exchange inventory is high versus recent weeks, long coins whose in… | `coinbase-cex-holding-claude-1` · idea10 · set 0 | 2.1 | 0.11 | 2.1 / 2.29 | 0.1 / 0.17 | 18.72 | 57.28 | 9/9 | 0.17 | có |
-| 2 | 34 | robust_probe of idea 5 set 0 | `af-bsc-cex-flow-claude-1` · idea2 · set 0 | 1.91 | 0.1 | 1.53 / 2.48 | 0.16 / 0.06 | 16.18 | 221.59 | 23/24 | 0.44 | chưa |
-| 3 | 137 | bsc flow alpha (hot breadth day + 2x 6h breadth + crossvenue) + bsc holding mix, holding w… | `af-bsc-flow-holding-1` · idea2 · set 1 | 1.91 | 0.1 | 1.34 / 3.44 | 0.22 / 0.12 | 15.72 | 168.07 | 22/22 | 0.28 | chưa |
-| 4 | 140 | solana flow size+breadth alpha + solana holding mix, holding weight x1|x2, holding decay 7… | `af-solana-flow-holding-1` · idea2 · set 0 | 1.91 | 0.1 | 1.91 / 1.72 | 0.08 / 0.13 | 22.61 | 70.44 | 8/8 | 0.34 | chưa |
-| 5 | 360 | sweep of idea 65 set 7 | `af-bsc-cex-holding-1` · idea5 · set 6 | 2.29 | 0.12 | 1.91 / 2.48 | 0.13 / 0.12 | 6.56 | 39.18 | 36/36 | 0.21 | chưa |
-| 6 | 394 | robust_probe of idea 74 set 1 | `af-bsc-cex-holding-1` · idea8 · set 3 | 2.48 | 0.13 | 2.1 / 2.67 | 0.07 / 0.28 | 8.94 | 45.34 | 28/28 | 0.19 | chưa |
-| 7 | 405 | bsc holding mix from 2024 with inventory z on EU venues: sweep z 1080|1620|2400 x decay 72… | `af-bsc-cex-holding-1` · idea11 · set 2 | 2.1 | 0.11 | 1.72 / 2.29 | 0.14 / 0.09 | 12.53 | 34.65 | 12/12 | 0.24 | chưa |
-| 8 | 423 | bsc flow legs (137) + long-z holding mix (360, ZH 1620) from 2024, holding weight x1|x2, h… | `af-bsc-flow-holding-3` · idea2 · set 0 | 2.87 | 0.15 | 1.53 / 3.63 | 0.24 / 0.09 | 9.64 | 199.92 | 29/30 | 0.28 | chưa |
-| 9 | 456 | robust_probe of idea 84 set 2: bsc flow + long-z holding on eu venues (eu-x1), ZH 1080|162… | `af-bsc-flow-holding-3` · idea7 · set 4 | 2.29 | 0.12 | 1.53 / 2.67 | 0.17 / 0.1 | 17.19 | 201.12 | 12/14 | 0.24 | chưa |
-| 10 | 461 | robust_probe of idea 84 set 1: bsc flow + long-z holding on us venues (us-x2), ZH 1080|162… | `af-bsc-flow-holding-3` · idea8 · set 0 | 2.48 | 0.13 | 0.96 / 3.25 | 0.17 / 0.19 | 8.26 | 162.74 | 23/23 | 0.21 | chưa |
-| 11 | 483 | robust_probe of idea 88 set 2: bsc size+breadth flow legs + long-z holding on us venues, Z… | `af-bsc-flow-holding-3` · idea11 · set 1 | 2.1 | 0.11 | 1.53 / 2.67 | 0.13 / 0.16 | 8.21 | 62.51 | 25/25 | 0.27 | chưa |
-| 12 | 543 | robust_probe of idea 98 set 3: bsc flow legs + z(share of inventory on eu venues) unflippe… | `af-bsc-flow-holding-3` · idea14 · set 6 | 2.1 | 0.11 | 2.1 / 2.1 | 0.09 / 0.16 | 8.84 | 203.85 | 16/17 | 0.23 | chưa |
-| 13 | 618 | robust_probe of idea 109 set 2 | `af-bsc-cex-holding-2` · idea6 · set 1 | 2.1 | 0.11 | 2.67 / 1.91 | 0.1 / 0.11 | 7.64 | 34.73 | 24/24 | 0.24 | chưa |
-| 14 | 644 | bsc flow legs (137) + hot-holders mix (618), holders weight 1.5x flow, holders decay 168|2… | `af-bsc-flow-holding-4` · idea6 · set 0 | 2.67 | 0.14 | 1.15 / 3.25 | 0.22 / 0.07 | 9.45 | 179.5 | 22/22 | 0.34 | chưa |
-| 15 | 648 | sweep of idea 114 set 2: holders on "other" wallets (618 recipe), ZHo 720|1080|1620 x D 11… | `af-bsc-cex-holding-2` · idea10 · set 2 | 2.29 | 0.12 | 0.57 / 3.06 | 0.17 / 0.15 | 7.62 | 33.69 | 17/17 | 0.35 | chưa |
-| 16 | 662 | robust_probe of idea 120 set 1: ZHo 480|720|1080 x holders decay 168|252|336, weight FS,M2 | `af-bsc-flow-holding-4` · idea10 · set 1 | 2.67 | 0.14 | 0.38 / 3.44 | 0.22 / 0.13 | 13.85 | 167.6 | 12/12 | 0.20 | chưa |
-| 17 | 671 | robust_probe of idea 121 set 0: ZHo 480|720|1080 x holders decay 168|252|336, weight FS,M | `af-bsc-flow-holding-4` · idea11 · set 1 | 2.67 | 0.14 | 0.57 / 3.44 | 0.2 / 0.14 | 9.2 | 74.57 | 12/13 | 0.29 | chưa |
-| 18 | 918 | eth fast net deposit share on hot exchange wallets only + hot breadth 6h, short | `af-eth-cex-flow-5` · idea2 · set 0 | 3.63 | 0.19 | 3.25 / 6.88 | 0.49 / 0.09 | 14.61 | 514.39 | 33/33 | 0.47 | chưa |
-| 19 | 1020 | eth largest-deposit share x2 + hot breadth 6h + exchange inventory z, short (no net-share … | `af-eth-flow-holding-3` · idea2 · set 1 | 4.01 | 0.21 | 3.63 / 6.11 | 0.45 / 0.12 | 14.21 | 669.01 | 35/35 | 0.50 | chưa |
-| 20 | 1085 | eth third family (set 1076, pnl corr 0.68 with 918) with a faster Binance deposits leg, fo… | `af-eth-flow-holding-5` · idea11 · set 0 | 4.59 | 0.24 | 4.39 / 6.5 | 0.47 / 0.09 | 9.99 | 531.74 | 36/36 | 0.49 | chưa |
-| 21 | 1122 | eth Binance-only deposits mix (set 1098) + slow exchange-inventory leg to clear sharpe x m… | `af-eth-flow-holding-6` · idea2 · set 1 | 4.78 | 0.25 | 3.82 / 10.32 | 0.65 / 0.31 | 17.37 | 817.33 | 30/30 | 0.48 | chưa |
-| 22 | 1166 | eth Binance share of inventory rising (fast) x2 + exchange inventory z (x1|x2), short | `af-eth-cex-holding-2` · idea4 · set 1 | 3.63 | 0.19 | 3.06 / 8.41 | 0.59 / 0.14 | 30.71 | 564.63 | 44/44 | 0.50 | chưa |
-| 23 | 1230 | sweep of idea 213 set 1 | `af-eth-cex-holding-3` · idea10 · set 0 | 3.63 | 0.19 | 3.06 / 7.26 | 0.51 / 0.17 | 22.1 | 591.17 | 44/43 | 0.43 | chưa |
-| 24 | 1240 | near pass 1221 (pool corr 0.52) with a heavier or slower inventory leg (z 720|1080, x1|x2)… | `af-eth-flow-holding-8` · idea3 · set 1 | 3.82 | 0.2 | 3.06 / 9.17 | 0.62 / 0.2 | 31.65 | 439.37 | 33/33 | 0.47 | chưa |
-| 25 | 1406 | near pass 1392 (hot-wallet inventory, pool corr 0.504) with the Binance top-share leg at x… | `af-eth-cex-holding-3` · idea26 · set 3 | 3.82 | 0.2 | 3.06 / 9.36 | 0.6 / 0.28 | 21.3 | 494.55 | 37/37 | 0.48 | chưa |
-| 26 | 1421 | robustness probe of idea 240 set 1 (offshore top share x2 + cold + other-wallet inventory … | `af-eth-cex-holding-3` · idea30 · set 0 | 3.63 | 0.19 | 3.25 / 7.26 | 0.49 / 0.2 | 17.83 | 667.97 | 36/36 | 0.41 | chưa |
-| 27 | 1491 | set 1479 fine-tuned to loosen its ties with 1421/1230 (0.72/0.70), top share offshore|bina… | `af-eth-flow-holding-8` · idea18 · set 5 | 4.01 | 0.21 | 3.44 / 8.22 | 0.58 / 0.14 | 22.86 | 449.7 | 35/35 | 0.45 | chưa |
-| 28 | 1577 | robust_probe of idea 261 set 2 | `af-eth-flow-holding-c7` · idea3 · set 0 | 4.01 | 0.21 | 3.25 / 9.55 | 0.49 / 0.53 | 11.69 | 813.8 | 40/41 | 0.38 | chưa |
-| 29 | 1605 | sweep of idea 261 set 3 | `af-eth-flow-holding-c7` · idea5 · set 2 | 3.63 | 0.19 | 3.06 / 7.64 | 0.44 / 0.31 | 8.49 | 656.03 | 31/35 | 0.28 | chưa |
-| 30 | 1620 | eth custody deposits x2 + inventory z720 (from 1577) with a different fast leg in place of… | `af-eth-flow-holding-c7` · idea6 · set 0 | 4.01 | 0.21 | 3.44 / 10.13 | 0.61 / 0.35 | 19.85 | 620.45 | 41/39 | 0.48 | chưa |
-| 31 | 1627 | set 1559 (bsc 137 flow legs + fast Binance deposits x2 + holding mix, 0.70-0.71 with 137) … | `af-bsc-flow-holding-c7` · idea6 · set 1 | 2.48 | 0.13 | 1.53 / 4.78 | 0.24 / 0.29 | 16.4 | 388.16 | 21/23 | 0.25 | chưa |
-| 32 | 1662 | set 1651 (eth custody deposits x2 + 6h hot-wallet breadth x2 + all-venue inventory z720, I… | `af-eth-flow-holding-c7` · idea10 · set 1 | 3.82 | 0.2 | 3.44 / 7.64 | 0.53 / 0.18 | 18.39 | 528.55 | 36/38 | 0.40 | chưa |
+| 2 | 34 | robust_probe of idea 5 set 0 | `af-bsc-cex-flow-claude-1` · idea2 · set 0 | 1.91 | 0.1 | 1.53 / 2.48 | 0.16 / 0.06 | 16.18 | 221.59 | 23/24 | 0.44 | từ chối (pool pcorr 0.82) |
+| 3 | 137 | bsc flow alpha (hot breadth day + 2x 6h breadth + crossvenue) + bsc holding mix, holding w… | `af-bsc-flow-holding-1` · idea2 · set 1 | 1.91 | 0.1 | 1.34 / 3.44 | 0.22 / 0.12 | 15.72 | 168.07 | 22/22 | 0.28 | từ chối (review pcorr 0.85 vs 423) |
+| 4 | 140 | solana flow size+breadth alpha + solana holding mix, holding weight x1|x2, holding decay 7… | `af-solana-flow-holding-1` · idea2 · set 0 | 1.91 | 0.1 | 1.91 / 1.72 | 0.08 / 0.13 | 22.61 | 70.44 | 8/8 | 0.34 | có |
+| 5 | 360 | sweep of idea 65 set 7 | `af-bsc-cex-holding-1` · idea5 · set 6 | 2.29 | 0.12 | 1.91 / 2.48 | 0.13 / 0.12 | 6.56 | 39.18 | 36/36 | 0.21 | có |
+| 6 | 394 | robust_probe of idea 74 set 1 | `af-bsc-cex-holding-1` · idea8 · set 3 | 2.48 | 0.13 | 2.1 / 2.67 | 0.07 / 0.28 | 8.94 | 45.34 | 28/28 | 0.19 | có |
+| 7 | 405 | bsc holding mix from 2024 with inventory z on EU venues: sweep z 1080|1620|2400 x decay 72… | `af-bsc-cex-holding-1` · idea11 · set 2 | 2.1 | 0.11 | 1.72 / 2.29 | 0.14 / 0.09 | 12.53 | 34.65 | 12/12 | 0.24 | có (chờ review) |
+| 8 | 423 | bsc flow legs (137) + long-z holding mix (360, ZH 1620) from 2024, holding weight x1|x2, h… | `af-bsc-flow-holding-3` · idea2 · set 0 | 2.87 | 0.15 | 1.53 / 3.63 | 0.24 / 0.09 | 9.64 | 199.92 | 29/30 | 0.28 | có |
+| 9 | 456 | robust_probe of idea 84 set 2: bsc flow + long-z holding on eu venues (eu-x1), ZH 1080|162… | `af-bsc-flow-holding-3` · idea7 · set 4 | 2.29 | 0.12 | 1.53 / 2.67 | 0.17 / 0.1 | 17.19 | 201.12 | 12/14 | 0.24 | có |
+| 10 | 461 | robust_probe of idea 84 set 1: bsc flow + long-z holding on us venues (us-x2), ZH 1080|162… | `af-bsc-flow-holding-3` · idea8 · set 0 | 2.48 | 0.13 | 0.96 / 3.25 | 0.17 / 0.19 | 8.26 | 162.74 | 23/23 | 0.21 | có |
+| 11 | 483 | robust_probe of idea 88 set 2: bsc size+breadth flow legs + long-z holding on us venues, Z… | `af-bsc-flow-holding-3` · idea11 · set 1 | 2.1 | 0.11 | 1.53 / 2.67 | 0.13 / 0.16 | 8.21 | 62.51 | 25/25 | 0.27 | từ chối (review pcorr 0.67 vs 461) |
+| 12 | 543 | robust_probe of idea 98 set 3: bsc flow legs + z(share of inventory on eu venues) unflippe… | `af-bsc-flow-holding-3` · idea14 · set 6 | 2.1 | 0.11 | 2.1 / 2.1 | 0.09 / 0.16 | 8.84 | 203.85 | 16/17 | 0.23 | từ chối (review pcorr 0.72 vs 456) |
+| 13 | 618 | robust_probe of idea 109 set 2 | `af-bsc-cex-holding-2` · idea6 · set 1 | 2.1 | 0.11 | 2.67 / 1.91 | 0.1 / 0.11 | 7.64 | 34.73 | 24/24 | 0.24 | có |
+| 14 | 644 | bsc flow legs (137) + hot-holders mix (618), holders weight 1.5x flow, holders decay 168|2… | `af-bsc-flow-holding-4` · idea6 · set 0 | 2.67 | 0.14 | 1.15 / 3.25 | 0.22 / 0.07 | 9.45 | 179.5 | 22/22 | 0.34 | từ chối (review pcorr 0.68 vs 423) |
+| 15 | 648 | sweep of idea 114 set 2: holders on "other" wallets (618 recipe), ZHo 720|1080|1620 x D 11… | `af-bsc-cex-holding-2` · idea10 · set 2 | 2.29 | 0.12 | 0.57 / 3.06 | 0.17 / 0.15 | 7.62 | 33.69 | 17/17 | 0.35 | có |
+| 16 | 662 | robust_probe of idea 120 set 1: ZHo 480|720|1080 x holders decay 168|252|336, weight FS,M2 | `af-bsc-flow-holding-4` · idea10 · set 1 | 2.67 | 0.14 | 0.38 / 3.44 | 0.22 / 0.13 | 13.85 | 167.6 | 12/12 | 0.20 | có |
+| 17 | 671 | robust_probe of idea 121 set 0: ZHo 480|720|1080 x holders decay 168|252|336, weight FS,M | `af-bsc-flow-holding-4` · idea11 · set 1 | 2.67 | 0.14 | 0.57 / 3.44 | 0.2 / 0.14 | 9.2 | 74.57 | 12/13 | 0.29 | có |
+| 18 | 918 | eth fast net deposit share on hot exchange wallets only + hot breadth 6h, short | `af-eth-cex-flow-5` · idea2 · set 0 | 3.63 | 0.19 | 3.25 / 6.88 | 0.49 / 0.09 | 14.61 | 514.39 | 33/33 | 0.47 | có |
+| 19 | 1020 | eth largest-deposit share x2 + hot breadth 6h + exchange inventory z, short (no net-share … | `af-eth-flow-holding-3` · idea2 · set 1 | 4.01 | 0.21 | 3.63 / 6.11 | 0.45 / 0.12 | 14.21 | 669.01 | 35/35 | 0.50 | có |
+| 20 | 1085 | eth third family (set 1076, pnl corr 0.68 with 918) with a faster Binance deposits leg, fo… | `af-eth-flow-holding-5` · idea11 · set 0 | 4.59 | 0.24 | 4.39 / 6.5 | 0.47 / 0.09 | 9.99 | 531.74 | 36/36 | 0.49 | có |
+| 21 | 1122 | eth Binance-only deposits mix (set 1098) + slow exchange-inventory leg to clear sharpe x m… | `af-eth-flow-holding-6` · idea2 · set 1 | 4.78 | 0.25 | 3.82 / 10.32 | 0.65 / 0.31 | 17.37 | 817.33 | 30/30 | 0.48 | có |
+| 22 | 1166 | eth Binance share of inventory rising (fast) x2 + exchange inventory z (x1|x2), short | `af-eth-cex-holding-2` · idea4 · set 1 | 3.63 | 0.19 | 3.06 / 8.41 | 0.59 / 0.14 | 30.71 | 564.63 | 44/44 | 0.50 | có |
+| 23 | 1230 | sweep of idea 213 set 1 | `af-eth-cex-holding-3` · idea10 · set 0 | 3.63 | 0.19 | 3.06 / 7.26 | 0.51 / 0.17 | 22.1 | 591.17 | 44/43 | 0.43 | có |
+| 24 | 1240 | near pass 1221 (pool corr 0.52) with a heavier or slower inventory leg (z 720|1080, x1|x2)… | `af-eth-flow-holding-8` · idea3 · set 1 | 3.82 | 0.2 | 3.06 / 9.17 | 0.62 / 0.2 | 31.65 | 439.37 | 33/33 | 0.47 | có |
+| 25 | 1406 | near pass 1392 (hot-wallet inventory, pool corr 0.504) with the Binance top-share leg at x… | `af-eth-cex-holding-3` · idea26 · set 3 | 3.82 | 0.2 | 3.06 / 9.36 | 0.6 / 0.28 | 21.3 | 494.55 | 37/37 | 0.48 | có |
+| 26 | 1421 | robustness probe of idea 240 set 1 (offshore top share x2 + cold + other-wallet inventory … | `af-eth-cex-holding-3` · idea30 · set 0 | 3.63 | 0.19 | 3.25 / 7.26 | 0.49 / 0.2 | 17.83 | 667.97 | 36/36 | 0.41 | có |
+| 27 | 1491 | set 1479 fine-tuned to loosen its ties with 1421/1230 (0.72/0.70), top share offshore|bina… | `af-eth-flow-holding-8` · idea18 · set 5 | 4.01 | 0.21 | 3.44 / 8.22 | 0.58 / 0.14 | 22.86 | 449.7 | 35/35 | 0.45 | có |
+| 28 | 1577 | robust_probe of idea 261 set 2 | `af-eth-flow-holding-c7` · idea3 · set 0 | 4.01 | 0.21 | 3.25 / 9.55 | 0.49 / 0.53 | 11.69 | 813.8 | 40/41 | 0.38 | có |
+| 29 | 1605 | sweep of idea 261 set 3 | `af-eth-flow-holding-c7` · idea5 · set 2 | 3.63 | 0.19 | 3.06 / 7.64 | 0.44 / 0.31 | 8.49 | 656.03 | 31/35 | 0.28 | từ chối (review pcorr 0.68 vs 1577) |
+| 30 | 1620 | eth custody deposits x2 + inventory z720 (from 1577) with a different fast leg in place of… | `af-eth-flow-holding-c7` · idea6 · set 0 | 4.01 | 0.21 | 3.44 / 10.13 | 0.61 / 0.35 | 19.85 | 620.45 | 41/39 | 0.48 | có |
+| 31 | 1627 | set 1559 (bsc 137 flow legs + fast Binance deposits x2 + holding mix, 0.70-0.71 with 137) … | `af-bsc-flow-holding-c7` · idea6 · set 1 | 2.48 | 0.13 | 1.53 / 4.78 | 0.24 / 0.29 | 16.4 | 388.16 | 21/23 | 0.25 | có |
+| 32 | 1662 | set 1651 (eth custody deposits x2 + 6h hot-wallet breadth x2 + all-venue inventory z720, I… | `af-eth-flow-holding-c7` · idea10 · set 1 | 3.82 | 0.2 | 3.44 / 7.64 | 0.53 / 0.18 | 18.39 | 528.55 | 36/38 | 0.40 | có |
 
 ## Corr PnL theo ngày giữa các alpha (từ 2025-01-01)
 
@@ -94,7 +94,7 @@ Tiêu chí: IS và semiOS sharpe ≥ 0 · Total IR ≥ 0.10 (IR làm tròn đún
 - **Tham số của set:** `{"ZT.window": "168", "D.window": "72"}`
 - **Câu mô tả (idea sentence):** Short coins whose Base exchange inventory is high versus recent weeks, long coins whose inventory piles onto one exchange and one wallet
 - **Corr pool:** 0.17
-- **Đã nộp:** có · IR ước lượng từ đường cong PnL: 0.103
+- **Đã nộp:** có (nộp trước đó) · IR ước lượng từ đường cong PnL: 0.103
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -147,7 +147,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"rg.window": "16"}`
 - **Câu mô tả (idea sentence):** BSC hot exchange wallets receiving a coin over hours and days plus cross venue shuffling signal coming selling, short it
 - **Corr pool:** 0.44
-- **Đã nộp:** chưa · IR ước lượng từ đường cong PnL: 0.135
+- **Đã nộp:** chưa — server offline, BitMeta tự thử lại rồi từ chối: pool pcorr 0.82 > 0.66 (alpha600893) · IR ước lượng từ đường cong PnL: 0.135
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -234,7 +234,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"M.window": "72", "A.in": "FS,M2"}`
 - **Câu mô tả (idea sentence):** BSC exchange flows signalling coming selling are shorted, combined with exchange inventory high versus recent weeks shorted and inventory piling onto one exchange longed
 - **Corr pool:** 0.28
-- **Đã nộp:** chưa · IR ước lượng từ đường cong PnL: 0.137
+- **Đã nộp:** chưa — bị từ chối 2026-12-01: review pcorr 0.85 > 0.66 với 423 · IR ước lượng từ đường cong PnL: 0.137
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -319,7 +319,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"M.window": "72", "A.in": "FS,M"}`
 - **Câu mô tả (idea sentence):** Solana exchange deposits by size and breadth are shorted, combined with exchange inventory high versus recent weeks shorted and inventory piling onto one exchange longed
 - **Corr pool:** 0.34
-- **Đã nộp:** chưa · IR ước lượng từ đường cong PnL: 0.113
+- **Đã nộp:** có — nộp 2026-12-01 · IR ước lượng từ đường cong PnL: 0.113
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -394,7 +394,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"ZH.window": "1620", "D.window": "112"}`
 - **Câu mô tả (idea sentence):** Short bsc coins whose exchange inventory is high versus recent weeks, long coins whose exchange inventory piles onto one exchange and one wallet
 - **Corr pool:** 0.21
-- **Đã nộp:** chưa
+- **Đã nộp:** có — nộp 2026-12-01
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -446,7 +446,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"ZH.window": "1620", "D.window": "75"}`
 - **Câu mô tả (idea sentence):** Short bsc coins whose exchange inventory in one segment is high versus the last two months, long coins whose inventory piles onto one exchange and one wallet
 - **Corr pool:** 0.19
-- **Đã nộp:** chưa
+- **Đã nộp:** có — nộp 2026-12-01
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -498,7 +498,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"ZH.window": "1080", "D.window": "168"}`
 - **Câu mô tả (idea sentence):** Short bsc coins whose inventory on European exchanges is high versus the last months, long coins whose exchange inventory piles onto one exchange and one wallet
 - **Corr pool:** 0.24
-- **Đã nộp:** chưa
+- **Đã nộp:** có — nộp lại 2026-12-01 08:02 UTC sau lỗi server offline, đang chờ kết quả review
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -550,7 +550,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"M.window": "112", "A.in": "FS,M"}`
 - **Câu mô tả (idea sentence):** From 2024, short bsc coins with broad hot-wallet deposits and venue shuffling, and short coins whose exchange inventory is high versus two months, long inventory piling onto one exchange
 - **Corr pool:** 0.28
-- **Đã nộp:** chưa
+- **Đã nộp:** có — nộp 2026-12-01
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -634,7 +634,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"ZH.window": "1620", "M.window": "112"}`
 - **Câu mô tả (idea sentence):** From 2024, short bsc coins with broad hot-wallet deposits and venue shuffling, and short coins whose US or EU exchange inventory is high versus two months
 - **Corr pool:** 0.24
-- **Đã nộp:** chưa
+- **Đã nộp:** có — nộp 2026-12-01
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -718,7 +718,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"ZH.window": "1080", "M.window": "75"}`
 - **Câu mô tả (idea sentence):** From 2024, short bsc coins with broad hot-wallet deposits and venue shuffling, and short coins whose US or EU exchange inventory is high versus two months
 - **Corr pool:** 0.21
-- **Đã nộp:** chưa
+- **Đã nộp:** có — nộp 2026-12-01
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -802,7 +802,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"ZH.window": "1080", "M.window": "112"}`
 - **Câu mô tả (idea sentence):** From 2024, short bsc coins whose daily exchange flow is net deposits with broad depositing wallets, and coins whose exchange inventory is high versus two months
 - **Corr pool:** 0.27
-- **Đã nộp:** chưa
+- **Đã nộp:** chưa — bị từ chối 2026-12-01: review pcorr 0.67 > 0.66 với 461 · lưu ở `data/reserve.db`
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -877,7 +877,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"ZH.window": "2400", "M.window": "75"}`
 - **Câu mô tả (idea sentence):** From 2024, short bsc coins with broad hot-wallet deposits and venue shuffling, and long coins whose inventory share on EU exchanges rose over two months
 - **Corr pool:** 0.23
-- **Đã nộp:** chưa
+- **Đã nộp:** chưa — server offline, BitMeta tự thử lại rồi từ chối: review pcorr 0.72 > 0.66 với 456
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -961,7 +961,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"ZHo.window": "720", "D.window": "168"}`
 - **Câu mô tả (idea sentence):** From 2024, long bsc coins held by more exchange wallets on fewer exchanges over two months, with inventory piling onto one wallet and one exchange
 - **Corr pool:** 0.24
-- **Đã nộp:** chưa
+- **Đã nộp:** có — nộp 2026-12-01
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -1021,7 +1021,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"M.window": "168"}`
 - **Câu mô tả (idea sentence):** From 2024, short bsc coins with broad hot-wallet deposits and venue shuffling, long coins held by more hot exchange wallets on fewer exchanges
 - **Corr pool:** 0.34
-- **Đã nộp:** chưa
+- **Đã nộp:** chưa — bị từ chối 2026-12-01: review pcorr 0.68 > 0.66 với 423 · lưu ở `data/reserve.db`
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -1118,7 +1118,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"ZHo.window": "720", "D.window": "252"}`
 - **Câu mô tả (idea sentence):** From 2024, long bsc coins held by more non-hot exchange wallets on fewer exchanges over one to two months, with inventory piling onto one wallet and exchange
 - **Corr pool:** 0.35
-- **Đã nộp:** chưa
+- **Đã nộp:** có — nộp 2026-12-01
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -1178,7 +1178,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"ZHo.window": "480", "M.window": "252"}`
 - **Câu mô tả (idea sentence):** From 2024, short bsc coins with broad hot-wallet deposits and venue shuffling, long coins held by more non-hot exchange wallets on fewer exchanges
 - **Corr pool:** 0.20
-- **Đã nộp:** chưa
+- **Đã nộp:** có — nộp 2026-12-01
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -1272,7 +1272,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"ZHo.window": "480", "M.window": "252"}`
 - **Câu mô tả (idea sentence):** From 2024, short bsc coins whose daily exchange flow is net deposits with broad depositing wallets, long coins held by more non-hot exchange wallets on fewer exchanges
 - **Corr pool:** 0.29
-- **Đã nộp:** chưa
+- **Đã nộp:** có — nộp 2026-12-01
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -1358,7 +1358,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"N.scope": "wallet", "rn.window": "2", "d.window": "16"}`
 - **Câu mô tả (idea sentence):** Coins that hot exchange wallets on ethereum take in on balance over a few hours, received by more hot wallets than send them, are about to be sold; short them, long the coins being withdrawn.
 - **Corr pool:** 0.47
-- **Đã nộp:** chưa · IR ước lượng từ đường cong PnL: 0.264
+- **Đã nộp:** có — nộp 2026-12-01 · IR ước lượng từ đường cong PnL: 0.264
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -1415,7 +1415,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"Ly.window": "8", "ZHh.window": "720"}`
 - **Câu mô tả (idea sentence):** A coin whose largest moves into ethereum exchanges outweigh its largest withdrawals, received by more hot wallets while exchange inventory builds, is being lined up for sale; short it, long the rest.
 - **Corr pool:** 0.50
-- **Đã nộp:** chưa
+- **Đã nộp:** có — nộp 2026-12-01
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -1481,7 +1481,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"rfb.window": "1", "db.window": "6"}`
 - **Câu mô tả (idea sentence):** Coins pulled out of ethereum exchanges by many venues, deposited to Korean exchanges where retail buys them, while total exchange inventory falls, are in demand; long them, short the rest.
 - **Corr pool:** 0.49
-- **Đã nộp:** chưa
+- **Đã nộp:** có — nộp 2026-12-01
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -1595,7 +1595,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"Ly.window": "8", "s.in": "s3,RH2"}`
 - **Câu mô tả (idea sentence):** Coins sent to Binance in the last hour, in its largest single moves, while exchange inventory builds against its month, are about to be sold; short them, long the coins leaving exchanges.
 - **Corr pool:** 0.48
-- **Đã nộp:** chưa
+- **Đã nộp:** có — nộp 2026-12-01
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -1667,7 +1667,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"dl.window": "2", "s.in": "R2,RH2"}`
 - **Câu mô tả (idea sentence):** A coin whose exchange inventory is moving onto Binance within hours while total exchange inventory builds against its month is being put up for sale; short it, long the coins leaving exchanges.
 - **Corr pool:** 0.50
-- **Đã nộp:** chưa · IR ước lượng từ đường cong PnL: 0.271
+- **Đã nộp:** có — nộp 2026-12-01 · IR ước lượng từ đường cong PnL: 0.271
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -1714,7 +1714,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"dT.window": "3", "d.window": "8"}`
 - **Câu mô tả (idea sentence):** When an exchange's largest wallet quickly hands part of a coin's inventory to its other wallets, the coin is being spread out for sale; short it while exchange inventory builds, long the coins being consolidated.
 - **Corr pool:** 0.43
-- **Đã nộp:** chưa · IR ước lượng từ đường cong PnL: 0.249
+- **Đã nộp:** có — nộp 2026-12-01 · IR ước lượng từ đường cong PnL: 0.249
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -1762,7 +1762,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"Phy.window": "72", "ZHh.window": "720", "s.in": "RN2,PBH2"}`
 - **Câu mô tả (idea sentence):** When Binance's largest wallet quickly hands part of a coin's exchange inventory to other wallets while more hot wallets take the coin in than send it, it is being readied for sale; short it, long the opposite.
 - **Corr pool:** 0.47
-- **Đã nộp:** chưa
+- **Đã nộp:** có — nộp 2026-12-01
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -1823,7 +1823,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"dTo.window": "4", "s.in": "Ro2,CGH"}`
 - **Câu mô tả (idea sentence):** When Binance's largest wallets hand part of a coin's inventory to trading wallets while the coin's inventory on its hot exchange wallets builds against its month, it is being readied for sale; short it, long the coins leaving.
 - **Corr pool:** 0.48
-- **Đã nộp:** chưa
+- **Đã nộp:** có — nộp 2026-12-01
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -1884,7 +1884,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"dTo.window": "2", "ZHoth.window": "720"}`
 - **Câu mô tả (idea sentence):** When the largest offshore exchange wallets hand part of a coin's inventory to trading wallets while the coin's inventory on exchanges' other wallets builds against its recent months, it is being readied for sale; short it, long the coins leaving.
 - **Corr pool:** 0.41
-- **Đã nộp:** chưa · IR ước lượng từ đường cong PnL: 0.249
+- **Đã nộp:** có — nộp 2026-12-01 · IR ước lượng từ đường cong PnL: 0.249
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -1946,7 +1946,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"To.exchange": "binance", "ZHoth.window": "720", "dk.window": "48"}`
 - **Câu mô tả (idea sentence):** When the largest offshore exchange wallets hand part of a coin's inventory to trading wallets while its exchange inventory builds and fresh coins reach selling venues, it is being readied for sale; short it, long the coins Korean buyers deposit.
 - **Corr pool:** 0.45
-- **Đã nộp:** chưa
+- **Đã nộp:** có — nộp 2026-12-01
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -2050,7 +2050,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"rg.window": "16", "db.window": "4"}`
 - **Câu mô tả (idea sentence):** Ethereum tokens flowing into custodians and onto Binance within hours, while custodian stock of the token sits high against its month, are being staged for block sales; short them and long the tokens custodians are drawing down.
 - **Corr pool:** 0.38
-- **Đã nộp:** chưa
+- **Đã nộp:** có — nộp 2026-12-01
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -2113,7 +2113,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"rg.window": "16", "db.window": "9"}`
 - **Câu mô tả (idea sentence):** Ethereum tokens flowing into custodians and onto Binance within hours, while custodian stock of the token sits high against its month, are being staged for block sales; short them and long the tokens custodians are drawing down.
 - **Corr pool:** 0.28
-- **Đã nộp:** chưa · IR ước lượng từ đường cong PnL: 0.260
+- **Đã nộp:** chưa — bị từ chối 2026-12-01: review pcorr 0.68 > 0.66 với 1577 · lưu ở `data/reserve.db` · IR ước lượng từ đường cong PnL: 0.260
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -2176,7 +2176,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"rfc.window": "24", "s1.in": "Ic2,X1"}`
 - **Câu mô tả (idea sentence):** Ethereum tokens flowing into custodians while the largest Binance wallet hands coins to trading wallets or Binance gathers more of the exchange stock are being staged for sale; short them, long the tokens custodians release.
 - **Corr pool:** 0.48
-- **Đã nộp:** chưa
+- **Đã nộp:** có — nộp 2026-12-01
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -2247,7 +2247,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"sf.in": "s2,Phk", "db.window": "8", "s.in": "s0,Ic2"}`
 - **Câu mô tả (idea sentence):** Bsc coins whose deposits spread over many hot wallets and venues while a burst of fresh coins lands on Binance within hours are being prepared for sale; short them and long the coins that leave exchanges quietly.
 - **Corr pool:** 0.25
-- **Đã nộp:** chưa
+- **Đã nộp:** có — nộp 2026-12-01
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
@@ -2344,7 +2344,7 @@ XML của đúng set này (tham số đã cố định, chạy ra một set):
 - **Tham số của set:** `{"Phy.window": "12", "s1.in": "s0,RS"}`
 - **Câu mô tả (idea sentence):** Ethereum tokens flowing into custodians while many exchange hot wallets receive them within hours and Binance gathers more of the exchange stock are being staged for sale; short them, long the tokens Korean buyers deposit and custodians release.
 - **Corr pool:** 0.40
-- **Đã nộp:** chưa
+- **Đã nộp:** có — nộp 2026-12-01
 
 | | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
 |---|---|---|---|---|---|---|---|---|
