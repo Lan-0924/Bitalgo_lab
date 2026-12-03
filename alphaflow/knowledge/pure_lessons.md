@@ -682,3 +682,46 @@
 - 2026-12-03 19:17, user request: **submitted set 2998** (idea 445 set 8, `af-pure-stack-1` select17, 1:2 new-data :
   liq) via `alphaflow --config purealpha.yaml approve 2998`; fresh pool corr 0.607 (alpha7995), mine 0.35.
   BitMeta saved config_20261203_121740.xml (acceptance is asynchronous; production verdict pending).
+- 2026-12-03 ~19:20: **set 2998 refused by production**: "index 0 is out of bounds for axis 0 with size 0"
+  (alpha1796300266827909465_2641261) — production lacks a dataset it reads. OKX-side gap is in production (317,
+  405 ran there and failed only on s×m), Hyperliquid *delta* too (985/1004/1009). Never seen in production: 
+  `hyperliquid_usdm_usdc_volume_5m` (HyperliquidUsdmUsdc_BaseData_5m) and `binance_usdm_usdt_quantity_5m`
+  (BinanceUsdmUsdt_TradeStat) — one or both are research-only. 2998 now submitted=0, distinct_ok=0,
+  extra.production set. Repairs: 449 (OKX gap only + liq, no suspect data), 450 (HL volume over BaseData volume_5m).
+  Before submitting a pure alpha, prefer datasets some production-run alpha has already read.
+- 2026-12-03 19:35, user request: **submitted set 3024** (idea 450 set 3, `af-pure-stack-1` select20: 2998 with
+  BaseData volume_5m instead of TradeStat quantity), fresh pool 0.607 → config_20261203_123457.xml. If production
+  refuses it again with "index 0", the missing dataset is HyperliquidUsdmUsdc_BaseData_5m; the user will then ask
+  to submit set 3020 (idea 449, OKX-side gap + liq only, pool 0.649 — re-check corr first).
+- 2026-12-03 19:37: **3024 refused by production too** ("index 0", alpha1796301303486523315_2651897) → the missing
+  dataset is **HyperliquidUsdmUsdc_BaseData_5m** (TradeStat status still unknown). purealpha.yaml now forbids
+  `hyperliquid_usdm_usdc_` at ingest (the Binance-vs-Hyperliquid delta dataset is fine). Per the user's fallback
+  plan, **submitted set 3020** (idea 449 set 3: OKX-side gap z + liq_imbalance 12 h flipped, 1:2, decay 36/108),
+  fresh pool 0.649 → config_20261203_123703.xml. 3024 marked submitted=0 with extra.production.
+- 2026-12-03 19:45: **3020 refused by production: "Pcorr too high: 0.67 > 0.65"** (research pool corr 0.649) —
+  production's pcorr limit is 0.65 and it measured ~0.02 higher than research. Aim for research pool ≤ ~0.60.
+- Decorrelation sweeps of 3020 (ideas 451–452, all OKX-side gap + liq_imbalance 1:2): the OKX gap leg is what
+  correlates with the pool's top alpha (alpha7995): 1:1 weights 0.72, 1:2 0.65. Changing the gap windows (mean
+  3/6/12 h, z 336/504 h) only gives 0.63–0.64 and IR drops to 0.11. **Slowing the liq leg decay is what works**:
+  decay 108 → 162 gives 0.60–0.61, → 243 gives **0.569** (set 3039: IR 0.12, s×m 22.5, IS 2.1 / semiOS 2.67, 2025 0.15 /
+  2026 0.11, maxDD 24.8 %); 3041 (gap decay 48, liq decay 162): pool 0.603, s×m 28.8, maxDD 15.1 %. A faster liq decay
+  (72) raises pool corr to 0.68–0.70.
+- 2026-12-03 19:55, user request: **submitted set 3039** (idea 452 set 2, `af-pure-stack-1` select22: OKX-side gap z
+  decay 24 + liq_imbalance 12 h flipped decay 243, 1:2), fresh pool 0.569 (alpha7995) → config_20261203_125541.xml.
+- 2026-12-03 20:10, user request: also submitted **3041** (pool 0.603 → config_20261203_131030.xml) and **3038**
+  (pool 0.610 → config_20261203_131035.xml), siblings of 3039 (same select22). Production may refuse them on pcorr
+  against 3039 itself once 3039 is live.
+- 2026-12-03 20:15: **3039, 3041, 3038 all refused: "Review pcorr too high" 0.73 / 0.78 / 0.77 vs
+  alpha1796140257636170183_3751968 = our own set 2119** (submitted 2026-12-01; matched by the unix time in the id and
+  confirmed by daily pnl corr 0.80–0.83). The BitMeta research pool corr (0.57–0.61) does NOT include our submitted
+  pure alphas in the review pool, so the check before submitting must be `data/pure_pc2.py <sets> <all submitted=1
+  sets>` (daily pnl corr vs every submitted pure alpha). Production's review pcorr was ~0.05 below our pnl corr here.
+- Decorrelation from 2119/2336 (ideas 453–456): the liq_imbalance 12 h leg carries the corr. Z-scoring it in time or
+  a longer mean (24/48 h) kills IR (0.04–0.09). What works is a third leg, slow **long-liquidation notional** (48 h
+  mean, csrank, flipped, decay 162; alone only 0.29 vs 2336), with liq_imbalance at a low weight. Best: **set 3073**
+  (gap : long-liq notional : liq_imbalance = 2:2:1, liq decay 243): IR 0.12 (est 0.147), s×m 18.0, IS 2.48 / semiOS
+  1.91, 2025 0.10 / 2026 0.10, maxDD 22.5 %, max pnl corr vs submitted 0.51 (2336), research pool 0.595 (alpha6612).
+  3058 (1:1:1) has more IR but corr 0.64 vs 2336.
+- 2026-12-03 20:53, user request ("nộp thử cả 3"): submitted **3073** (config_20261203_135341.xml), **3074**
+  (…_135347.xml), **3058** (…_135352.xml), in that order. They are siblings (pnl corr ~0.95+ to each other), so if
+  3073 enters the review pool first the other two will likely be refused on review pcorr against it.

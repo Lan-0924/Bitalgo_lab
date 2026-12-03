@@ -40,7 +40,9 @@ bitmeta:
   ethereum_dataset_prefixes: ["EthErc", "erc_ERCNoDot"]
   # Datasets production does not have (2026-12-01: every pure alpha reading news_* failed in production with
   # "index 0 is out of bounds for axis 0 with size 0"). Ideas reading them are refused at ingest.
-  forbidden_dataset_prefixes: ["news_"]
+  # 2026-12-03: sets 2998 and 3024 failed the same way; both read hyperliquid_usdm_usdc_volume_5m
+  # (HyperliquidUsdmUsdc_BaseData_5m). The Binance-vs-Hyperliquid *delta* dataset does run in production.
+  forbidden_dataset_prefixes: ["news_", "hyperliquid_usdm_usdc_"]
   criteria:
     is_sharpe_min: 0.0
     semios_sharpe_min: 0.0
