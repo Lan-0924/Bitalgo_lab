@@ -625,3 +625,60 @@
   2404 (1009), 2520 (1294), 2315 (1720, 2025/2026 0.00/0.02), 2450 (1812, 0.02/0.12), 2545 (1946, 0.05/0.28),
   2336 (2272), 2552 (601), 2362 (985, s×m 8.67 — the only set with both years ≥ 0.06), 2492 (411). All accepted by
   BitMeta (fresh pool corr 0.24–0.52); production verdicts pending.
+
+## Campaign pure #8 (2026-12-03 16:07, user: find ONE pure alpha on data no submitted alpha reads)
+- Datasets read by submitted pure alphas (purealpha.db `submitted=1` + the 10 repairs of 2026-12-02): liq_imbalance,
+  close_5m, Coinbase close, Binance/OKX/Gate funding stats mean, basis_bps, Hyperliquid/XT/KuCoin/Crypto.com/OKX/
+  BTCTurk/WhiteBIT/BigONE/LBank deltas, Gate perp close, Binance spot close, top long/short (account, position),
+  quote_asset_volume, Phemex close, MarketCap.circulating_supply, news. Off limits for this campaign.
+- Every pre-campaign lineage (121 roots) put in `abandoned_roots` so auto-mutation only refines campaign-8 ideas.
+- Round 1 (ideas 395–398), each vs its own two weeks, both signs: Binance taker buy/sell ratio (TakerLongShortRatio,
+  never used before), global long/short account ratio level or 1–3 d change, perp buyer share by count minus by amount
+  (TradeStat), open interest / traded quantity (OI + TradeStat).
+- Rounds 1–6 (ideas 395–417, 23 jobs): on data no submitted alpha reads, every single leg is weak. Taker buy/sell
+  ratio, global long/short (level or change), perp buyer share count−amount, OI/quantity, OI$/market cap, raw
+  liquidation sell−buy volume / OI: all IR ≤ 0.05. Bybit spot/perp and OKX+Bybit vwap gap intraday change ≤ 0.04;
+  Bitfinex/Bitso/Bitvavo premium change over the perp vwap ≤ 0.05 alone, 0.06 as a consensus (the Coinbase 6 h change
+  edge does not transfer to other fiat venues). OKX-side gap (okx_spot_usdt_binance_usdm_usdt) z168 unflipped:
+  IR 0.08 at 1h, **0.10 on 4h (IS 2.29, s×m 5.8)** but yearly 0.03/0.30/0.13/0.09/0.05/−0.02 — a 2022 edge.
+  Hyperliquid share of perp volume z336 unflipped: IR 0.06, mrgn 5.6, 2024 0.21 / 2025 0.07 / 2026 −0.05.
+  Raw-liquidation slippage legs without liq_imbalance leave a 5/30-coin book (sparse) — useless alone.
+  Round 7: stack the year-complementary legs (OKX gap, HL share, fiat consensus, vwap gap flipped) at 1h and 4h.
+- Round 7–8 (ideas 418–422): stacking OKX-side gap z + HL volume share z (+ fiat premium change consensus) reaches
+  IR 0.11 (1h GHF decay 36: IS 2.48 / semiOS 0.38, s×m 5.8; 4h GH decay 6: s×m 6.9) but yearly stays 2022-driven
+  (2025 0.03, 2026 ≈ 0). On a 1d bar the stack falls to IR ≤ 0.07 (fiat leg turns noise at 1d). The legs that are
+  strong recently (global L/S level, taker ratio, Bitso premium change) are strong **only in Jan–May 2026**
+  (0.2–0.3) and negative 2021–2023 — the production-gap pattern; not used.
+- 2026-12-03 ~17:10, user widened the scope: unused *fields* of used datasets are allowed (not liq_imbalance itself).
+- Liquidations_5m one side alone (ideas 426–435): liq_long_notional 48 h rank **flipped** IR 0.05 but mrgn 15–29 at
+  decay 108–364 (s×m up to 11). It is mostly a size tilt: divided by traded amount (430) the sign turns and IS goes
+  negative. liq_max_notional similar (IR 0.03, mrgn 15–19). Deleveraging intensity (long+short notional / OI$) and
+  liq_vwap distance ≈ 0.
+- **Decay each leg at its own speed, then sum** (433, 436): fast part (OKX-side gap z + HL share z, decay 24–36) +
+  slow part (long-liq notional flipped, decay 108–162), 1:1 → IR 0.09, IS 1.72–1.91 / semiOS 1.15, s×m 11.7, pool
+  corr 0.58 (set 2901, 2926). 2:1 → IR 0.10, s×m 9.3 (2897). Summing before one decay (429) lets the slow leg swamp
+  the fast one. Adding Bybit spot / perp gap-change legs (437) lowers s×m (≤ 8.4). Yearly of 2901:
+  0.04/0.24/0.14/0.10/**0.06**/0.08 — 2025 is the binding gap.
+- Every historical pure set with 2025 IR ≥ 0.12 (≈30 distinct recipes) reads liq_imbalance: the 2025 edge in this
+  universe is the liquidation-imbalance reversal. Without it no leg found here exceeds 2025 IR 0.08.
+- Round 15 (ideas 438–443): OI change × vwap return (closing- vs opening-driven moves, 441) ≈ 0 and lopsided
+  (50 long / 115 short); Binance perp vwap over CMC global price (440): z vs month IR 0.02 (semiOS 2.1, IS 0),
+  one-week change IR 0.05, mrgn 8.3. Slow-leg decay 162–486 in the 2-1 stack (438) holds IR 0.10 but s×m 9.1–9.3;
+  the Bybit-leg stack and HL-share sweeps stay at IR ≤ 0.08 / 0.06.
+- 2026-12-03 17:52 campaign 8 **paused by the user** (left active, no more steps): 1.73 h, 49 jobs, 0 candidates.
+  Best near misses: set 2901 / 2926 (IR 0.09, s×m 11.7, 2025 0.06) and 2897 / 2944 (IR 0.10, s×m 9.3, 2025 0.04).
+  Weak single-leg lineages are in `abandoned_roots`; only the af-pure-stack-1 lineages are auto-mutated on resume.
+- 2026-12-03 18:38 resumed (user: may combine with earlier good directions if ≥1 unused field carries a leg;
+  max_hours 6.8 to cover the pause). **Target reached at 18:55 (2.67 h, 54 jobs): idea 445 `af-pure-stack-1`
+  select17** = fast new-data part (OKX-side gap z168 + Hyperliquid volume share z336, summed, decay 24|36,
+  normalised) + slow liq_imbalance reversal (12 h mean flipped, decay 108, normalised). Every lm=12 set passes:
+  IR 0.12–0.13, s×m 14.5–25.7, IS 2.29–2.67 / semiOS 1.72–2.48, 2025 0.10–0.14, pool 0.61–0.65. Weights:
+  2:1 (2990, the auto-picked distinct one) has 2025 on the bar (0.10) and pool 0.646; 1:1 (2997: IR 0.13, s×m 19.6,
+  2025 0.14 / 2026 0.10, pool 0.641, mine 0.48) is the balanced pick; 1:2 (2998: s×m 25.7, pool 0.607, mine 0.35)
+  has the most buffer but the new-data part is only a third. lm=48 (2272-style slow liq) keeps 2025 ≤ 0.08.
+  The fast new-data part supplies IS/2022–24, the liq leg supplies 2025 and margin — neither passes alone.
+- Same round, idea 444: new-data part + Coinbase premium intraday change → IR 0.14, IS 2.87 / semiOS 2.1, but
+  s×m ≤ 6.8 (mrgn 2.3–3.3); adding the slow long-liq-notional leg does not fix the margin.
+- 2026-12-03 19:17, user request: **submitted set 2998** (idea 445 set 8, `af-pure-stack-1` select17, 1:2 new-data :
+  liq) via `alphaflow --config purealpha.yaml approve 2998`; fresh pool corr 0.607 (alpha7995), mine 0.35.
+  BitMeta saved config_20261203_121740.xml (acceptance is asynchronous; production verdict pending).
