@@ -1,4 +1,4 @@
-# Alpha candidates (2026-12-02 04:51)
+# Alpha candidates (2026-12-04 15:21)
 
 Every set below passed the criteria in config.yaml. Nothing has been submitted. Submit one with `alphaflow approve <set_id>`.
 
@@ -15849,7 +15849,7 @@ Every set below passed the criteria in config.yaml. Nothing has been submitted. 
 </Combo>
 ```
 
-## set_id 1956 · bitmeta · af-eth-mix-c8 select6 · set 3
+## set_id 1956 · bitmeta · af-eth-mix-c8 select6 · set 3 · SUBMITTED
 - Title: set 1940 (concentration + block-out + breadth + Binance x1 + funds movers x2 filled, IR 0.17, pool corr 0.44) with more funds weight x3|x4, or Binance x2 + funds x2|x3, funds window 24|48
 - Sentence: When an ethereum token's exchange stock gathers onto a single offshore venue within hours, custodians release it in large blocks, fresh deposits hit Binance and funds on balance stop sending it out, it is being lined up for sale; short those tokens and long the ones funds are releasing.
 - Params: `{"md.window": "24", "mt.window": "24", "s.in": "s4c0,RF3"}`
@@ -18195,7 +18195,7 @@ Every set below passed the criteria in config.yaml. Nothing has been submitted. 
 </Combo>
 ```
 
-## set_id 2116 · bitmeta · af-eth-mix-c8 select25 · set 2
+## set_id 2116 · bitmeta · af-eth-mix-c8 select25 · set 2 · SUBMITTED
 - Title: sets 2109/2113 (IR 0.19, pool 0.46, robust, pnl corr 0.70 with 1956) moved off 1956: the shared all-funds leg cut to x1 or split with market-maker movers or replaced by market-maker x2, VC x5, hot breadth weight 0.6|0.75|0.9
 - Sentence: Ethereum tokens that venture funds are sending out on balance while Binance gathers more of the exchange stock and many hot wallets take them in are being sold by insiders; short them and long the tokens market makers and other funds are releasing into steady demand.
 - Params: `{"f.in": "RK2,RV5", "half.value": "0.9"}`
@@ -20176,7 +20176,7 @@ Every set below passed the criteria in config.yaml. Nothing has been submitted. 
 </Combo>
 ```
 
-## set_id 2147 · bitmeta · af-eth-mix-c8 select28 · set 6
+## set_id 2147 · bitmeta · af-eth-mix-c8 select28 · set 6 · SUBMITTED
 - Title: set 2136 (VC x4 + Binance share + Binance hot deposits + half hot breadth + block-out, IR 0.20, pnl corr 0.64/0.65 with 1956/2116, pool 0.52 via alpha600917 and alpha600921) with lighter hot breadth (0.25|0.4) and block-out (0.5|0.75), VC x4|x5, score decay 2
 - Sentence: Ethereum tokens that venture funds send out on balance while Binance gathers more of the exchange stock, its hot wallets take them in and custodians release blocks are being distributed by insiders; short them and long the tokens VCs keep.
 - Params: `{"half.value": "0.4", "lw.value": "0.75", "z1.in": "w0,RV4"}`
@@ -20530,6 +20530,192 @@ Every set below passed the criteria in config.yaml. Nothing has been submitted. 
 <Node type="rolling_decay" in="s" window="2" out="sm"/>
       <Node type="flip" in="sm" out="S"/>
       <Node type="universe" in="S" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 2441 · bitmeta · af-sol-base-mix-c10 select5 · set 3
+- Title: 378 set 3 (pool 0.286, s x m 7.56) with a final decay 3|6|12 on the whole score to cut turnover, Base decay 120|360
+- Sentence: Solana tokens moving onto Kraken are collected by US buyers and tokens spread over more exchange wallets are readied for sale, while Base tokens moving onto Korean exchanges are readied for retail selling; long the first, short the others.
+- Params: `{"By.window": "360", "KHs.window": "3"}`
+- Pool corr: 0.2897497403455706  ·  mine: 0.946495150667707
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 2.29 | 0.12 | 65.63 | 427.14 | 25.77 | 4.14 | 70.0 | 16.0 |
+| semiOS | 3.25 | 0.17 | 60.56 | 419.93 | 11.82 | 3.96 | 215.0 | 55.0 |
+| Total | 2.48 | 0.13 | 63.71 | 424.28 | 25.77 | 4.07 | 128.0 | 31.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2022 | 1.53 | 0.08 | 46.13 | 324.12 | 12.64 | 3.9 |
+| 2023 | 4.59 | 0.24 | 113.79 | 492.46 | 13.62 | 6.33 |
+| 2024 | 1.15 | 0.06 | 37.2 | 464.93 | 21.56 | 2.19 |
+| 2025 | 3.06 | 0.16 | 65.9 | 408.11 | 11.82 | 4.42 |
+| 2026 | 4.2 | 0.22 | 55.54 | 431.78 | 2.96 | 3.52 |
+| IS | 2.29 | 0.12 | 65.63 | 427.14 | 25.77 | 4.14 |
+| semiOS | 3.25 | 0.17 | 60.56 | 419.93 | 11.82 | 3.96 |
+| Total | 2.48 | 0.13 | 63.71 | 424.28 | 25.77 | 4.07 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <!-- 2378 (solana Kraken fast long + holders slow short, pool 0.316) + a Base-chain leg (Korea share rising, short) to spread the book over other coins -->
+      <Node type="load_template_data" name="solana.cex.share" exchange="kraken" class="all" out="Ks"/>
+      <Node type="rolling_delta" in="Ks" window="2" out="Kd"/>
+      <Node type="rolling_decay" in="Kd" window="12" out="Ky"/>
+      <Node type="universe" in="Ky" universeId="MinCap20MVol2M_NF10" out="Ku"/>
+      <Node type="csrank" in="Ku" out="Kk0"/>
+      <Node type="fillna" in="Kk0" value="0.5" out="Kk"/>
+      <Node type="load_template_data" name="solana.cex.holders" exchange="all" class="all" out="H"/>
+      <Node type="rolling_zscore" in="H" window="720" out="Hz"/>
+      <Node type="rolling_decay" in="Hz" window="48" out="Hy"/>
+      <Node type="universe" in="Hy" universeId="MinCap20MVol2M_NF10" out="Hu"/>
+      <Node type="csrank" in="Hu" out="Hk0"/>
+      <Node type="fillna" in="Hk0" value="0.5" out="Hk"/>
+      <Node type="flip" in="Hk" out="Hn"/>
+      <Node type="constant" value="1.0" out="w"/>
+      <Node type="mul" in="Hn,w" out="Hw"/>
+      <Node type="load_template_data" name="coinbase.cex.share" exchange="korea" class="all" out="Bs"/>
+      <Node type="rolling_delta" in="Bs" window="2" out="Bd"/>
+      <Node type="rolling_decay" in="Bd" window="120|360" out="By"/>
+      <Node type="universe" in="By" universeId="MinCap20MVol2M_NF10" out="Bu"/>
+      <Node type="csrank" in="Bu" out="Bk0"/>
+      <Node type="fillna" in="Bk0" value="0.5" out="Bk"/>
+      <Node type="flip" in="Bk" out="Bn"/>
+      <Node type="constant" value="1.0" out="v"/>
+      <Node type="mul" in="Bn,v" out="Bw"/>
+      <Node type="add" in="Kk,Hw" out="KH"/>
+      <Node type="add" in="KH,Bw" out="KHB"/>
+      <Node type="rolling_decay" in="KHB" window="3|6|12" out="KHs"/>
+      <Node type="universe" in="KHs" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 2452 · bitmeta · af-sol-base-mix-c10 select6 · set 0
+- Title: candidate 2441 neighbourhood - Base decay 360|720, final decay 2|3|4
+- Sentence: Solana tokens moving onto Kraken are collected by US buyers and tokens spread over more exchange wallets are readied for sale, while Base tokens moving onto Korean exchanges are readied for retail selling; long the first, short the others.
+- Params: `{"By.window": "360", "KHs.window": "2"}`
+- Pool corr: 0.29163277257208936  ·  mine: 0.9619168483711956
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 2.29 | 0.12 | 64.32 | 479.61 | 26.36 | 3.62 | 70.0 | 16.0 |
+| semiOS | 3.44 | 0.18 | 63.56 | 467.56 | 11.55 | 3.74 | 215.0 | 55.0 |
+| Total | 2.48 | 0.13 | 64.14 | 474.82 | 26.36 | 3.67 | 128.0 | 32.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2022 | 1.53 | 0.08 | 43.68 | 350.98 | 14.86 | 3.41 |
+| 2023 | 4.2 | 0.22 | 109.64 | 557.28 | 13.21 | 5.39 |
+| 2024 | 1.34 | 0.07 | 39.94 | 530.69 | 21.56 | 2.06 |
+| 2025 | 3.25 | 0.17 | 69.77 | 455.32 | 11.55 | 4.2 |
+| 2026 | 4.39 | 0.23 | 57.68 | 479.83 | 2.67 | 3.29 |
+| IS | 2.29 | 0.12 | 64.32 | 479.61 | 26.36 | 3.62 |
+| semiOS | 3.44 | 0.18 | 63.56 | 467.56 | 11.55 | 3.74 |
+| Total | 2.48 | 0.13 | 64.14 | 474.82 | 26.36 | 3.67 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <!-- 2378 (solana Kraken fast long + holders slow short, pool 0.316) + a Base-chain leg (Korea share rising, short) to spread the book over other coins -->
+      <Node type="load_template_data" name="solana.cex.share" exchange="kraken" class="all" out="Ks"/>
+      <Node type="rolling_delta" in="Ks" window="2" out="Kd"/>
+      <Node type="rolling_decay" in="Kd" window="12" out="Ky"/>
+      <Node type="universe" in="Ky" universeId="MinCap20MVol2M_NF10" out="Ku"/>
+      <Node type="csrank" in="Ku" out="Kk0"/>
+      <Node type="fillna" in="Kk0" value="0.5" out="Kk"/>
+      <Node type="load_template_data" name="solana.cex.holders" exchange="all" class="all" out="H"/>
+      <Node type="rolling_zscore" in="H" window="720" out="Hz"/>
+      <Node type="rolling_decay" in="Hz" window="48" out="Hy"/>
+      <Node type="universe" in="Hy" universeId="MinCap20MVol2M_NF10" out="Hu"/>
+      <Node type="csrank" in="Hu" out="Hk0"/>
+      <Node type="fillna" in="Hk0" value="0.5" out="Hk"/>
+      <Node type="flip" in="Hk" out="Hn"/>
+      <Node type="constant" value="1.0" out="w"/>
+      <Node type="mul" in="Hn,w" out="Hw"/>
+      <Node type="load_template_data" name="coinbase.cex.share" exchange="korea" class="all" out="Bs"/>
+      <Node type="rolling_delta" in="Bs" window="2" out="Bd"/>
+      <Node type="rolling_decay" in="Bd" window="360|720" out="By"/>
+      <Node type="universe" in="By" universeId="MinCap20MVol2M_NF10" out="Bu"/>
+      <Node type="csrank" in="Bu" out="Bk0"/>
+      <Node type="fillna" in="Bk0" value="0.5" out="Bk"/>
+      <Node type="flip" in="Bk" out="Bn"/>
+      <Node type="constant" value="1.0" out="v"/>
+      <Node type="mul" in="Bn,v" out="Bw"/>
+      <Node type="add" in="Kk,Hw" out="KH"/>
+      <Node type="add" in="KH,Bw" out="KHB"/>
+      <Node type="rolling_decay" in="KHB" window="2|3|4" out="KHs"/>
+      <Node type="universe" in="KHs" universeId="MinCap20MVol2M_NF10" out="Su"/>
+      <Node type="csznormalize" in="Su" out="alpha"/>
+    </Nodes>
+  </Mnp>
+</Combo>
+```
+
+## set_id 2453 · bitmeta · af-sol-base-mix-c10 select6 · set 1
+- Title: candidate 2441 neighbourhood - Base decay 360|720, final decay 2|3|4
+- Sentence: Solana tokens moving onto Kraken are collected by US buyers and tokens spread over more exchange wallets are readied for sale, while Base tokens moving onto Korean exchanges are readied for retail selling; long the first, short the others.
+- Params: `{"By.window": "360", "KHs.window": "3"}`
+- Pool corr: 0.2897497403455706  ·  mine: 0.9650578869644244
+
+| row | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 2.29 | 0.12 | 65.63 | 427.14 | 25.77 | 4.14 | 70.0 | 16.0 |
+| semiOS | 3.25 | 0.17 | 60.56 | 419.93 | 11.82 | 3.96 | 215.0 | 55.0 |
+| Total | 2.48 | 0.13 | 63.71 | 424.28 | 25.77 | 4.07 | 128.0 | 31.0 |
+
+| year | sharpe | ir | ret | tvr | maxDD | mrgn |
+|---|---|---|---|---|---|---|
+| 2022 | 1.53 | 0.08 | 46.13 | 324.12 | 12.64 | 3.9 |
+| 2023 | 4.59 | 0.24 | 113.79 | 492.46 | 13.62 | 6.33 |
+| 2024 | 1.15 | 0.06 | 37.2 | 464.93 | 21.56 | 2.19 |
+| 2025 | 3.06 | 0.16 | 65.9 | 408.11 | 11.82 | 4.42 |
+| 2026 | 4.2 | 0.22 | 55.54 | 431.78 | 2.96 | 3.52 |
+| IS | 2.29 | 0.12 | 65.63 | 427.14 | 25.77 | 4.14 |
+| semiOS | 3.25 | 0.17 | 60.56 | 419.93 | 11.82 | 3.96 |
+| Total | 2.48 | 0.13 | 63.71 | 424.28 | 25.77 | 4.07 |
+
+```xml
+<Combo>
+  <Mnp moduleId="mnpStar" booksize="20e6">
+    <Nodes>
+      <!-- 2378 (solana Kraken fast long + holders slow short, pool 0.316) + a Base-chain leg (Korea share rising, short) to spread the book over other coins -->
+      <Node type="load_template_data" name="solana.cex.share" exchange="kraken" class="all" out="Ks"/>
+      <Node type="rolling_delta" in="Ks" window="2" out="Kd"/>
+      <Node type="rolling_decay" in="Kd" window="12" out="Ky"/>
+      <Node type="universe" in="Ky" universeId="MinCap20MVol2M_NF10" out="Ku"/>
+      <Node type="csrank" in="Ku" out="Kk0"/>
+      <Node type="fillna" in="Kk0" value="0.5" out="Kk"/>
+      <Node type="load_template_data" name="solana.cex.holders" exchange="all" class="all" out="H"/>
+      <Node type="rolling_zscore" in="H" window="720" out="Hz"/>
+      <Node type="rolling_decay" in="Hz" window="48" out="Hy"/>
+      <Node type="universe" in="Hy" universeId="MinCap20MVol2M_NF10" out="Hu"/>
+      <Node type="csrank" in="Hu" out="Hk0"/>
+      <Node type="fillna" in="Hk0" value="0.5" out="Hk"/>
+      <Node type="flip" in="Hk" out="Hn"/>
+      <Node type="constant" value="1.0" out="w"/>
+      <Node type="mul" in="Hn,w" out="Hw"/>
+      <Node type="load_template_data" name="coinbase.cex.share" exchange="korea" class="all" out="Bs"/>
+      <Node type="rolling_delta" in="Bs" window="2" out="Bd"/>
+      <Node type="rolling_decay" in="Bd" window="360|720" out="By"/>
+      <Node type="universe" in="By" universeId="MinCap20MVol2M_NF10" out="Bu"/>
+      <Node type="csrank" in="Bu" out="Bk0"/>
+      <Node type="fillna" in="Bk0" value="0.5" out="Bk"/>
+      <Node type="flip" in="Bk" out="Bn"/>
+      <Node type="constant" value="1.0" out="v"/>
+      <Node type="mul" in="Bn,v" out="Bw"/>
+      <Node type="add" in="Kk,Hw" out="KH"/>
+      <Node type="add" in="KH,Bw" out="KHB"/>
+      <Node type="rolling_decay" in="KHB" window="2|3|4" out="KHs"/>
+      <Node type="universe" in="KHs" universeId="MinCap20MVol2M_NF10" out="Su"/>
       <Node type="csznormalize" in="Su" out="alpha"/>
     </Nodes>
   </Mnp>

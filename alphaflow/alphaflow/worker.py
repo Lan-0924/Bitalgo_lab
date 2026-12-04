@@ -99,7 +99,8 @@ class Worker:
                 raise ValueError("sentence shorter than required")
             allowed = self.cfg["bitmeta"].get("allowed_universes")
             if allowed:
-                bad = sorted(set(re.findall(r'universeId="([^"]*)"', d["xml"])) - set(allowed))
+                used = {u.strip() for v in re.findall(r'universeId="([^"]*)"', d["xml"]) for u in v.split("|")}
+                bad = sorted(used - set(allowed))
                 if bad:
                     raise ValueError(f"universe(s) {bad} not allowed; use {allowed}")
             # user rule (2026-11-29): ethereum keeps the default start date; a later start is allowed only when the

@@ -73,7 +73,8 @@ def check_nodes_xml(xml: str, allowed_universes=None) -> None:
         if a.get("out"):
             defined.add(a["out"])
     if allowed_universes:
-        bad = sorted(set(re.findall(r'universeId="([^"]*)"', x)) - set(allowed_universes))
+        used = {u.strip() for v in re.findall(r'universeId="([^"]*)"', x) for u in v.split("|")}
+        bad = sorted(used - set(allowed_universes))
         if bad:
             raise ValueError(f"universe(s) {bad} not allowed; use {allowed_universes}")
         if not re.search(r'universeId="', x):

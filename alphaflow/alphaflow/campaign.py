@@ -13,6 +13,7 @@ structural change, which the code does not attempt).
 from __future__ import annotations
 
 import json
+import re
 import logging
 import time
 
@@ -163,8 +164,13 @@ def _near_misses(w, cid: int, limit: int = 8) -> list[dict]:
     root_count: dict[int, int] = {}
     focus = w.campaign_focus()
     abandoned = _abandoned_roots(w)
+    allowed = set(w.cfg["bitmeta"].get("allowed_universes") or [])
     for r in rows:
         if not _in_focus(r["template"], focus):
+            continue
+        # a near miss on a universe that is no longer allowed would give children the worker refuses
+        if allowed and {u.strip() for v in re.findall(r'universeId="([^"]*)"', r["xml"] or "")
+                        for u in v.split("|")} - allowed:
             continue
         extra = json.loads(r["extra"] or "{}")
         gaps = extra.get("gaps") or {}

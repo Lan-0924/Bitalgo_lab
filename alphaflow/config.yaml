@@ -31,7 +31,7 @@ bitmeta:
   max_sets_per_job: 20      # platform limit is 50
   poll_seconds: 30
   corr_wait_seconds: 120
-  allowed_universes: [MinCap20MVol2M_NF10]     # every universeId in an idea must be one of these
+  allowed_universes: [MinCap20MVol2M_NF10]   # 2026-12-04: MAD10D universes (wanted by the user) are not in the BitMeta datahub yet
   excluded_template_prefixes: [ethereum-]      # ethereum needs Total IR >= 0.19; not searched by default
   criteria:
     is_sharpe_min: 0.0
@@ -39,7 +39,7 @@ bitmeta:
     total_ir_min: {default: 0.10, ethereum: 0.19}
     ir_margin: 0.0          # extra margin over total_ir_min; IR exactly at the line is re-checked on the pnl curve
     sharpe_x_mrgn_min: 8.0  # signed product
-    pool_corr_max: 0.5
+    pool_corr_max: 0.5      # restored 2026-12-04 after the low-corr campaign 10 (bar 0.30 there)
     min_nlong: 3            # reject books that are too sparse (Total row)
     min_nshort: 3
     max_maxdd: null         # e.g. 40 to cap the drawdown, null = off

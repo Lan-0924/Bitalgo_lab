@@ -61,7 +61,7 @@ def build(w, campaign_id: int | None = None, stop_reason: str | None = None) -> 
           f"Đã nộp: {sum(1 for r in rows if r['submitted'])}.", "",
           "Tiêu chí: IS và semiOS sharpe ≥ 0 · Total IR ≥ 0.10 (IR làm tròn đúng 0.10 thì kiểm tra lại bằng đường cong PnL) · "
           "sharpe×mrgn ≥ 8 · corr pool < 0.5 · IR năm 2025 và 2026 ≥ 0.06 · ≥ 3 long và 3 short · "
-          "các bộ lân cận đạt IR ≥ 80% ngưỡng (độ bền) · universe MinCap20MVol2M_NF10 · template bản mới nhất. "
+          f"các bộ lân cận đạt IR ≥ 80% ngưỡng (độ bền) · universe {', '.join(w.cfg['bitmeta'].get('allowed_universes') or [])} · template bản mới nhất. "
           "Hai alpha được coi là khác biệt khi corr PnL theo ngày (từ 2025) < 0.7.", "",
           "## Tổng quan", "",
           "| # | set_id | Alpha | Meta · idea · set | Sharpe | IR | IS / semiOS | IR 2025 / 2026 | maxDD | tvr | coin mỗi phía | corr pool | đã nộp |",

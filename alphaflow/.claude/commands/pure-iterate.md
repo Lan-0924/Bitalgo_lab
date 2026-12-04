@@ -7,7 +7,7 @@ CLI: `./.venv/Scripts/python -m purealpha.cli …` (run from this folder). Limit
 Hard rules:
 - NEVER submit. purealpha has no submit path; the human submits on the BitMeta web page.
 - Never open, print or copy anything in `E:\Lam_viec\secrets`.
-- Ideas only go to metas starting with `af-pure-` (created with combiner "alpha"). Universe `MinCap20MVol2M_NF10` only.
+- Ideas only go to metas starting with `af-pure-` (created with combiner "alpha"). Universes: only those in `allowed_universes` of the config (read it from purealpha.yaml; the MAD10D universes were not in the datahub on 2026-12-04); the worker rejects anything else. To compare them, sweep `universeId="A|B|C"` on the final universe node only (every `|` multiplies the sets) and keep the inner universe nodes on one id.
 - Do not edit the `alphaflow` package; purealpha reuses it by import.
 - An idea may sweep ≤ 20 parameter sets.
 - Ideas that read an ethereum onchain dataset (`EthErc*`, `erc_ERCNoDot*`) need Total IR ≥ 0.19 and keep the

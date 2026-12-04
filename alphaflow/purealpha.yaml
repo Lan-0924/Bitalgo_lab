@@ -34,7 +34,7 @@ bitmeta:
   max_sets_per_job: 20
   poll_seconds: 30
   corr_wait_seconds: 120
-  allowed_universes: [MinCap20MVol2M_NF10]
+  allowed_universes: [MinCap20MVol2M_NF10]   # 2026-12-04: MAD10D universes (wanted by the user) are not in the BitMeta datahub yet
   # A pure alpha that reads an ethereum onchain dataset is held to the ethereum IR bar (conservative: the
   # document says "Total ir >= 0.19 when the idea reads ethereum"). Matched on the dataname prefix.
   ethereum_dataset_prefixes: ["EthErc", "erc_ERCNoDot"]
@@ -52,7 +52,7 @@ bitmeta:
     total_ir_min: {default: 0.12, ethereum: 0.19}
     ir_margin: 0.0
     sharpe_x_mrgn_min: 12.0
-    pool_corr_max: 0.66     # pure alpha is refused from a corr of 0.66 with the submitted pool (mnp ideas: 0.5)
+    pool_corr_max: 0.66     # pure is refused from 0.66 (mnp ideas: 0.5); restored 2026-12-04 after the low-corr pure campaign 9 (bar 0.30 there)
     min_nlong: 3
     min_nshort: 3
     max_maxdd: null

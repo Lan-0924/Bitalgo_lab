@@ -725,3 +725,66 @@
 - 2026-12-03 20:53, user request ("nộp thử cả 3"): submitted **3073** (config_20261203_135341.xml), **3074**
   (…_135347.xml), **3058** (…_135352.xml), in that order. They are siblings (pnl corr ~0.95+ to each other), so if
   3073 enters the review pool first the other two will likely be refused on review pcorr against it.
+
+## Campaign pure #9 (2026-12-04 15:25, user: lowest prod corr, pool_corr_max 0.30, NF10)
+- The old low-pool pure candidates (605 pool 0.22, 613, 390, 708, 1845 at 0.24–0.30) are 0.71–0.91 pnl corr with our
+  own submitted pure alphas (2552, 667, 709, 2346, 2450): BitMeta's research pool hides them. Real target here =
+  research pool < 0.30 AND pnl corr vs every submitted=1 set low (pure_pc2.py).
+- Our 26 submitted pure alphas are liq_imbalance (21) + venue gaps/premia + funding. `mul` interactions were used
+  only 9 times ever → round 1 (ideas from inbox 15:25): liq reversal × weight (volume surge, trade size, squared
+  funding z) — same 2025 engine, different book.
+- 15:40 round 1: liq reversal × weight → IR ≤ 0.09. Weight toward *quiet* coins (7 d / 6 h volume, decay 36: 3092,
+  3096) cuts corr vs ours to 0.49–0.54 (2346) and research pool to 0.46–0.49 (alpha7995); trade-size or funding²
+  weights keep 0.74–0.76 vs 2346. Dropped campaign-8 stack lineages (pool ≥ 0.57) from auto-mutation (decide pivot).
+  Round 2: quiet-liq + supply growth short + funding gap (ix-4); low-volume return reversal (ix-5).
+- 15:50 round 2: supply growth short leg gives research pool 0.18–0.24 (3107, 3110) but 0.72–0.77 vs our 2450
+  (supply+basis+funding repair); low-volume 6 h return reversal (3112: IR 0.09, mrgn 2) is 0.25 vs ours but pool 0.56
+  (alpha7753, a reversal alpha). Quiet-liq (3096): pool 0.46, ours 0.49. Round 3 (ix-6): quiet-liq + quiet reversal,
+  each decayed at its own speed, ± supply.
+- 15:55 round 3: **quiet-liq (decay 36) + quiet 6 h reversal (decay 6|12), each normalised** reaches IR 0.12
+  (3120/3123, IS 1.91 / semiOS 3.25) with pool 0.47 (alpha7753) and ≤ 0.29 vs ours; + supply short (3121) → pool
+  0.34, ours 0.41 (2450), IR 0.12 — but mrgn 2.0–3.3 (s×m ≤ 7). Basis 24 h change flipped + quiet-liq (3127/3129):
+  IR 0.10–0.11, pool 0.53, ours 0.60 — dropped. Round 4: slow the 3121 legs (Q 36|72, R 12|24, final 1|24, supply ×2).
+- 16:02 round 4: slowing the 3121 legs trades IR for margin almost 1:1 — Q 72 / R 24 / no final decay (3146): IR 0.11,
+  mrgn 4.6, s×m 9.6; any final decay 24 drops IR to ≤ 0.08. 4h bar (468) IR ≤ 0.09, mrgn ≤ 3.3. Last try (469):
+  Q decay 108|162, R 24|48, Q×2.
+- 16:08 round 5: **set 3159** (idea 469: Q decay 108 + R decay 24 + U, weights 2-1-1, no final decay) passes every
+  pure criterion except the 0.30 bar: IR 0.12, sharpe 2.29, mrgn 6.12 (s×m 14.0), IS 1.91 / semiOS 3.82, research
+  pool 0.37 (alpha600113; ties spread 0.33–0.37), pnl ≤ 0.53 vs ours (2119). Slow liq leg (108–162) + liq ×2 is what
+  lifts margin; R decay 48 drops IR to 0.09–0.10. Round 6: weight sweep around 3159 (idea from 16:08).
+- 16:16 round 6 (idea 470, weights around 3159): supply weight is the pool-corr dial — Q2RU 0.37, Q2RUU 0.31 (IR 0.11,
+  s×m 13.7), Q2RU3 **0.27** (IR 0.10, s×m 13.2); more Q/R raises it (Q3R2U 0.44, Q3R2UU 0.40 with IR 0.12, s×m 12.5).
+  Round 7: supply-growth window 7|15|60|90 d with supply ×2|×3 to get IR back at low pool.
+- 16:25 round 7: robust probes of 3159 are stable (IR 0.11–0.13 across volume window 4/6/9 and R decay 16/24/36);
+  volume window 9 h is best (3180: IR 0.13, s×m 16.3, pool 0.37). Supply window: 30 d (720) is best; 15 d IR 0.11,
+  7 d / 60 d / 90 d weaker. Next: 3180 with supply ×2|×3 (vs 9|12, R 24|36).
+- 16:32 round 8: supply ×2 on 3180 (476) and every neighbour sweep (474/475) sit at IR 0.10–0.11: the frontier of
+  this recipe is IR 0.12 ↔ pool ≥ 0.37, IR 0.11 ↔ pool ~0.31, IR 0.10 ↔ pool 0.27. Last try (ix-9): a 4th leg with
+  its own IR (Binance-over-OKX funding gap, whale concentration flipped) on the supply-heavy book.
+- 16:40 round 9 (idea 477): **the Binance-over-OKX funding-gap leg restores IR on the supply-heavy book** — set 3219
+  (quiet-liq ×2 decay 108 + quiet reversal decay 24 + supply ×2 + funding gap, no final decay): IR 0.13, sharpe 2.48,
+  mrgn 6.61 (s×m 16.4), IS 2.1 / semiOS 3.63, research pool **0.293** (alpha6663), pnl 0.61 vs our 2450 (supply+funding
+  family), 0.45 vs 2119. Whale concentration (flipped) adds pool corr (0.44) and costs IR. Neighbour sweep queued (18 sets).
+- 16:50 round 10 (idea 478, 18 neighbours of 3219): **9 pass** — every set with quiet-liq decay 108 (volume window
+  6/9/12 h, reversal decay 16/24/36), pool 0.290–0.299; liq decay 162 gives 0.304–0.321. **Distinct candidate #1 = set
+  3223**. Best: 3230 (= 3219: IR 0.13, sharpe 2.48, mrgn 6.61, s×m 16.4, pool 0.293), 3236 (vs 12: IR 0.13, mrgn 6.72,
+  pool 0.295), 3237 (IR 0.12, mrgn 7.28, pool 0.296). Yearly 0.17/0.15/0.04/0.09/0.15/0.30, maxDD ~16 %, 87/72 coins.
+  pnl vs ours 0.59–0.63 (2450), 0.44–0.47 (2119). Next: funding ×2 / no-reversal variants (cut the 2450 tie).
+- 16:58 round 11 (idea 479): **funding gap ×2 cuts the 2450 tie** — set 3242 (Q2RUFF, R decay 24): IR 0.15, sharpe 2.87,
+  mrgn 5.75 (s×m 16.5), IS 2.48 / semiOS 4.01, pool 0.291, pnl ≤ 0.48 vs ours (2119 0.48, 2346 0.47, 2450 0.46),
+  yearly 0.23/0.17/0.08/0.07/0.17/0.31, maxDD 16.6 %. Lowest pool: 3243 / 3247 (Q2RUUFF) 0.262–0.264 but 0.62–0.64 vs
+  2450. All 0.90–0.98 vs 3223 → same family, not distinct. Without the reversal leg (Q2UUFF) IR 0.11.
+  Round 12: no-liquidation books (R, U, F only) for a second distinct family.
+- 17:08 round 12 (idea 480): no-liquidation books (R, U, F) reach IR 0.12 with pool 0.29 and only 0.06 vs our 2119,
+  but 2025 IR 0.08 (the known liq-free 2025 gap), mrgn ~4 (s×m ≤ 9.4) and 0.71 vs 3223 — not a second family.
+- **Campaign pure #9 stopped by Claude (1.8 h, 22 jobs): 1 distinct candidate under pool 0.30 — set 3223** (family
+  af-pure-ix-9: quiet-coin liq reversal ×2 decay 108 + low-volume 6 h reversal + supply growth short + Binance-over-OKX
+  funding gap). Best picks of the family: 3242 (pool 0.291, IR 0.15, s×m 16.5, ≤ 0.48 vs ours), 3243 (pool 0.262, IR
+  0.13, s×m 15.5, 0.62 vs 2450), 3230 (pool 0.293, IR 0.13, s×m 16.4). Lessons: (1) BitMeta research pool hides our own
+  pure alphas, so check pure_pc2 first; (2) `mul` with a quiet-coin weight (7 d / 6–12 h volume rank) decorrelates the
+  liq reversal from our 21 liq alphas; (3) supply growth is the pool-corr dial, the funding gap restores IR and cuts the
+  tie to 2450; (4) slow liq decay (108) + no final decay gives the margin.
+- 2026-12-04 17:23, user request ("nộp theo thứ tự 3242 và 3223"): **submitted 3242** (idea 479 set 1, `af-pure-ix-9`
+  select4, fresh pool 0.291 → config_20261204_102234.xml) then **3223** (idea 478 set 0, select3, fresh pool 0.297 →
+  config_20261204_102256.xml). They are siblings (daily pnl corr 0.90), so production's review pcorr may refuse 3223
+  against 3242 once 3242 is in the review pool (as 3039/3041/3038 were refused against 2119). Verdicts pending.

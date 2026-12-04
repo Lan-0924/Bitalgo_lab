@@ -21,6 +21,7 @@ def worker(tmp_path):
     cfg = load_config("purealpha.yaml")
     cfg["db_path"] = str(tmp_path / "p.db")
     cfg["inbox_dir"] = str(tmp_path / "inbox")
+    cfg["bitmeta"]["allowed_universes"] = ["MinCap20MVol2M_NF10"]   # independent of the live campaign's universes
     return PureWorker(cfg)
 
 
@@ -135,3 +136,10 @@ def test_forbidden_dataset_rejected(worker):
     xml = GOOD.replace("fundingRate_5m", "fundingRate_5m|news_coin_net_body_5m")
     with pytest.raises(ValueError, match="production does not have"):
         worker._validate(idea(xml=xml))
+
+
+def test_universe_sweep_checks_each_id():
+    ok = GOOD.replace('universeId="MinCap20MVol2M_NF10"', 'universeId="MinCap20MVol2M_NF10|MinCap50MVol5M_NF10"')
+    check_nodes_xml(ok, ["MinCap20MVol2M_NF10", "MinCap50MVol5M_NF10"])
+    with pytest.raises(ValueError, match="not allowed"):
+        check_nodes_xml(ok, ["MinCap20MVol2M_NF10"])

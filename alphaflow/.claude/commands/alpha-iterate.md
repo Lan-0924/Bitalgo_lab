@@ -7,7 +7,7 @@ CLI: `./.venv/Scripts/python -m alphaflow.cli …` (run from this folder). Limit
 Hard rules:
 - NEVER submit. Do not run `alphaflow approve`; it is for the human only.
 - Never open, print or copy anything in `E:\Lam_viec\secrets`.
-- Ideas only go to metas starting with `af-`. Use universe `MinCap20MVol2M_NF10` only. The worker rejects anything else.
+- Ideas only go to metas starting with `af-`. Universes: only those in `allowed_universes` of the config (since 2026-12-04: `MinCap20MVol2M_NF10_MAD10D`, `MinCap50MVol5M_NF10_MAD10D`, `MinCap100MVol10M_NF10_MAD10D`); the worker rejects anything else. To compare them, sweep `universeId="A|B|C"` on the final universe node only (every `|` multiplies the sets) and keep the inner universe nodes on one id.
 - Templates: if `campaign status` / `step` shows `template_prefixes` (a focused campaign, e.g. `["ethereum-"]`), every idea must use templates with those prefixes only; the worker refuses others. Without a focus, no `ethereum-` templates. Ethereum ideas need Total IR ≥ 0.19 (not 0.10).
 - Ethereum start date: keep the default (`start_date: null`). A later start is allowed only when the early years have too few coins (check nlong/nshort over time); then add `start_date_reason:` with the evidence. Never move the start just to lift IR.
 - An idea may sweep ≤ 20 parameter sets; a BitAlgo idea may expand to ≤ 20 alphas.

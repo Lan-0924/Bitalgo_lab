@@ -1,10 +1,10 @@
-# Pure alpha thành phẩm — tổng hợp (2026-12-03 18:47)
+# Pure alpha thành phẩm — tổng hợp (2026-12-04 17:08)
 
-Campaign pure #8 đã dừng: target reached: 1 distinct submittable pure alphas. Alpha mới trong campaign này: 2990.
+Campaign pure #9 đã dừng: stopped by user. Alpha mới trong campaign này: 3223.
 
-14 pure alpha khác biệt, đạt đủ tiêu chí trong `purealpha.yaml`. Đã nộp: 13.
+16 pure alpha khác biệt, đạt đủ tiêu chí trong `purealpha.yaml`. Đã nộp: 14.
 
-Tiêu chí: IS và semiOS sharpe ≥ 0.0 · Total IR ≥ 0.12 (≥ 0.19 khi đọc dataset onchain ethereum) · sharpe×mrgn ≥ 12.0 · corr pool < 0.66 · IR năm 2025 và 2026 ≥ 0.06 · ≥ 3 long và 3 short · các bộ lân cận đạt IR ≥ 80% ngưỡng · universe MinCap20MVol2M_NF10. Hai alpha được coi là khác biệt khi corr PnL theo ngày (từ 2025) < 0.65.
+Tiêu chí: IS và semiOS sharpe ≥ 0.0 · Total IR ≥ 0.12 (≥ 0.19 khi đọc dataset onchain ethereum) · sharpe×mrgn ≥ 12.0 · corr pool < 0.3 · IR năm 2025 và 2026 ≥ 0.06 · ≥ 3 long và 3 short · các bộ lân cận đạt IR ≥ 80% ngưỡng · universe MinCap20MVol2M_NF10. Hai alpha được coi là khác biệt khi corr PnL theo ngày (từ 2025) < 0.65.
 
 **purealpha không bao giờ nộp.** Nộp trên web BitMeta, đúng meta/idea/set ghi dưới đây. Production chạy lại pure alpha trong simulator của họ: kiểm tra hiệu suất ở đó sau khi nộp.
 
@@ -26,25 +26,29 @@ Tiêu chí: IS và semiOS sharpe ≥ 0.0 · Total IR ≥ 0.12 (≥ 0.19 khi đ�
 | 12 | 2119 | Binance perp over Hyperliquid perp gap, level z168 or 24h change, both signs, + liq x1, de… | `af-pure-dhl-1` · idea2 · set 7 | 1.91 | 0.1 | 1.72 / 2.48 | 0.13 / 0.12 | 24.21 | 112.52 | 83/86 | 0.32 | có |
 | 13 | 2191 | Set 2154 recipe with the Hyperliquid level leg cut to 1/4 or 1/7 of the venue part (to lea… | `af-pure-dmix-6` · idea2 · set 7 | 1.91 | 0.1 | 1.91 / 2.29 | 0.14 / 0.08 | 16.23 | 186.27 | 78/79 | 0.41 | có |
 | 14 | 2990 | fast new-data part (OKX-side gap z + Hyperliquid share z, decay 24|36) plus slow liquidati… | `af-pure-stack-1` · idea17 · set 0 | 2.48 | 0.13 | 2.67 / 1.72 | 0.1 / 0.08 | 12.02 | 188.27 | 83/82 | 0.65 | chưa |
+| 15 | 3058 | decorrelate 3039 from set 2119 - OKX-side gap part plus slow long-liquidation-notional leg… | `af-pure-stack-1` · idea24 · set 0 | 2.48 | 0.13 | 2.67 / 2.29 | 0.13 / 0.12 | 14.09 | 122.09 | 84/68 | 0.62 | có |
+| 16 | 3223 | robustness neighbours of set 3219 (Q2RUUF, pool 0.293) - volume window 6|9|12, reversal de… | `af-pure-ix-9` · idea3 · set 0 | 2.29 | 0.12 | 2.1 / 3.44 | 0.15 / 0.27 | 17.67 | 255.67 | 87/72 | 0.30 | chưa |
 
 ## Corr PnL theo ngày giữa các alpha (từ 2025-01-01)
 
-| set_id | 374 | 391 | 489 | 667 | 709 | 953 | 1045 | 1440 | 1546 | 2025 | 2074 | 2119 | 2191 | 2990 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **374** | 1.00 | 0.16 | 0.43 | -0.03 | -0.09 | 0.00 | 0.05 | 0.23 | 0.04 | -0.01 | 0.08 | 0.16 | -0.03 | 0.41 |
-| **391** | 0.16 | 1.00 | 0.61 | 0.40 | 0.28 | 0.16 | 0.30 | 0.19 | 0.26 | 0.43 | 0.44 | 0.34 | 0.41 | 0.37 |
-| **489** | 0.43 | 0.61 | 1.00 | 0.39 | 0.18 | 0.04 | 0.37 | 0.46 | 0.35 | 0.37 | 0.34 | 0.26 | 0.32 | 0.36 |
-| **667** | -0.03 | 0.40 | 0.39 | 1.00 | 0.55 | 0.40 | 0.33 | 0.19 | 0.21 | 0.34 | 0.41 | 0.10 | 0.31 | 0.14 |
-| **709** | -0.09 | 0.28 | 0.18 | 0.55 | 1.00 | 0.19 | -0.05 | 0.09 | 0.12 | 0.44 | 0.29 | 0.22 | 0.21 | 0.24 |
-| **953** | 0.00 | 0.16 | 0.04 | 0.40 | 0.19 | 1.00 | 0.17 | 0.04 | 0.08 | 0.31 | 0.34 | 0.26 | 0.28 | 0.15 |
-| **1045** | 0.05 | 0.30 | 0.37 | 0.33 | -0.05 | 0.17 | 1.00 | 0.51 | 0.15 | 0.24 | 0.31 | 0.16 | 0.31 | 0.15 |
-| **1440** | 0.23 | 0.19 | 0.46 | 0.19 | 0.09 | 0.04 | 0.51 | 1.00 | 0.55 | 0.34 | 0.31 | 0.24 | 0.25 | 0.27 |
-| **1546** | 0.04 | 0.26 | 0.35 | 0.21 | 0.12 | 0.08 | 0.15 | 0.55 | 1.00 | 0.36 | 0.33 | 0.20 | 0.34 | 0.27 |
-| **2025** | -0.01 | 0.43 | 0.37 | 0.34 | 0.44 | 0.31 | 0.24 | 0.34 | 0.36 | 1.00 | 0.59 | 0.55 | 0.61 | 0.50 |
-| **2074** | 0.08 | 0.44 | 0.34 | 0.41 | 0.29 | 0.34 | 0.31 | 0.31 | 0.33 | 0.59 | 1.00 | 0.60 | 0.65 | 0.58 |
-| **2119** | 0.16 | 0.34 | 0.26 | 0.10 | 0.22 | 0.26 | 0.16 | 0.24 | 0.20 | 0.55 | 0.60 | 1.00 | 0.60 | 0.64 |
-| **2191** | -0.03 | 0.41 | 0.32 | 0.31 | 0.21 | 0.28 | 0.31 | 0.25 | 0.34 | 0.61 | 0.65 | 0.60 | 1.00 | 0.41 |
-| **2990** | 0.41 | 0.37 | 0.36 | 0.14 | 0.24 | 0.15 | 0.15 | 0.27 | 0.27 | 0.50 | 0.58 | 0.64 | 0.41 | 1.00 |
+| set_id | 374 | 391 | 489 | 667 | 709 | 953 | 1045 | 1440 | 1546 | 2025 | 2074 | 2119 | 2191 | 2990 | 3058 | 3223 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **374** | 1.00 | 0.16 | 0.43 | -0.03 | -0.09 | 0.00 | 0.05 | 0.23 | 0.04 | -0.01 | 0.08 | 0.16 | -0.03 | 0.41 | 0.12 | 0.12 |
+| **391** | 0.16 | 1.00 | 0.61 | 0.40 | 0.28 | 0.16 | 0.30 | 0.19 | 0.26 | 0.43 | 0.44 | 0.34 | 0.41 | 0.37 | 0.27 | 0.12 |
+| **489** | 0.43 | 0.61 | 1.00 | 0.39 | 0.18 | 0.04 | 0.37 | 0.46 | 0.35 | 0.37 | 0.34 | 0.26 | 0.32 | 0.36 | 0.26 | 0.12 |
+| **667** | -0.03 | 0.40 | 0.39 | 1.00 | 0.55 | 0.40 | 0.33 | 0.19 | 0.21 | 0.34 | 0.41 | 0.10 | 0.31 | 0.14 | 0.03 | 0.02 |
+| **709** | -0.09 | 0.28 | 0.18 | 0.55 | 1.00 | 0.19 | -0.05 | 0.09 | 0.12 | 0.44 | 0.29 | 0.22 | 0.21 | 0.24 | 0.11 | 0.09 |
+| **953** | 0.00 | 0.16 | 0.04 | 0.40 | 0.19 | 1.00 | 0.17 | 0.04 | 0.08 | 0.31 | 0.34 | 0.26 | 0.28 | 0.15 | 0.11 | 0.09 |
+| **1045** | 0.05 | 0.30 | 0.37 | 0.33 | -0.05 | 0.17 | 1.00 | 0.51 | 0.15 | 0.24 | 0.31 | 0.16 | 0.31 | 0.15 | 0.26 | 0.04 |
+| **1440** | 0.23 | 0.19 | 0.46 | 0.19 | 0.09 | 0.04 | 0.51 | 1.00 | 0.55 | 0.34 | 0.31 | 0.24 | 0.25 | 0.27 | 0.40 | 0.14 |
+| **1546** | 0.04 | 0.26 | 0.35 | 0.21 | 0.12 | 0.08 | 0.15 | 0.55 | 1.00 | 0.36 | 0.33 | 0.20 | 0.34 | 0.27 | 0.29 | 0.18 |
+| **2025** | -0.01 | 0.43 | 0.37 | 0.34 | 0.44 | 0.31 | 0.24 | 0.34 | 0.36 | 1.00 | 0.59 | 0.55 | 0.61 | 0.50 | 0.51 | 0.27 |
+| **2074** | 0.08 | 0.44 | 0.34 | 0.41 | 0.29 | 0.34 | 0.31 | 0.31 | 0.33 | 0.59 | 1.00 | 0.60 | 0.65 | 0.58 | 0.48 | 0.28 |
+| **2119** | 0.16 | 0.34 | 0.26 | 0.10 | 0.22 | 0.26 | 0.16 | 0.24 | 0.20 | 0.55 | 0.60 | 1.00 | 0.60 | 0.64 | 0.59 | 0.47 |
+| **2191** | -0.03 | 0.41 | 0.32 | 0.31 | 0.21 | 0.28 | 0.31 | 0.25 | 0.34 | 0.61 | 0.65 | 0.60 | 1.00 | 0.41 | 0.40 | 0.19 |
+| **2990** | 0.41 | 0.37 | 0.36 | 0.14 | 0.24 | 0.15 | 0.15 | 0.27 | 0.27 | 0.50 | 0.58 | 0.64 | 0.41 | 1.00 | 0.58 | 0.35 |
+| **3058** | 0.12 | 0.27 | 0.26 | 0.03 | 0.11 | 0.11 | 0.26 | 0.40 | 0.29 | 0.51 | 0.48 | 0.59 | 0.40 | 0.58 | 1.00 | 0.37 |
+| **3223** | 0.12 | 0.12 | 0.12 | 0.02 | 0.09 | 0.09 | 0.04 | 0.14 | 0.18 | 0.27 | 0.28 | 0.47 | 0.19 | 0.35 | 0.37 | 1.00 |
 
 ## 1. set_id 374 — 1h bar - sets 356 and 357 (pass all but 2025 IR 0.04) with the liquidation leg x1|x2 over …
 
@@ -968,6 +972,166 @@ XML của đúng set này (`<Nodes>` dán vào ô idea của meta pure alpha):
   <Node type="add" in="F,S" out="X11"/>
   <Node type="add" in="F,S2" out="X12"/>
   <Node type="universe" in="X21" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## 15. set_id 3058 — decorrelate 3039 from set 2119 - OKX-side gap part plus slow long-liquidation-notional leg…
+
+- **Nơi chạy:** BitMeta meta `af-pure-stack-1` (pure alpha), idea24 (select24), set 0
+- **Ngày bắt đầu:** mặc định (2021-01-01) · bar 1h
+- **Tham số của set:** `{"lm.window": "12", "Su.in": "FLS"}`
+- **Câu mô tả (idea sentence):** Binance perp richness against OKX spot picks where leveraged buyers crowd, heavy long liquidations mark coins whose longs are still being flushed, and a tilt of recent liquidations toward forced long exits marks coins likely to rebound; each part is smoothed at its own speed and the three are summed.
+- **Corr pool:** 0.62
+
+| | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 2.67 | 0.14 | 49.47 | 128.81 | 14.09 | 10.57 | 56 | 47 |
+| semiOS | 2.29 | 0.12 | 28.7 | 108.64 | 5.33 | 7.24 | 141 | 111 |
+| Total | 2.48 | 0.13 | 42.4 | 122.09 | 14.09 | 9.43 | 84 | 68 |
+
+| năm | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| sharpe | 1.72 | 5.16 | 2.48 | 2.87 | 2.48 | 2.29 |
+| ir | 0.09 | 0.27 | 0.13 | 0.15 | 0.13 | 0.12 |
+
+XML của đúng set này (`<Nodes>` dán vào ô idea của meta pure alpha):
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="okx_spot_usdt_binance_usdm_usdt.delta_mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="g"/>
+  <Node type="rolling_mean" in="g" window="6" out="gm"/>
+  <Node type="rolling_zscore" in="gm" window="168" out="gz"/>
+  <Node type="universe" in="gz" universeId="MinCap20MVol2M_NF10" out="gu"/>
+  <Node type="csznormalize" in="gu" out="Cg"/>
+  <Node type="fillna" in="Cg" value="0" out="G"/>
+  <Node type="rolling_decay" in="G" window="24" out="ghd"/>
+  <Node type="universe" in="ghd" universeId="MinCap20MVol2M_NF10" out="ghu"/>
+  <Node type="csznormalize" in="ghu" out="Fz"/>
+  <Node type="fillna" in="Fz" value="0" out="F"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_long_notional" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="l"/>
+  <Node type="fillna" in="l" value="0" out="l0"/>
+  <Node type="rolling_mean" in="l0" window="48" out="lnm"/>
+  <Node type="universe" in="lnm" universeId="MinCap20MVol2M_NF10" out="lnu"/>
+  <Node type="csrank" in="lnu" out="R"/>
+  <Node type="csznormalize" in="R" out="Cln"/>
+  <Node type="flip" in="Cln" out="ClnN"/>
+  <Node type="fillna" in="ClnN" value="0" out="Ln"/>
+  <Node type="rolling_decay" in="Ln" window="162" out="lnd"/>
+  <Node type="universe" in="lnd" universeId="MinCap20MVol2M_NF10" out="lndu"/>
+  <Node type="csznormalize" in="lndu" out="Lz"/>
+  <Node type="fillna" in="Lz" value="0" out="L"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="fillna" in="ClN" value="0" out="Q"/>
+  <Node type="rolling_decay" in="Q" window="243" out="qd"/>
+  <Node type="universe" in="qd" universeId="MinCap20MVol2M_NF10" out="qdu"/>
+  <Node type="csznormalize" in="qdu" out="Qz"/>
+  <Node type="fillna" in="Qz" value="0" out="S"/>
+  <Node type="add" in="F,L" out="FL"/>
+  <Node type="add" in="FL,S" out="FLS"/>
+  <Node type="add" in="FLS,F" out="F2LS"/>
+  <Node type="add" in="FLS,S" out="FLS2"/>
+  <Node type="universe" in="FLS" universeId="MinCap20MVol2M_NF10" out="Su"/>
+  <Node type="csznormalize" in="Su" out="alpha"/>
+</Nodes>
+```
+
+## 16. set_id 3223 — robustness neighbours of set 3219 (Q2RUUF, pool 0.293) - volume window 6|9|12, reversal de…
+
+- **Nơi chạy:** BitMeta meta `af-pure-ix-9` (pure alpha), idea3 (select3), set 0
+- **Ngày bắt đầu:** mặc định (2021-01-01) · bar 1h
+- **Tham số của set:** `{"vs.window": "6", "Qd.window": "108", "Rd.window": "16"}`
+- **Câu mô tả (idea sentence):** The supply-heavy quiet-reversal book is diluted toward data the pool does not trade, and a fourth leg (funding crowding on Binance relative to OKX, or concentrated top-trader positioning) adds its own return.
+- **Corr pool:** 0.30
+
+| | sharpe | ir | ret | tvr | maxDD | mrgn | nlong | nshort |
+|---|---|---|---|---|---|---|---|---|
+| IS | 2.1 | 0.11 | 47.75 | 245.73 | 17.67 | 5.5 | 60 | 48 |
+| semiOS | 3.44 | 0.18 | 61.08 | 275.54 | 9.67 | 6.04 | 143 | 121 |
+| Total | 2.29 | 0.12 | 52.1 | 255.67 | 17.67 | 5.67 | 87 | 72 |
+
+| năm | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| sharpe | 3.06 | 2.87 | 0.76 | 1.72 | 2.87 | 5.16 |
+| ir | 0.16 | 0.15 | 0.04 | 0.09 | 0.15 | 0.27 |
+
+XML của đúng set này (`<Nodes>` dán vào ô idea của meta pure alpha):
+
+```xml
+<Nodes>
+  <Node type="load_data_resample" in="quote_asset_volume_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="qv"/>
+  <Node type="rolling_mean" in="qv" window="6" out="vs"/>
+  <Node type="rolling_mean" in="qv" window="168" out="vl"/>
+  <Node type="div" in="vl,vs" out="vr"/>
+  <Node type="universe" in="vr" universeId="MinCap20MVol2M_NF10" out="vru"/>
+  <Node type="csrank" in="vru" out="W"/>
+  <Node type="load_data_resample" in="BinanceUsdmUsdt_Liquidations_5m.liq_imbalance" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="li"/>
+  <Node type="rolling_mean" in="li" window="12" out="lm"/>
+  <Node type="universe" in="lm" universeId="MinCap20MVol2M_NF10" out="lmu"/>
+  <Node type="csznormalize" in="lmu" out="Cl"/>
+  <Node type="flip" in="Cl" out="ClN"/>
+  <Node type="mul" in="ClN,W" out="q0"/>
+  <Node type="universe" in="q0" universeId="MinCap20MVol2M_NF10" out="q0u"/>
+  <Node type="csznormalize" in="q0u" out="q0z"/>
+  <Node type="fillna" in="q0z" value="0" out="Q"/>
+  <Node type="load_data_resample" in="MarketCap.circulating_supply" intervalTime="86400000" window="1" resample_type="resample_last_valid" delay="1" out="cs"/>
+  <Node type="rolling_delta" in="cs" window="720" out="dcs"/>
+  <Node type="div" in="dcs,cs" out="g"/>
+  <Node type="flip" in="g" out="gN"/>
+  <Node type="universe" in="gN" universeId="MinCap20MVol2M_NF10" out="gNu"/>
+  <Node type="csznormalize" in="gNu" out="gNz"/>
+  <Node type="fillna" in="gNz" value="0" out="Us"/>
+  <Node type="load_data_resample" in="okx_usdm_usdt.funding_rate_stats.mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="fo"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt.funding_rate_stats.mean_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="fb"/>
+  <Node type="flip" in="fo" out="foN"/>
+  <Node type="load_data_resample" in="close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="px"/>
+  <Node type="pct_change" in="px" window="6" out="rt"/>
+  <Node type="flip" in="rt" out="rtN"/>
+  <Node type="universe" in="rtN" universeId="MinCap20MVol2M_NF10" out="rtu"/>
+  <Node type="csznormalize" in="rtu" out="Cr"/>
+  <Node type="mul" in="Cr,W" out="r0"/>
+  <Node type="universe" in="r0" universeId="MinCap20MVol2M_NF10" out="r0u"/>
+  <Node type="csznormalize" in="r0u" out="r0z"/>
+  <Node type="fillna" in="r0z" value="0" out="R"/>
+  <Node type="rolling_decay" in="Q" window="108" out="Qd"/>
+  <Node type="universe" in="Qd" universeId="MinCap20MVol2M_NF10" out="Qdu"/>
+  <Node type="csznormalize" in="Qdu" out="Qdz"/>
+  <Node type="fillna" in="Qdz" value="0" out="Qs"/>
+  <Node type="rolling_decay" in="R" window="16" out="Rd"/>
+  <Node type="universe" in="Rd" universeId="MinCap20MVol2M_NF10" out="Rdu"/>
+  <Node type="csznormalize" in="Rdu" out="Rdz"/>
+  <Node type="fillna" in="Rdz" value="0" out="Rs"/>
+  <Node type="add" in="Qs,Rs" out="QR"/>
+  <Node type="add" in="QR,Us" out="QRU"/>
+  <Node type="add" in="QRU,Qs" out="Q2RU"/>
+  <Node type="add" in="Q2RU,Us" out="Q2RUU"/>
+  <Node type="add" in="Q2RU,Rs" out="Q2R2U"/>
+  <Node type="add" in="Q2R2U,Us" out="Q2R2UU"/>
+  <Node type="add" in="Q2R2U,Qs" out="Q3R2U"/>
+  <Node type="add" in="Q3R2U,Us" out="Q3R2UU"/>
+  <Node type="add" in="Q2RUU,Us" out="Q2RU3"/>
+  <Node type="add" in="fb,foN" out="fd"/>
+  <Node type="rolling_mean" in="fd" window="16" out="fm"/>
+  <Node type="rolling_zscore" in="fm" window="168" out="zf"/>
+  <Node type="universe" in="zf" universeId="MinCap20MVol2M_NF10" out="zfu"/>
+  <Node type="csznormalize" in="zfu" out="zfz"/>
+  <Node type="fillna" in="zfz" value="0" out="F"/>
+  <Node type="load_data_resample" in="binance_usdm_usdt.top_long_short_account.long_short_ratio_close_5m" intervalTime="300000" window="12" resample_type="resample_last_valid" delay="1" out="wa"/>
+  <Node type="rolling_mean" in="wa" window="24" out="wam"/>
+  <Node type="universe" in="wam" universeId="MinCap20MVol2M_NF10" out="wau"/>
+  <Node type="csznormalize" in="wau" out="waz"/>
+  <Node type="flip" in="waz" out="wazN"/>
+  <Node type="fillna" in="wazN" value="0" out="Wh"/>
+  <Node type="add" in="Q2RUU,F" out="Q2RUUF"/>
+  <Node type="add" in="Q2RUU,Wh" out="Q2RUUW"/>
+  <Node type="add" in="Q2RU,F" out="Q2RUF"/>
+  <Node type="add" in="Q2RUF,Wh" out="Q2RUFW"/>
+  <Node type="add" in="Q2RUUF,Wh" out="Q2RUUFW"/>
+  <Node type="universe" in="Q2RUUF" universeId="MinCap20MVol2M_NF10" out="Su"/>
   <Node type="csznormalize" in="Su" out="alpha"/>
 </Nodes>
 ```
